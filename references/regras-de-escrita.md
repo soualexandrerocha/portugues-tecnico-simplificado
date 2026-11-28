@@ -112,9 +112,12 @@ O inglês junta substantivos em grupos ("runway light connection"). O português
 - futuro do presente simples ("removerá")
 - particípio como adjetivo ("o painel removido")
 - futuro do subjuntivo, somente depois de "se" ou "quando" ("se você remover")
-- presente do subjuntivo, somente depois de "que" em ordens ("certifique-se de que a válvula esteja fechada").
 
 Não use estas outras formas verbais: gerúndio, pretérito imperfeito, pretérito mais-que-perfeito, futuro do pretérito, tempos compostos e mesóclise.
+
+Depois de "que", use o indicativo, e não o presente do subjuntivo (RG-1).
+- Não PTS: "Certifique-se de que a válvula esteja fechada."
+- PTS: "Certifique-se de que a válvula está fechada."
 
 **Regra 3.3**: Use o particípio somente como adjetivo, antes ou depois de um substantivo, ou depois de "estar" e "ficar". Isto mostra um estado e não é voz passiva.
 - Permitido: "Os fios estão desconectados."

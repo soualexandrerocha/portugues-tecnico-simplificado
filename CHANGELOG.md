@@ -3,6 +3,13 @@
 Todas as mudanças relevantes deste projeto estão neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Alterado
+
+- Regra 3.2: depois de "que", use o indicativo ("Certifique-se de que a válvula está fechada"). O presente do subjuntivo saiu da lista de formas permitidas. Isto remove a contradição com a RG-1.
+- Vocabulário: as formas ESTEJA e ESTEJAM saíram do verbo ESTAR.
+
 ## [1.1.0] - 2026-11-10
 
 > **English summary:** support for agent teams (structured hand-off, anti-slop filter, `--formato agente` self-check loop), a pragmatic rigor level for software docs, Mermaid label checks, CI, a corrected MIT license that keeps 0xpili's copyright, and Hermes-specific wording generalized to any agent.
