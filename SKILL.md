@@ -171,6 +171,7 @@ Lista de verificação manual:
 - Procure palavras terminadas em "-ando", "-endo" e "-indo". Reescreva os gerúndios.
 - Procure "tem", "tinha", "havia" e "há" antes de um particípio. Use o pretérito perfeito.
 - Procure "deveria", "poderia", "seria", "talvez" e "recomenda-se". Substitua ou remova.
+- Procure "certifique-se de que" e "garanta que". Depois de "que", use o indicativo: "está", e não "esteja".
 - Procure "ser" + particípio e verbos com "-se" passivo. Coloque o agente como sujeito ou use o imperativo.
 - Procure "realizar", "efetuar" e "proceder" antes de um substantivo. Use o verbo direto.
 - Conte as palavras das frases mais longas. Divida as frases muito longas.

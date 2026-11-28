@@ -630,6 +630,98 @@ class Report:
         print(json.dumps(self.to_dict(), ensure_ascii=False, indent=2))
 
 
+# Regra 3.2 / RG-1: indicativo depois de "certifique-se de que".
+SUBJ_IRREG = {
+    "esteja", "estejam", "seja", "sejam", "haja", "hajam", "tenha", "tenham",
+    "possa", "possam", "faça", "façam", "vá", "dê", "deem", "saiba", "saibam",
+    "queira", "queiram", "venha", "venham", "ponha", "ponham", "traga", "tragam",
+    "diga", "digam", "veja", "vejam", "leia", "leiam", "ouça", "ouçam",
+    "perca", "percam", "meça", "meçam", "peça", "peçam", "caiba", "caibam",
+    "contenha", "contenham", "mantenha", "mantenham", "obtenha", "obtenham",
+    "cubra", "cubram", "suba", "subam", "sirva", "sirvam", "siga", "sigam",
+}
+DETERMINANTES = {
+    "o", "a", "os", "as", "um", "uma", "uns", "umas", "de", "do", "da", "dos", "das",
+    "no", "na", "nos", "nas", "ao", "aos", "à", "às", "pelo", "pela", "pelos", "pelas",
+    "em", "com", "por", "para", "sem", "sob", "entre", "este", "esta", "estes", "estas",
+    "esse", "essa", "esses", "essas", "seu", "sua", "seus", "suas", "cada", "todo",
+    "toda", "todos", "todas", "outro", "outra", "outros", "outras", "nenhum", "nenhuma",
+    "qualquer", "mesmo", "mesma", "novo", "nova",
+}
+# Palavras comuns que coincidem com uma forma do subjuntivo de um verbo do vocabulário.
+NAO_SUBJ = {"este", "estes", "esse", "esses", "leve", "leves", "entre", "sobre", "cobre"}
+QUE_INDICATIVO = re.compile(
+    r"\b(?:certifique-se|certifiquem-se|assegure-se|assegurem-se|garanta|garantam)"
+    r"\s+(?:de\s+)?que\s+([^,.;:!?]+)",
+    re.IGNORECASE,
+)
+_SUBJ_CACHE = None
+
+
+def _subjuntivo_regular(inf):
+    """Formas de 3.ª pessoa do presente do subjuntivo e do indicativo de um verbo regular."""
+    if len(inf) < 3 or inf.endswith(("por", "pôr")):
+        return set(), set()
+    s, t = inf[:-2], inf[-2:]
+    if t == "ar":
+        se = s
+        if s.endswith("c"):
+            se = s[:-1] + "qu"
+        elif s.endswith("g"):
+            se = s + "u"
+        elif s.endswith("ç"):
+            se = s[:-1] + "c"
+        return {se + "e", se + "em"}, {s + "a", s + "am", s + "o"}
+    if t in ("er", "ir"):
+        sa = s
+        if s.endswith(("gu", "qu")) and t == "ir":
+            sa = s[:-1]
+        elif s.endswith("g"):
+            sa = s[:-1] + "j"
+        elif s.endswith("c"):
+            sa = s[:-1] + "ç"
+        return {sa + "a", sa + "am"}, {s + "e", s + "em", sa + "o"}
+    return set(), set()
+
+
+def formas_subjuntivo(path=None):
+    """Devolve as formas do presente do subjuntivo dos verbos do vocabulário."""
+    global _SUBJ_CACHE
+    if _SUBJ_CACHE is not None and path is None:
+        return _SUBJ_CACHE
+    if path is None:
+        path = Path(__file__).resolve().parent.parent / "references" / "vocabulario.md"
+    subj, ind = set(SUBJ_IRREG), set()
+    if Path(path).exists():
+        verbo = re.compile(r"^([A-ZÀ-Ú]+)\s+\(v\)")
+        for line in Path(path).read_text(encoding="utf-8").splitlines():
+            m = verbo.match(line.strip())
+            if m:
+                a, b = _subjuntivo_regular(m.group(1).lower())
+                subj |= a
+                ind |= b
+    # Formas curtas como "de" (de "dar") são palavras comuns. "dê" está em SUBJ_IRREG.
+    _SUBJ_CACHE = {w for w in subj - ind - NAO_SUBJ if len(w) > 2 or w in SUBJ_IRREG}
+    return _SUBJ_CACHE
+
+
+def check_que_indicativo(sent, report, loc):
+    m = QUE_INDICATIVO.search(sent)
+    if not m:
+        return
+    subj = formas_subjuntivo()
+    anterior = ""
+    for word in PALAVRA.findall(m.group(1)):
+        lw = word.lower()
+        # Depois de artigo, preposição ou determinante, a palavra é um substantivo
+        # ("o teste", "do controle"), e não um verbo.
+        if lw in subj and anterior not in DETERMINANTES:
+            report.error(loc, "3.2", f"subjuntivo \"{word}\" depois de \"que\": use o indicativo. "
+                         f"Exemplo: \"Certifique-se de que a válvula está fechada.\"")
+            return
+        anterior = lw
+
+
 def check_sentence(sent, mode, report, loc, rigor="pragmatico"):
     limit = LIMITES[mode]
     n = count_words(sent)
@@ -698,6 +790,8 @@ def check_sentence(sent, mode, report, loc, rigor="pragmatico"):
     m = SE_PROCLITICO.search(sent)
     if m:
         report.error(loc, "3.8", f"\"{m.group(0)}\": não use \"se\" passivo ou indeterminado. Use a voz ativa ou o imperativo.")
+
+    check_que_indicativo(sent, report, loc)
 
     m = TER_QUE.search(sent)
     if m:

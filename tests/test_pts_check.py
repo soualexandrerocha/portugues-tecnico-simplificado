@@ -160,6 +160,34 @@ class TestPtsCheck(unittest.TestCase):
         regras = [r for _, r, _ in rep.errors]
         self.assertIn("3.9", regras)
 
+    def test_subjuntivo_depois_de_certifique_se(self):
+        # Regra 3.2 / RG-1: indicativo depois de "certifique-se de que"
+        casos = [
+            "Certifique-se de que a válvula esteja fechada.",
+            "Certifique-se de que o redutor funcione suavemente.",
+            "Certifique-se de que não haja vazamentos.",
+            "Certifique-se de que a luz acenda em 5 segundos.",
+            "Garanta que os tanques de combustível estejam aterrados.",
+        ]
+        for texto in casos:
+            rep = self._check(texto, mode="procedimento")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertIn("3.2", regras, texto)
+
+    def test_indicativo_depois_de_certifique_se_passa(self):
+        casos = [
+            "Certifique-se de que a válvula está fechada.",
+            "Certifique-se de que o teste está correto.",
+            "Certifique-se de que o controle do motor funciona.",
+            "Certifique-se de que este ajuste está correto.",
+            "Certifique-se de que a carga é leve.",
+            "Certifique-se de que não há vazamentos.",
+        ]
+        for texto in casos:
+            rep = self._check(texto, mode="procedimento")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertNotIn("3.2", regras, texto)
+
     def test_tempo_composto(self):
         texto = "O técnico tem verificado o conector."
         rep = self._check(texto)

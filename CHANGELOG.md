@@ -5,6 +5,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## [Não lançado]
 
+### Adicionado
+
+- Verificação da regra 3.2: a ferramenta aponta o subjuntivo depois de "certifique-se de que", "assegure-se de que" e "garanta que" ("esteja", "funcione", "haja"). A tradução automática costuma usar o subjuntivo nesta posição.
+
 ### Alterado
 
 - Regra 3.2: depois de "que", use o indicativo ("Certifique-se de que a válvula está fechada"). O presente do subjuntivo saiu da lista de formas permitidas. Isto remove a contradição com a RG-1.
