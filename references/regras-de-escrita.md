@@ -219,9 +219,30 @@ Depois de "que", use o indicativo, e não o presente do subjuntivo (RG-1).
 
 ## Seção 7: Avisos de segurança
 
-Uma advertência mostra um risco de lesão ou de morte de pessoas. Um cuidado mostra um risco de dano a objetos.
+Uma palavra de aviso mostra o nível de risco. Normas diferentes dão sentidos diferentes à mesma palavra. Por exemplo, "CUIDADO" mostra um risco de dano ao equipamento no ASD-STE100. Na ABNT NBR ISO 3864-2, "CUIDADO" mostra um risco de lesão leve.
 
-**Regra 7.1**: Use uma palavra aplicável, por exemplo "ADVERTÊNCIA" ou "CUIDADO", para mostrar o nível de risco. Faça uma análise de risco para escolher a palavra correta. Se o seu projeto obedece a uma norma de sinalização (por exemplo, ABNT ou ANSI Z535), use as palavras da norma.
+**Regra 7.1**: Use uma palavra de aviso para mostrar o nível de risco. Obedeça a estas condições:
+- Mantenha o nível de risco do texto original. Não mude o nível de risco na tradução.
+- Use somente um conjunto de palavras de aviso em cada documento.
+- No início do documento, dê o sentido de cada palavra de aviso.
+- Use a tabela de correspondência para escolher o conjunto.
+
+Tabela de correspondência:
+
+| Texto original | Risco | Palavra em PTS |
+|---|---|---|
+| ASD-STE100: WARNING | lesão ou morte de pessoas | ADVERTÊNCIA |
+| ASD-STE100: CAUTION | dano a máquinas, ferramentas ou equipamentos | CUIDADO |
+| ANSI Z535 ou ISO 3864-2: DANGER | risco alto de morte ou lesão grave | PERIGO |
+| ANSI Z535 ou ISO 3864-2: WARNING | risco médio de morte ou lesão grave | ATENÇÃO |
+| ANSI Z535 ou ISO 3864-2: CAUTION | risco baixo de lesão leve ou moderada | CUIDADO |
+| ANSI Z535: NOTICE | dano a objetos, sem risco para pessoas | AVISO |
+
+- Não PTS: um documento com "ADVERTÊNCIA" e "ATENÇÃO" para o mesmo nível de risco.
+- Não PTS: um "CAUTION" do ASD-STE100 traduzido como "ATENÇÃO".
+- PTS: "ADVERTÊNCIA: NÃO TOQUE NO CONECTOR. O CONECTOR PODE TER UMA TENSÃO PERIGOSA."
+
+Se o texto original não tem uma palavra de aviso, faça uma análise de risco. Se existe um risco de lesão ou de morte, use a palavra do nível mais alto aplicável.
 
 **Regra 7.2**: Comece um aviso de segurança com uma ordem ou uma condição clara e simples.
 - PTS: "NÃO ENGULA O SOLVENTE."

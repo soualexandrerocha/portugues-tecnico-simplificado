@@ -85,8 +85,11 @@ Os dois tipos têm limites diferentes. Não misture os dois tipos no mesmo pará
 
 ## Passo 5: Escreva avisos de segurança corretamente
 
-- Use "ADVERTÊNCIA" para um risco de lesão ou de morte de pessoas.
-- Use "CUIDADO" para um risco de dano a objetos.
+- Mantenha o nível de risco do texto original. Não mude o nível de risco na tradução.
+- Use somente um conjunto de palavras de aviso em cada documento. No início do documento, dê o sentido de cada palavra.
+- Original ASD-STE100: use "ADVERTÊNCIA" (lesão ou morte de pessoas) e "CUIDADO" (dano a equipamentos).
+- Original ANSI Z535 ou ISO 3864-2: use "PERIGO", "ATENÇÃO", "CUIDADO" (lesão leve) e "AVISO" (dano a objetos).
+- A tabela completa está na regra 7.1 de `references/regras-de-escrita.md`.
 - Use "NOTA" somente para dar informação. Uma nota não dá ordens.
 - Comece com uma ordem ou uma condição simples. Depois, diga o risco.
 - Exemplo: "ADVERTÊNCIA: Não toque no conector. O conector pode ter uma tensão perigosa."

@@ -9,6 +9,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 - Regra 3.2: depois de "que", use o indicativo ("Certifique-se de que a válvula está fechada"). O presente do subjuntivo saiu da lista de formas permitidas. Isto remove a contradição com a RG-1.
 - Vocabulário: as formas ESTEJA e ESTEJAM saíram do verbo ESTAR.
+- Regra 7.1: o tradutor mantém o nível de risco do original e usa um só conjunto de palavras de aviso em cada documento. Uma tabela relaciona WARNING/CAUTION do ASD-STE100 e DANGER/WARNING/CAUTION/NOTICE da ANSI Z535 e da ISO 3864-2 às palavras em português. Motivo: "CUIDADO" tem sentidos diferentes no ASD-STE100 (dano ao equipamento) e na ABNT NBR ISO 3864-2 (lesão leve).
+- Vocabulário: ADVERTÊNCIA (s) entrou no vocabulário.
 
 ## [1.1.0] - 2026-11-10
 
