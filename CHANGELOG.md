@@ -7,6 +7,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- RG-6: não use "seu" e "sua" quando o dono do item pode ser o leitor ou outro item. Use "do" ou "da" + o nome do dono. Esta recomendação adapta a GR-8 do ASD-STE100.
 - Tabela de correspondência entre as regras do PTS e as regras do ASD-STE100 Issue 9 (`references/correspondencia-ste100.md`). O PTS mantém a sua própria numeração.
 - Verificação da regra 4.2: a ferramenta aponta "se" ou "quando" seguido direto de um verbo ("Se remover o painel"). Os verbos impessoais "haver" e "ser" ("Se houver", "Quando for necessário") são permitidos.
 - Verificação da regra 3.2: a ferramenta aponta o subjuntivo depois de "certifique-se de que", "assegure-se de que" e "garanta que" ("esteja", "funcione", "haja"). A tradução automática costuma usar o subjuntivo nesta posição.

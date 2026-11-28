@@ -356,3 +356,9 @@ Se o texto original não tem uma palavra de aviso, faça uma análise de risco. 
 - Claro: "Se a tampa estiver travada, a sonda pode sofrer dano."
 
 **RG-5** **[PT]**: Use "você" como forma de tratamento em todo o texto. Não misture "você", "o usuário" e "o senhor" no mesmo documento.
+
+**RG-6** **[PT]**: Não use "seu" e "sua" quando o dono do item pode ser o leitor ou outro item. Use "do" ou "da" + o nome do dono.
+- Confuso: "Remova o painel e o seu suporte." (o suporte do painel ou o suporte do leitor?)
+- Claro: "Remova o painel e o suporte do painel."
+- Use "seu" e "sua" somente quando o dono é o leitor e não existe outro dono possível: "Coloque as luvas nas suas mãos."
+- Esta recomendação substitui a GR-8 do ASD-STE100. A GR-8 trata da forma possessiva do inglês ("the manufacturer's instructions"). Na tradução, escreva "as instruções do fabricante".

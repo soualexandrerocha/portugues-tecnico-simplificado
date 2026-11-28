@@ -75,6 +75,7 @@ Tipos de relação:
 | RG-3 | GR-3 | Igual | Pronomes |
 | RG-4 | GR-4 | Adaptada | Pronome "isto". O PTS não permite "isso" |
 | RG-5 | — | Nova | Forma de tratamento "você" |
+| RG-6 | GR-8 | Adaptada | Forma possessiva. O PTS trata a ambiguidade de "seu" e "sua" |
 
 ## Regras do ASD-STE100 sem regra no PTS
 
@@ -83,4 +84,3 @@ Tipos de relação:
 | GR-5 | Falsos cognatos | Sem regra. Importante para tradução |
 | GR-6 | Abreviaturas latinas | Sem regra |
 | GR-7 | Linguagem inclusiva | Sem regra. Nova na Issue 9 |
-| GR-8 | Forma possessiva | O português não tem o genitivo do inglês. Pode não precisar de regra |
