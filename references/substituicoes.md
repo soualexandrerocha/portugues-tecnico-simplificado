@@ -22,7 +22,7 @@ Se uma substituição palavra por palavra mudar o sentido, use uma construção 
 | acionar | ligar, ativar, pressionar |
 | adicional | mais, outro |
 | ao invés de | em vez de |
-| aludido, referido, supracitado | este, esse, o mesmo nome do item |
+| aludido, referido, supracitado | o mesmo nome do item, com um artigo |
 | antes de mais nada | primeiro |
 | apresentar (mostrar) | mostrar |
 | assegurar, garantir (verificação) | certificar-se de que |

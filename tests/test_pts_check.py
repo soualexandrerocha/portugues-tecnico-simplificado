@@ -188,6 +188,23 @@ class TestPtsCheck(unittest.TestCase):
             regras = [r for _, r, _ in rep.errors]
             self.assertNotIn("3.2", regras, texto)
 
+    def test_demonstrativo_esse_proibido(self):
+        # Regra 2.3: somente "este" e "isto"
+        for texto in ["Remova a tampa. Limpe essa tampa.",
+                      "Se você fizer isso, o motor para.",
+                      "Coloque o filtro nesse suporte."]:
+            rep = self._check(texto, mode="procedimento")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertIn("2.3", regras, texto)
+
+    def test_demonstrativo_este_permitido(self):
+        for texto in ["Este procedimento tem três passos.",
+                      "Faça estes passos:",
+                      "Remova a tampa. Limpe a tampa."]:
+            rep = self._check(texto, mode="procedimento")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertNotIn("2.3", regras, texto)
+
     def test_tempo_composto(self):
         texto = "O técnico tem verificado o conector."
         rep = self._check(texto)

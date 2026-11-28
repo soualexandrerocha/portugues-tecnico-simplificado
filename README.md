@@ -8,7 +8,7 @@
 Esta skill faz um modelo de linguagem (LLM) escrever em Português Técnico Simplificado (PTS).
 O PTS é uma linguagem controlada para documentação técnica em português do Brasil.
 A especificação ASD-STE100 inspirou as regras do PTS.
-Nós adaptamos essas regras para a gramática e para os problemas comuns do português.
+Nós adaptamos as regras do ASD-STE100 para a gramática e para os problemas comuns do português.
 Um texto em PTS é claro, direto e fácil de entender.
 
 Esta skill é ideal para documentação de software e para equipes de agentes.

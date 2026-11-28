@@ -100,6 +100,13 @@ O inglês junta substantivos em grupos ("runway light connection"). O português
 - PTS: "Gire o eixo."
 - Exceção: não use artigo antes de um nome com identificador. Escreva "disjuntor 36L7".
 
+Use somente "este", "esta", "estes", "estas" e "isto" como demonstrativos. Não use "esse", "essa", "esses", "essas" e "isso". O mesmo vale para as contrações: use "deste" e "neste", e não "desse" e "nesse".
+- Use "este" para o documento atual: "Este procedimento tem três passos."
+- Use "este" para o que vem depois: "Faça estes passos:"
+- Para um item que o texto já mostrou, repita o nome com um artigo.
+- Não PTS: "Remova a tampa. Limpe essa tampa."
+- PTS: "Remova a tampa. Limpe a tampa."
+
 ## Seção 3: Verbos
 
 **Regra 3.1**: Use somente as formas verbais regulares ou as formas irregulares que o vocabulário dá.
@@ -336,7 +343,7 @@ Se o texto original não tem uma palavra de aviso, faça uma análise de risco. 
 - Confuso: "...eles podem ficar danificados." Claro: "...os pinos podem ficar danificados."
 - Confuso: "Remova a tampa do painel e limpe-a." Claro: "Remova a tampa do painel. Limpe a tampa."
 
-**RG-4**: Se "isto" ou "isso" puder se referir a mais de uma coisa, repita o contexto completo.
+**RG-4**: Se "isto" puder se referir a mais de uma coisa, repita o contexto completo. Não use "isso" (regra 2.3).
 - Claro: "Se a tampa estiver travada, a sonda pode sofrer dano."
 
 **RG-5** **[PT]**: Use "você" como forma de tratamento em todo o texto. Não misture "você", "o usuário" e "o senhor" no mesmo documento.

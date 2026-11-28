@@ -40,7 +40,6 @@ DAQUELE (prep) [DAQUELA, DAQUELES, DAQUELAS]
 DE (prep)
 DELE (pron) [DELA, DELES, DELAS]
 DESDE (prep)
-DESSE (prep) [DESSA, DESSES, DESSAS, DISSO]
 DESTE (prep) [DESTA, DESTES, DESTAS, DISTO]
 DO (prep) [DOS]
 E (conj)
@@ -49,7 +48,6 @@ EM (prep)
 ENQUANTO (conj)
 ENTÃO (adv)
 ENTRE (prep)
-ESSE (pron) [ESSA, ESSES, ESSAS, ISSO]
 ESTE (pron) [ESTA, ESTES, ESTAS, ISTO]
 EU (pron)
 LHE (pron) [LHES]
@@ -60,7 +58,6 @@ MEU (pron) [MINHA, MEUS, MINHAS]
 NA (prep) [NAS]
 NAQUELE (prep) [NAQUELA, NAQUELES, NAQUELAS]
 NEM (conj)
-NESSE (prep) [NESSA, NESSES, NESSAS, NISSO]
 NESTE (prep) [NESTA, NESTES, NESTAS, NISTO]
 NO (prep) [NOS]
 NÓS (pron)

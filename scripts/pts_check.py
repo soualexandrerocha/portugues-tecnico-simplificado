@@ -649,6 +649,11 @@ DETERMINANTES = {
     "qualquer", "mesmo", "mesma", "novo", "nova",
 }
 # Palavras comuns que coincidem com uma forma do subjuntivo de um verbo do vocabulário.
+# Regra 2.3: somente "este" e "isto" como demonstrativos.
+DEMONSTRATIVO_ESSE = {
+    "esse", "essa", "esses", "essas", "isso", "desse", "dessa", "desses", "dessas",
+    "disso", "nesse", "nessa", "nesses", "nessas", "nisso",
+}
 NAO_SUBJ = {"este", "estes", "esse", "esses", "leve", "leves", "entre", "sobre", "cobre"}
 QUE_INDICATIVO = re.compile(
     r"\b(?:certifique-se|certifiquem-se|assegure-se|assegurem-se|garanta|garantam)"
@@ -816,6 +821,9 @@ def check_sentence(sent, mode, report, loc, rigor="pragmatico"):
         lw = word.lower()
         if lw in COLOQUIAL:
             report.error(loc, "4.2", f"forma coloquial \"{word}\": escreva a palavra completa.")
+        elif lw in DEMONSTRATIVO_ESSE:
+            report.error(loc, "2.3", f"demonstrativo \"{word}\": use \"este\" para o documento ou para o que vem depois. "
+                         f"Para um item já mostrado, repita o nome com um artigo.")
         elif lw in CONDICIONAL:
             report.error(loc, "3.9", f"futuro do pretérito \"{word}\": use o presente, \"deve\" ou \"pode\".")
         elif lw in IMPERFEITO:

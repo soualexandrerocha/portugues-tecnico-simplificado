@@ -54,7 +54,7 @@ Os dois tipos têm limites diferentes. Não misture os dois tipos no mesmo pará
 - Se não houver um agente, use "você" ou "nós" como sujeito.
 - Use somente "poder" (possibilidade) e "dever" (obrigação) como verbos auxiliares. Use "dever" somente para obrigação, nunca para probabilidade.
 - Não use o futuro do pretérito. Não escreva "deveria", "poderia", "seria" ou "teria".
-- Você pode usar "estar" + particípio para indicar um estado: "Os fios estão desconectados." Não use "ser" + particípio, pois essa construção indica voz passiva.
+- Você pode usar "estar" + particípio para indicar um estado: "Os fios estão desconectados." Não use "ser" + particípio, pois "ser" + particípio indica voz passiva.
 
 ## Passo 3: Obedeça às regras de frase
 
@@ -65,6 +65,7 @@ Os dois tipos têm limites diferentes. Não misture os dois tipos no mesmo pará
 - Escreva somente um assunto em cada frase.
 - Use a ordem direta: sujeito, verbo, complemento.
 - Quando uma condição vem antes de uma ordem, coloque uma vírgula depois da condição. "Se a luz acender, pare o motor."
+- Use somente "este" e "isto" como demonstrativos. Não use "esse" e "isso". Para um item que o texto já mostrou, repita o nome com um artigo.
 - Mantenha os artigos, os sujeitos, os verbos e a conjunção "que". Escreva "certifique-se de que o arquivo existe".
 - Não use formas coloquiais. Escreva "para", e não "pra". Escreva "está", e não "tá".
 - Não use ponto e vírgula. Escreva duas frases.
