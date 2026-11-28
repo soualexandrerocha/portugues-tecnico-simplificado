@@ -7,6 +7,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- RG-8 e `references/falsos-cognatos.csv`: falsos cognatos do inglês para o português em textos técnicos (por exemplo, "push" e "puxar", "injury" e "injúria"). Esta recomendação adapta a GR-5 do ASD-STE100.
 - RG-7: não use abreviaturas latinas ("e.g.", "i.e.", "etc.") nem abreviaturas de palavras comuns ("p. ex.", "obs."). A ferramenta aponta estas abreviaturas. Esta recomendação corresponde à GR-6 do ASD-STE100.
 - RG-6: não use "seu" e "sua" quando o dono do item pode ser o leitor ou outro item. Use "do" ou "da" + o nome do dono. Esta recomendação adapta a GR-8 do ASD-STE100.
 - Tabela de correspondência entre as regras do PTS e as regras do ASD-STE100 Issue 9 (`references/correspondencia-ste100.md`). O PTS mantém a sua própria numeração.

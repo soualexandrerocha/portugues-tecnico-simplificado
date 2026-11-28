@@ -371,3 +371,10 @@ Se o texto original não tem uma palavra de aviso, faça uma análise de risco. 
 - PTS: "Os fios podem ter cores diferentes. Os fios podem ser azuis, verdes, vermelhos ou de outras cores."
 - Na tradução, escreva "por exemplo" para "e.g." e "isto é" para "i.e.".
 - Se a abreviatura não é necessária, remova a abreviatura: "Os fios podem ter cores diferentes."
+
+**RG-8**: Na tradução, tenha cuidado com os falsos cognatos. Um falso cognato é uma palavra parecida com uma palavra do texto original, mas com um sentido diferente.
+- Não PTS: "Empurre a alavanca." (o original é "Pull the lever.")
+- PTS: "Puxe a alavanca."
+- Não PTS: "Esta substância pode causar injúria." (o original é "injury")
+- PTS: "Esta substância pode causar lesão."
+- A lista de falsos cognatos frequentes em textos técnicos está em `falsos-cognatos.csv`.
