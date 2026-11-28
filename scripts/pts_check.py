@@ -704,6 +704,12 @@ def check_sujeito_condicao(sent, report, loc):
             return
 
 
+# RG-7: abreviaturas latinas e abreviaturas de palavras comuns.
+ABREVIATURA = re.compile(
+    r"(?<![\w.])(?:e\.\s?g\.|i\.\s?e\.|etc\.|cf\.|vs\.|viz\.|et\s+al\.|p\.\s?ex\.|obs\.)",
+    re.IGNORECASE,
+)
+
 # Regra 2.3: somente "este" e "isto" como demonstrativos.
 DEMONSTRATIVO_ESSE = {
     "esse", "essa", "esses", "essas", "isso", "desse", "dessa", "desses", "dessas",
@@ -780,6 +786,13 @@ def check_que_indicativo(sent, report, loc):
                          f"Exemplo: \"Certifique-se de que a válvula está fechada.\"")
             return
         anterior = lw
+
+
+def check_abreviaturas(texto, report, loc):
+    """RG-7. Verifica o bloco inteiro, porque o ponto da abreviatura divide a frase."""
+    for m in ABREVIATURA.finditer(texto):
+        report.error(loc, "RG-7", f"abreviatura \"{m.group(0)}\": escreva as palavras completas "
+                     f"(por exemplo, \"por exemplo\" ou \"isto é\").")
 
 
 def check_sentence(sent, mode, report, loc, rigor="pragmatico"):
@@ -906,6 +919,7 @@ def check_vocab(text, report, approved):
 
 
 def check_paragraph(par, mode, report, loc, approved, rigor="pragmatico"):
+    check_abreviaturas(par, report, loc)
     sents = list(iter_sentences(par))
     if len(sents) > 6:
         report.error(loc, "6.6", f"parágrafo com {len(sents)} frases (máx. 6).")
@@ -945,6 +959,7 @@ def check_text(raw_text, mode, report, name, approved, rigor="pragmatico"):
                 i += 1
 
             item_text = " ".join(item_parts)
+            check_abreviaturas(item_text, report, loc)
             for s in iter_sentences(item_text):
                 check_sentence(s, mode, report, loc, rigor=rigor)
             if approved and rigor == "estrito":

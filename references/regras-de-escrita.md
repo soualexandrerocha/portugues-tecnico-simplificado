@@ -362,3 +362,12 @@ Se o texto original não tem uma palavra de aviso, faça uma análise de risco. 
 - Claro: "Remova o painel e o suporte do painel."
 - Use "seu" e "sua" somente quando o dono é o leitor e não existe outro dono possível: "Coloque as luvas nas suas mãos."
 - Esta recomendação substitui a GR-8 do ASD-STE100. A GR-8 trata da forma possessiva do inglês ("the manufacturer's instructions"). Na tradução, escreva "as instruções do fabricante".
+
+**RG-7**: Não use abreviaturas latinas nem abreviaturas de palavras comuns. Escreva as palavras completas.
+- Não use: "e.g.", "i.e.", "etc.", "cf.", "vs.", "viz.", "et al.", "p. ex.", "obs.".
+- Não PTS: "Descarte as peças padrão (p. ex., arruelas e parafusos)."
+- PTS: "Descarte as peças padrão (por exemplo, arruelas e parafusos)."
+- Não PTS: "Os fios podem ter cores diferentes (azul, verde, vermelho etc.)."
+- PTS: "Os fios podem ter cores diferentes. Os fios podem ser azuis, verdes, vermelhos ou de outras cores."
+- Na tradução, escreva "por exemplo" para "e.g." e "isto é" para "i.e.".
+- Se a abreviatura não é necessária, remova a abreviatura: "Os fios podem ter cores diferentes."

@@ -226,6 +226,17 @@ class TestPtsCheck(unittest.TestCase):
             regras = [r for _, r, _ in rep.errors]
             self.assertNotIn("4.2", regras, texto)
 
+    def test_abreviaturas_latinas(self):
+        for texto in ["Descarte as peças (p. ex., arruelas).",
+                      "Os fios podem ser azuis, verdes etc.",
+                      "Use um solvente (e.g. álcool).",
+                      "Consulte o manual, i.e., o volume 2."]:
+            rep = self._check(texto, mode="procedimento")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertIn("RG-7", regras, texto)
+        rep = self._check("Descarte as peças (por exemplo, arruelas).", mode="procedimento")
+        self.assertNotIn("RG-7", [r for _, r, _ in rep.errors])
+
     def test_tempo_composto(self):
         texto = "O técnico tem verificado o conector."
         rep = self._check(texto)
