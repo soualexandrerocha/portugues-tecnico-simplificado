@@ -92,8 +92,11 @@ O inglês junta substantivos em grupos ("runway light connection"). O português
 - PTS: "a calibração da resistência na conexão das luzes da pista"
 - PTS: "Calibre a resistência. A resistência está na conexão das luzes da pista."
 
-**Regra 2.2**: Quando um nome técnico tiver mais de quatro palavras, escreva o nome completo uma vez. Depois, use um nome mais curto ou uma sigla.
-- Exemplo: "Unidade de Controle Eletrônico do Motor (UCE)". Depois: "a UCE".
+**Regra 2.2**: Quando um nome técnico tiver mais de três palavras principais, escreva o nome completo uma vez. Depois, use um nome mais curto ou uma sigla.
+- Palavras principais são os substantivos e os adjetivos. Não conte os artigos e as preposições ("de", "do", "da", "para").
+- Exemplo: "Unidade de Controle Eletrônico do Motor" tem quatro palavras principais: "unidade", "controle", "eletrônico" e "motor". O inglês "engine electronic control unit" também tem quatro palavras.
+- O português usa preposições onde o inglês junta substantivos. Como resultado, o PTS conta somente as palavras principais. Assim, o limite fica igual ao limite do ASD-STE100.
+- Escreva "Unidade de Controle Eletrônico do Motor (UCE)" uma vez. Depois, escreva "a UCE".
 
 **Regra 2.3**: Use um artigo ("o", "a", "um", "uma") ou um pronome demonstrativo ("este", "esta") antes de um substantivo.
 - Não PTS: "Gire eixo."

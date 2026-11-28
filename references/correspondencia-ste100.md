@@ -33,7 +33,7 @@ Tipos de relação:
 | 1.16 | 3.7, 9.3 | Relacionada | Palavras vagas e excesso formal |
 | 1.17 | — | Nova | Texto de agentes de IA (fora do escopo de tradução) |
 | 2.1 | 2.1 | Adaptada | No ASD-STE100, no máximo três palavras em um substantivo composto. No PTS, no máximo três complementos com "de" |
-| 2.2 | 2.2 | Adaptada | Nome técnico longo. O ASD-STE100 usa o limite de três palavras. O PTS usa o limite de quatro palavras |
+| 2.2 | 2.2 | Adaptada | Nome técnico longo. O limite é de três palavras nos dois documentos. O PTS conta somente substantivos e adjetivos, sem artigos e preposições |
 | 2.3 | 4.5 | Adaptada | Artigos e demonstrativos. O PTS permite somente "este" e "isto" |
 | 3.1 | 3.1 | Igual | Formas verbais do vocabulário |
 | 3.2 | 3.2 | Adaptada | Formas e tempos permitidos. O PTS acrescenta o futuro do subjuntivo depois de "se" e "quando" |
