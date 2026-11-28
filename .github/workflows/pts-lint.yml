@@ -26,4 +26,4 @@ jobs:
 
       - name: Validar arquivos Markdown com o linter PTS
         run: |
-          python3 scripts/pts_check.py --rigor pragmatico --formato agente SKILL.md README.md references/regras-de-escrita.md references/substituicoes.md examples/*.md
+          python3 scripts/pts_check.py --rigor pragmatico --formato agente SKILL.md README.md references/regras-de-escrita.md references/substituicoes.md references/correspondencia-ste100.md examples/*.md

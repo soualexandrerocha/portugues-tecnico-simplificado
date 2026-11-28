@@ -190,6 +190,7 @@ Você também deve comparar as suas palavras com `references/vocabulario.md`.
 - `references/regras-de-escrita.md`: todas as regras e recomendações, com exemplos. Leia este arquivo quando você reescrever um documento ou quando uma regra não estiver clara.
 - `references/vocabulario.md`: o vocabulário recomendado, com classes gramaticais e formas irregulares.
 - `references/substituicoes.md`: substituições para palavras frequentes que o PTS não recomenda, e as categorias de nomes técnicos e de verbos técnicos.
+- `references/correspondencia-ste100.md`: a relação entre cada regra do PTS e a regra do ASD-STE100 Issue 9.
 - `examples/antes-depois.md`: exemplos de texto antes e depois da mudança para PTS.
 - `examples/comunicacao-agentes.md`: exemplos de transferência entre agentes, diagramas Mermaid e tabelas de diagnóstico.
 
