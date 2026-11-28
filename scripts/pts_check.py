@@ -649,6 +649,61 @@ DETERMINANTES = {
     "qualquer", "mesmo", "mesma", "novo", "nova",
 }
 # Palavras comuns que coincidem com uma forma do subjuntivo de um verbo do vocabulário.
+# Regra 4.2: sujeito explícito depois de "se" e "quando".
+SE_QUANDO_VERBO = re.compile(
+    r"(?:^|[,:]\s*|\b(?:e|mas|ou|somente|só)\s+)se\s+(?:não\s+)?([^\W\d_]+)\b"
+    r"|\bquando\s+(?:não\s+)?([^\W\d_]+)\b",
+    re.IGNORECASE,
+)
+FUT_SUBJ_IRREG = {
+    "fizer", "fizerem", "puder", "puderem", "tiver", "tiverem", "estiver", "estiverem",
+    "vier", "vierem", "puser", "puserem", "quiser", "quiserem", "souber", "souberem",
+    "disser", "disserem", "trouxer", "trouxerem", "der", "derem", "vir", "virem",
+    "mantiver", "mantiverem", "obtiver", "obtiverem", "contiver", "contiverem",
+    "retiver", "retiverem", "puderem", "couber", "couberem", "fizermos",
+}
+# Verbos impessoais: não têm sujeito ("Se houver vazamentos", "Quando for necessário").
+FUT_SUBJ_IMPESSOAL = {"houver", "for", "forem", "fizer-se"}
+_FUT_SUBJ_CACHE = None
+
+
+def formas_futuro_subjuntivo(path=None):
+    """Devolve as formas de 3.ª pessoa do futuro do subjuntivo dos verbos do vocabulário."""
+    global _FUT_SUBJ_CACHE
+    if _FUT_SUBJ_CACHE is not None and path is None:
+        return _FUT_SUBJ_CACHE
+    if path is None:
+        path = Path(__file__).resolve().parent.parent / "references" / "vocabulario.md"
+    out = set(FUT_SUBJ_IRREG)
+    if Path(path).exists():
+        verbo = re.compile(r"^([A-ZÀ-Ú]+)\s+\(v\)(?:\s+\[(.*?)\])?")
+        for line in Path(path).read_text(encoding="utf-8").splitlines():
+            m = verbo.match(line.strip())
+            if not m:
+                continue
+            inf, formas = m.group(1).lower(), m.group(2)
+            irreg = set()
+            if formas:
+                irreg = {f.strip().lower() for f in formas.split(",")
+                         if f.strip().lower().endswith(("er", "erem"))}
+                out |= irreg
+            # Sem forma irregular, o futuro do subjuntivo é igual ao infinitivo.
+            if not irreg and inf.endswith(("ar", "er", "ir")):
+                out |= {inf, inf + "em"}
+    _FUT_SUBJ_CACHE = out - FUT_SUBJ_IMPESSOAL
+    return _FUT_SUBJ_CACHE
+
+
+def check_sujeito_condicao(sent, report, loc):
+    formas = formas_futuro_subjuntivo()
+    for m in SE_QUANDO_VERBO.finditer(sent):
+        verbo = (m.group(1) or m.group(2)).lower()
+        if verbo in formas:
+            report.error(loc, "4.2", f"oração sem sujeito \"{m.group(0).strip()}\": escreva o sujeito. "
+                         f"Exemplo: \"Se você remover o painel\".")
+            return
+
+
 # Regra 2.3: somente "este" e "isto" como demonstrativos.
 DEMONSTRATIVO_ESSE = {
     "esse", "essa", "esses", "essas", "isso", "desse", "dessa", "desses", "dessas",
@@ -797,6 +852,7 @@ def check_sentence(sent, mode, report, loc, rigor="pragmatico"):
         report.error(loc, "3.8", f"\"{m.group(0)}\": não use \"se\" passivo ou indeterminado. Use a voz ativa ou o imperativo.")
 
     check_que_indicativo(sent, report, loc)
+    check_sujeito_condicao(sent, report, loc)
 
     m = TER_QUE.search(sent)
     if m:

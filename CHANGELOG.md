@@ -7,6 +7,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- Verificação da regra 4.2: a ferramenta aponta "se" ou "quando" seguido direto de um verbo ("Se remover o painel"). Os verbos impessoais "haver" e "ser" ("Se houver", "Quando for necessário") são permitidos.
 - Verificação da regra 3.2: a ferramenta aponta o subjuntivo depois de "certifique-se de que", "assegure-se de que" e "garanta que" ("esteja", "funcione", "haja"). A tradução automática costuma usar o subjuntivo nesta posição.
 
 ### Alterado
@@ -15,6 +16,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 - Vocabulário: as formas ESTEJA e ESTEJAM saíram do verbo ESTAR.
 - Regra 7.1: o tradutor mantém o nível de risco do original e usa um só conjunto de palavras de aviso em cada documento. Uma tabela relaciona WARNING/CAUTION do ASD-STE100 e DANGER/WARNING/CAUTION/NOTICE da ANSI Z535 e da ISO 3864-2 às palavras em português. Motivo: "CUIDADO" tem sentidos diferentes no ASD-STE100 (dano ao equipamento) e na ABNT NBR ISO 3864-2 (lesão leve).
 - Vocabulário: ADVERTÊNCIA (s) entrou no vocabulário.
+- Regra 4.2: escreva o sujeito em todas as orações com um verbo conjugado, também depois de "se" e "quando". As exceções são o imperativo, o infinitivo depois de preposição e "haver" com o sentido de "existir".
 - Regra 2.3: somente "este", "esta", "estes", "estas" e "isto" são demonstrativos permitidos. "Esse", "isso", "desse" e "nesse" saíram do vocabulário. Para um item já mostrado, repita o nome com um artigo. A ferramenta aponta as formas de "esse".
 - Regras 5.1 e 6.3: uma nota registra a calibração dos limites de 20 e 25 palavras. Em 72 frases de exemplo do ASD-STE100, a tradução em PTS teve 3% mais palavras que o inglês. Os limites não mudam.
 

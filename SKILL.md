@@ -65,6 +65,7 @@ Os dois tipos têm limites diferentes. Não misture os dois tipos no mesmo pará
 - Escreva somente um assunto em cada frase.
 - Use a ordem direta: sujeito, verbo, complemento.
 - Quando uma condição vem antes de uma ordem, coloque uma vírgula depois da condição. "Se a luz acender, pare o motor."
+- Escreva o sujeito em todas as orações com um verbo conjugado, também depois de "se" e "quando". Escreva "Se você remover o painel", e não "Se remover o painel". O imperativo não tem sujeito.
 - Use somente "este" e "isto" como demonstrativos. Não use "esse" e "isso". Para um item que o texto já mostrou, repita o nome com um artigo.
 - Mantenha os artigos, os sujeitos, os verbos e a conjunção "que". Escreva "certifique-se de que o arquivo existe".
 - Não use formas coloquiais. Escreva "para", e não "pra". Escreva "está", e não "tá".
@@ -172,6 +173,7 @@ Lista de verificação manual:
 - Procure palavras terminadas em "-ando", "-endo" e "-indo". Reescreva os gerúndios.
 - Procure "tem", "tinha", "havia" e "há" antes de um particípio. Use o pretérito perfeito.
 - Procure "deveria", "poderia", "seria", "talvez" e "recomenda-se". Substitua ou remova.
+- Procure orações sem sujeito, principalmente em textos descritivos. Escreva o sujeito.
 - Procure "certifique-se de que" e "garanta que". Depois de "que", use o indicativo: "está", e não "esteja".
 - Procure "ser" + particípio e verbos com "-se" passivo. Coloque o agente como sujeito ou use o imperativo.
 - Procure "realizar", "efetuar" e "proceder" antes de um substantivo. Use o verbo direto.

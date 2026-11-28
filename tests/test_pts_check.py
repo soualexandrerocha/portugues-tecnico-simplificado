@@ -205,6 +205,27 @@ class TestPtsCheck(unittest.TestCase):
             regras = [r for _, r, _ in rep.errors]
             self.assertNotIn("2.3", regras, texto)
 
+    def test_sujeito_omitido_depois_de_se_quando(self):
+        # Regra 4.2: sujeito explícito
+        for texto in ["Se remover o painel, desconecte o cabo.",
+                      "Quando instalar o filtro, aperte os parafusos.",
+                      "Se não fizer o teste, o motor pode falhar.",
+                      "Pare o motor quando abrir a válvula."]:
+            rep = self._check(texto, mode="procedimento")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertIn("4.2", regras, texto)
+
+    def test_sujeito_presente_ou_impessoal_passa(self):
+        for texto in ["Se você remover o painel, desconecte o cabo.",
+                      "Quando a luz acender, pare o motor.",
+                      "Se houver vazamentos, pare o teste.",
+                      "Quando for necessário, substitua o filtro.",
+                      "Os profundores devem se mover de forma simétrica.",
+                      "Antes de remover o painel, desligue a energia."]:
+            rep = self._check(texto, mode="procedimento")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertNotIn("4.2", regras, texto)
+
     def test_tempo_composto(self):
         texto = "O técnico tem verificado o conector."
         rep = self._check(texto)

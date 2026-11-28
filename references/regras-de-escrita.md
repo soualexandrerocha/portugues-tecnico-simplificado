@@ -179,7 +179,13 @@ Depois de "que", use o indicativo, e não o presente do subjuntivo (RG-1).
 - PTS: "Certifique-se de que não há vazamentos."
 
 **Regra 4.2**: Mantenha todas as palavras necessárias. Não use formas coloquiais.
-- Mantenha o sujeito quando ele não está claro: "Se os calços estiverem instalados, remova os calços." Não: "Se instalados, remova-os."
+- Escreva o sujeito em todas as orações com um verbo conjugado. Esta regra também vale depois de "se" e "quando".
+  - Não PTS: "Se remover o painel, desconecte o cabo." PTS: "Se você remover o painel, desconecte o cabo."
+  - Não PTS: "A bomba envia combustível para o motor. Opera com 28 V." PTS: "A bomba envia combustível para o motor. A bomba opera com 28 V."
+  - Não PTS: "Se instalados, remova-os." PTS: "Se os calços estiverem instalados, remova os calços."
+- Exceção: o imperativo não tem sujeito. Escreva "Remova o painel."
+- Exceção: o infinitivo depois de uma preposição não precisa de sujeito quando o leitor é o agente. Escreva "Antes de remover o painel, desligue a energia."
+- Exceção: "haver" com o sentido de "existir" não tem sujeito. Escreva "Se houver vazamentos, pare o teste."
 - Mantenha o verbo, os artigos e a conjunção "que".
 - Escreva "para", e não "pra". Escreva "você", e não "cê" ou "vc".
 
