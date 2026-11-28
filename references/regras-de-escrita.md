@@ -192,6 +192,10 @@ Depois de "que", use o indicativo, e não o presente do subjuntivo (RG-1).
 
 **Regra 5.1**: Escreva frases curtas. Use no máximo 20 palavras em cada frase. Este limite também vale para advertências e cuidados.
 
+Nota sobre os limites de 20 e 25 palavras: nós comparamos 72 frases de exemplo do ASD-STE100 com as suas traduções em PTS. As traduções em PTS tiveram 3% mais palavras que o inglês. Uma tradução automática das mesmas frases teve 2% mais palavras.
+
+Esta diferença é pequena. Assim, o PTS usa os mesmos limites do ASD-STE100. Esta medição contou as contrações e as palavras com hífen como uma palavra (regra 8.7).
+
 **Regra 5.2**: Escreva somente uma instrução em cada frase. Você pode escrever duas ações na mesma frase somente quando elas ocorrem ao mesmo tempo.
 - Permitido: "Segure o painel na posição e instale o fixador."
 
