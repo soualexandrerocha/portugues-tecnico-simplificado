@@ -237,6 +237,20 @@ class TestPtsCheck(unittest.TestCase):
         rep = self._check("Descarte as peças (por exemplo, arruelas).", mode="procedimento")
         self.assertNotIn("RG-7", [r for _, r, _ in rep.errors])
 
+    def test_formas_duplas_e_fora_do_volp(self):
+        for texto in ["O(a) operador(a) deve usar luvas.",
+                      "Todes devem usar luvas.",
+                      "Todxs devem usar luvas.",
+                      "Tod@s devem usar luvas."]:
+            rep = self._check(texto, mode="descritivo")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertIn("RG-9", regras, texto)
+        for texto in ["A pessoa que opera a máquina deve usar luvas.",
+                      "Use o fluxo da bomba (2) e o tórax do boneco de teste.",
+                      "Coloque o relax no máximo."]:
+            rep = self._check(texto, mode="descritivo")
+            self.assertNotIn("RG-9", [r for _, r, _ in rep.errors], texto)
+
     def test_tempo_composto(self):
         texto = "O técnico tem verificado o conector."
         rep = self._check(texto)

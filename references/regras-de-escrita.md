@@ -378,3 +378,14 @@ Se o texto original não tem uma palavra de aviso, faça uma análise de risco. 
 - Não PTS: "Esta substância pode causar injúria." (o original é "injury")
 - PTS: "Esta substância pode causar lesão."
 - A lista de falsos cognatos frequentes em textos técnicos está em `falsos-cognatos.csv`.
+
+**RG-9** **[PT]**: Use uma linguagem neutra para pessoas. Use estas soluções, na ordem desta lista:
+1. Em procedimentos, use o imperativo e "você" (RG-5).
+    - Não PTS: "O operador deve usar luvas." PTS: "Use luvas."
+2. Em textos descritivos, use um substantivo que não muda com o gênero da pessoa ou um substantivo coletivo: "a pessoa", "a equipe de manutenção", "o pessoal autorizado".
+    - Não PTS: "O técnico deve ter um certificado." PTS: "A pessoa que faz a manutenção deve ter um certificado."
+3. Não use "ele" ou "ela" para uma pessoa. Repita o substantivo ou use "você".
+4. Não use "homem" com o sentido de "ser humano". Escreva "pessoa".
+5. Não use formas duplas, por exemplo "o(a) operador(a)". Não use formas fora do VOLP, por exemplo "todes", "todxs" ou "tod@s" (regra 1.14).
+- Na tradução, um texto original em ASD-STE100 já é neutro. Não coloque um gênero que o original não tem. Escreva "The operator must..." como "Você deve..." em um procedimento.
+- Esta recomendação adapta a GR-7 do ASD-STE100.

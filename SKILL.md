@@ -66,6 +66,7 @@ Os dois tipos têm limites diferentes. Não misture os dois tipos no mesmo pará
 - Use a ordem direta: sujeito, verbo, complemento.
 - Quando uma condição vem antes de uma ordem, coloque uma vírgula depois da condição. "Se a luz acender, pare o motor."
 - Escreva o sujeito em todas as orações com um verbo conjugado, também depois de "se" e "quando". Escreva "Se você remover o painel", e não "Se remover o painel". O imperativo não tem sujeito.
+- Use uma linguagem neutra para pessoas: "você", "a pessoa", "a equipe". Não use "o(a)", "todes" ou "tod@s".
 - Use somente "este" e "isto" como demonstrativos. Não use "esse" e "isso". Para um item que o texto já mostrou, repita o nome com um artigo.
 - Mantenha os artigos, os sujeitos, os verbos e a conjunção "que". Escreva "certifique-se de que o arquivo existe".
 - Não use formas coloquiais. Escreva "para", e não "pra". Escreva "está", e não "tá".

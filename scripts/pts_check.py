@@ -710,6 +710,13 @@ ABREVIATURA = re.compile(
     re.IGNORECASE,
 )
 
+# RG-9: formas duplas e formas fora do VOLP.
+FORMA_DUPLA = re.compile(r"\b[^\W\d_]+\((?:a|as|os|o)\)(?![\w])", re.IGNORECASE)
+FORMA_NAO_VOLP = re.compile(
+    r"\b(?:todes|elu|delu|nelu|amigues|[^\W\d_]{2,}x(?=s?\b)(?<!ex)(?<!ax)(?<!ix)(?<!ox)(?<!ux)s?|[^\W\d_]+@s?(?![\w.]))",
+    re.IGNORECASE,
+)
+
 # Regra 2.3: somente "este" e "isto" como demonstrativos.
 DEMONSTRATIVO_ESSE = {
     "esse", "essa", "esses", "essas", "isso", "desse", "dessa", "desses", "dessas",
@@ -865,6 +872,9 @@ def check_sentence(sent, mode, report, loc, rigor="pragmatico"):
         report.error(loc, "3.8", f"\"{m.group(0)}\": não use \"se\" passivo ou indeterminado. Use a voz ativa ou o imperativo.")
 
     check_que_indicativo(sent, report, loc)
+    m = FORMA_DUPLA.search(sent) or FORMA_NAO_VOLP.search(sent)
+    if m:
+        report.error(loc, "RG-9", f"forma \"{m.group(0)}\": use \"você\", \"a pessoa\" ou um substantivo coletivo.")
     check_sujeito_condicao(sent, report, loc)
 
     m = TER_QUE.search(sent)
