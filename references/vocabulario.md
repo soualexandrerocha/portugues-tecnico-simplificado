@@ -1,8 +1,11 @@
 # Vocabulário recomendado do PTS
 
+<!-- Arquivo gerado por scripts/gerar_vocabulario.py a partir de references/dicionario.csv. Não edite à mão. -->
+
 Este vocabulário dá as palavras recomendadas do Português Técnico Simplificado (PTS).
 Nós criamos esta lista. Ela não é uma tradução do dicionário do ASD-STE100.
-Cada linha mostra uma palavra, a sua classe gramatical e as suas formas irregulares.
+A fonte desta lista é o arquivo `dicionario.csv`. O arquivo `dicionario.csv` também dá o sentido, a regência, um exemplo e a palavra correspondente do ASD-STE100.
+Cada linha desta lista mostra uma palavra, a sua classe gramatical e as suas formas irregulares.
 
 Formato: `PALAVRA (classe) [formas irregulares]`
 
@@ -24,12 +27,17 @@ Artigos, preposições, contrações, pronomes e conjunções.
 A (art)
 A (prep)
 À (prep)
+ABAIXO DE (prep)
+ACIMA DE (prep)
+AMBOS (pron) [AMBAS]
+ANTES DE (prep)
 AO (prep)
-AONDE (adv)
 APÓS (prep)
 AQUELE (pron) [AQUELA, AQUELES, AQUELAS, ÀQUELE, ÀQUELA]
 AQUILO (pron)
 ATÉ (prep)
+ATRÁS DE (prep)
+CADA (pron)
 COM (prep)
 COMO (conj)
 CONFORME (prep)
@@ -39,25 +47,32 @@ DA (prep) [DAS]
 DAQUELE (prep) [DAQUELA, DAQUELES, DAQUELAS]
 DE (prep)
 DELE (pron) [DELA, DELES, DELAS]
+DENTRO DE (prep)
+DEPOIS DE (prep)
 DESDE (prep)
 DESTE (prep) [DESTA, DESTES, DESTAS, DISTO]
 DO (prep) [DOS]
+DURANTE (prep)
 E (conj)
 ELE (pron) [ELA, ELES, ELAS]
 EM (prep)
+EMBAIXO DE (prep)
 ENQUANTO (conj)
-ENTÃO (adv)
 ENTRE (prep)
 ESTE (pron) [ESTA, ESTES, ESTAS, ISTO]
 EU (pron)
+FORA DE (prep)
+JUNTO DE (prep)
 LHE (pron) [LHES]
 LO (pron) [LA, LOS, LAS]
+LONGE DE (prep)
 MAS (conj)
 ME (pron)
 MEU (pron) [MINHA, MEUS, MINHAS]
 NA (prep) [NAS]
 NAQUELE (prep) [NAQUELA, NAQUELES, NAQUELAS]
 NEM (conj)
+NENHUM (pron) [NENHUMA, NENHUNS, NENHUMAS]
 NESTE (prep) [NESTA, NESTES, NESTAS, NISTO]
 NO (prep) [NOS]
 NÓS (pron)
@@ -66,9 +81,12 @@ NUM (prep) [NUMA]
 O (art) [OS, AS]
 O (pron) [OS, AS]
 OU (conj)
+OUTRO (pron) [OUTRA, OUTROS, OUTRAS]
 PARA (prep)
 PELO (prep) [PELA, PELOS, PELAS]
 POR (prep)
+POR CAUSA DE (prep)
+POR MEIO DE (prep)
 PORQUE (conj)
 QUAL (pron) [QUAIS]
 QUALQUER (pron) [QUAISQUER]
@@ -91,18 +109,16 @@ VOCÊ (pron) [VOCÊS]
 ## A
 
 ABAIXO (adv)
-ABAIXO DE (prep)
 ABASTECER (v)
 ABERTURA (s)
 ABRIR (v) [ABERTO, ABERTA, ABERTOS, ABERTAS]
 ABSORVER (v)
+AÇÃO (s)
 ACEITAR (v) [ACEITO, ACEITA, ACEITOS, ACEITAS]
 ACENDER (v) [ACESO, ACESA, ACESOS, ACESAS]
 ACESSO (s)
 ACIDENTE (s)
 ACIMA (adv)
-ACIMA DE (prep)
-AÇÃO (s)
 ACOPLAR (v)
 ACORDO (s)
 ACRESCENTAR (v)
@@ -130,16 +146,15 @@ ALTO (adj)
 ALTURA (s)
 ALVO (s)
 AMBIENTE (s)
-AMBOS (pron) [AMBAS]
 AMOSTRA (s)
 ANALISAR (v)
 ANÁLISE (s)
 ÂNGULO (s)
 ANTERIOR (adj)
 ANTES (adv)
-ANTES DE (prep)
 ANUAL (adj)
 AO MESMO TEMPO (adv)
+AONDE (adv)
 APAGAR (v)
 APARECER (v)
 APARELHO (s)
@@ -164,15 +179,14 @@ ATINGIR (v)
 ATIVAR (v)
 ATIVO (adj)
 ATRÁS (adv)
-ATRÁS DE (prep)
 ATRASO (s)
 ATRIBUIR (v)
 ATUAL (adj)
 ATUALIZAR (v)
 AUMENTAR (v)
 AUMENTO (s)
-AUTOMÁTICO (adj)
 AUTOMATICAMENTE (adv)
+AUTOMÁTICO (adj)
 AUXILIAR (adj)
 AVISO (s)
 
@@ -194,7 +208,6 @@ BUSCAR (v)
 ## C
 
 CABO (s)
-CADA (pron)
 CAIR (v) [CAI, CAEM, CAIU, CAÍRAM, CAIA, CAIAM, CAÍDO]
 CAIXA (s)
 CALCULAR (v)
@@ -288,22 +301,21 @@ CUSTO (s)
 
 ## D
 
+DADO (s)
 DANIFICAR (v)
 DANO (s)
 DAR (v) [DÁ, DÃO, DEU, DERAM, DEMOS, DARÁ, DARÃO, DÊ, DEEM, DER, DEREM, DADO, DADA]
-DADO (s)
 DATA (s)
 DEFEITO (s)
 DEFINIR (v)
 DEIXAR (v)
 DENTRO (adv)
-DENTRO DE (prep)
 DEPENDER (v)
 DEPOIS (adv)
-DEPOIS DE (prep)
 DESATIVAR (v)
 DESCARREGAR (v)
 DESCARTAR (v)
+DESCONECTAR (v)
 DESCREVER (v) [DESCRITO, DESCRITA, DESCRITOS, DESCRITAS]
 DESCRIÇÃO (s)
 DESEMPENHO (s)
@@ -311,9 +323,8 @@ DESENERGIZAR (v)
 DESLIGAR (v)
 DESLOCAR (v)
 DESMONTAR (v)
-DESTRUIR (v) [DESTRÓI, DESTROEM]
-DESCONECTAR (v)
 DESTINO (s)
+DESTRUIR (v) [DESTRÓI, DESTROEM]
 DETALHE (s)
 DEVAGAR (adv)
 DEVER (v)
@@ -324,19 +335,19 @@ DIFERENTE (adj)
 DIFÍCIL (adj)
 DIMINUIR (v)
 DIREÇÃO (s)
+DIREITO (adj)
 DIRETAMENTE (adv)
 DIRETO (adj)
-DIREITO (adj)
 DISPONÍVEL (adj)
 DISPOSITIVO (s)
 DISTÂNCIA (s)
 DISTRIBUIR (v)
 DIVIDIR (v)
 DIZER (v) [DIZ, DIZEM, DISSE, DISSERAM, DIRÁ, DIRÃO, DIGA, DIGAM, DISSER, DITO, DITA]
+DOBRO (s)
 DOCUMENTO (s)
 DUPLO (adj)
 DURAÇÃO (s)
-DURANTE (prep)
 
 ## E
 
@@ -345,7 +356,6 @@ ELÉTRICO (adj)
 ELEVAR (v)
 ELIMINAR (v)
 EMBAIXO (adv)
-EMBAIXO DE (prep)
 EMERGÊNCIA (s)
 EMPURRAR (v)
 ENCAIXAR (v)
@@ -353,6 +363,7 @@ ENCHER (v)
 ENCONTRAR (v)
 ENERGIA (s)
 ENERGIZAR (v)
+ENTÃO (adv)
 ENTRADA (s)
 ENTRAR (v)
 ENTREGAR (v) [ENTREGUE, ENTREGUES]
@@ -365,8 +376,8 @@ ESCOLHER (v)
 ESCREVER (v) [ESCRITO, ESCRITA, ESCRITOS, ESCRITAS]
 ESPAÇO (s)
 ESPECIAL (adj)
-ESPECÍFICO (adj)
 ESPECIFICAR (v)
+ESPECÍFICO (adj)
 ESPERAR (v)
 ESQUERDO (adj)
 ESTADO (s)
@@ -392,9 +403,9 @@ EXTREMIDADE (s)
 FÁCIL (adj)
 FACILMENTE (adv)
 FAIXA (s)
+FALAR (v)
 FALHA (s)
 FALHAR (v)
-FALAR (v)
 FALTA (s)
 FAZER (v) [FAZ, FAZEM, FAZEMOS, FIZ, FEZ, FIZERAM, FIZEMOS, FARÁ, FARÃO, FAREMOS, FAÇA, FAÇAM, FAÇAMOS, FIZER, FIZEREM, FIZERMOS, FEITO, FEITA, FEITOS, FEITAS]
 FECHAR (v)
@@ -408,16 +419,15 @@ FLUXO (s)
 FOLGA (s)
 FONTE (s)
 FORA (adv)
-FORA DE (prep)
 FORÇA (s)
 FORMA (s)
 FORMATO (s)
 FORNECER (v)
 FORTE (adj)
 FRACO (adj)
+FRENTE (s)
 FREQUÊNCIA (s)
 FREQUENTE (adj)
-FRENTE (s)
 FRIO (adj)
 FUNÇÃO (s)
 FUNCIONAR (v)
@@ -458,8 +468,8 @@ INDICAR (v)
 INFERIOR (adj)
 INFORMAÇÃO (s)
 INFORMAR (v)
-INÍCIO (s)
 INICIAR (v)
+INÍCIO (s)
 INSERIR (v) [INSIRA, INSIRAM]
 INSPECIONAR (v)
 INSTALAÇÃO (s)
@@ -478,7 +488,6 @@ ITEM (s)
 JÁ (adv)
 JUNTAR (v)
 JUNTO (adv)
-JUNTO DE (prep)
 
 ## L
 
@@ -502,7 +511,6 @@ LISTA (s)
 LOCAL (s)
 LOGO (adv)
 LONGE (adv)
-LONGE DE (prep)
 LONGO (adj)
 LUZ (s)
 
@@ -531,6 +539,7 @@ MENOR (adj)
 MENOS (adv)
 MENSAGEM (s)
 MESMO (adj)
+METADE (s)
 MÉTODO (s)
 MÍNIMO (adj)
 MÍNIMO (s)
@@ -556,7 +565,6 @@ MUITO (adj)
 
 NÃO (adv)
 NECESSÁRIO (adj)
-NENHUM (pron) [NENHUMA, NENHUNS, NENHUMAS]
 NÍVEL (s)
 NOME (s)
 NORMAL (adj)
@@ -581,7 +589,6 @@ OPERAR (v)
 OPOSTO (adj)
 ORDEM (s)
 ORIGINAL (adj)
-OUTRO (pron) [OUTRA, OUTROS, OUTRAS]
 
 ## P
 
@@ -597,6 +604,7 @@ PASSO (s)
 PEÇA (s)
 PEDIDO (s)
 PEDIR (v) [PEÇA, PEÇAM, PEÇO]
+PEQUENO (adj)
 PERDA (s)
 PERDER (v) [PERCA, PERCAM, PERCO]
 PERIGO (s)
@@ -608,9 +616,6 @@ PERMITIR (v)
 PESADO (adj)
 PESO (s)
 PESSOA (s)
-PEQUENO (adj)
-POR CAUSA DE (prep)
-POR MEIO DE (prep)
 PODER (v) [PODE, PODEM, PODEMOS, POSSO, PÔDE, PUDERAM, PODERÁ, POSSA, POSSAM, PUDER, PUDEREM]
 PONTA (s)
 PONTO (s)
@@ -652,8 +657,8 @@ QUENTE (adj)
 
 ## R
 
-RÁPIDO (adj)
 RAPIDAMENTE (adv)
+RÁPIDO (adj)
 RECEBER (v)
 RECOMENDAR (v)
 RECUSAR (v)
@@ -732,8 +737,8 @@ TEMPORÁRIO (adj)
 TENSÃO (s)
 TER (v) [TEM, TÊM, TEMOS, TENHO, TEVE, TIVERAM, TIVEMOS, TERÁ, TERÃO, TENHA, TENHAM, TIVER, TIVEREM, TIVERMOS]
 TERMINAR (v)
-TESTE (s)
 TESTAR (v)
+TESTE (s)
 TEXTO (s)
 TIPO (s)
 TIRAR (v)
@@ -823,8 +828,6 @@ SÉTIMO (num)
 OITAVO (num)
 NONO (num)
 DÉCIMO (num)
-METADE (s)
-DOBRO (s)
 
 ## Palavras com sentido restrito
 

@@ -7,6 +7,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- `references/dicionario.csv`: o dicionário do PTS em CSV. Este arquivo é a fonte do vocabulário. As colunas são: palavra, classe, status, sentido_n, sentido, formas_irregulares, regencia, alternativas, exemplo_pts, exemplo_nao_pts, ste e nota. A coluna `ste` dá somente a palavra-chave do ASD-STE100, sem texto da ASD.
+- `scripts/gerar_vocabulario.py`: gera `references/vocabulario.md` a partir de `dicionario.csv`. Com `--check`, a ferramenta falha se os dois arquivos são diferentes. O fluxo de CI executa esta verificação.
 - RG-9: linguagem neutra para pessoas. Use "você", substantivos coletivos e substantivos que não mudam com o gênero. Não use formas duplas ("o(a)") nem formas fora do VOLP ("todes", "todxs", "tod@s"). A ferramenta aponta estas formas. Esta recomendação adapta a GR-7 do ASD-STE100.
 - RG-8 e `references/falsos-cognatos.csv`: falsos cognatos do inglês para o português em textos técnicos (por exemplo, "push" e "puxar", "injury" e "injúria"). Esta recomendação adapta a GR-5 do ASD-STE100.
 - RG-7: não use abreviaturas latinas ("e.g.", "i.e.", "etc.") nem abreviaturas de palavras comuns ("p. ex.", "obs."). A ferramenta aponta estas abreviaturas. Esta recomendação corresponde à GR-6 do ASD-STE100.
@@ -17,6 +19,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Alterado
 
+- A ferramenta de verificação lê o vocabulário de `dicionario.csv`. A opção `--vocabulario` aceita um arquivo CSV ou um arquivo no formato de `vocabulario.md`. As palavras com o status "nao_aprovada" não entram no vocabulário.
 - Regra 3.2: depois de "que", use o indicativo ("Certifique-se de que a válvula está fechada"). O presente do subjuntivo saiu da lista de formas permitidas. Isto remove a contradição com a RG-1.
 - Vocabulário: as formas ESTEJA e ESTEJAM saíram do verbo ESTAR.
 - Regra 7.1: o tradutor mantém o nível de risco do original e usa um só conjunto de palavras de aviso em cada documento. Uma tabela relaciona WARNING/CAUTION do ASD-STE100 e DANGER/WARNING/CAUTION/NOTICE da ANSI Z535 e da ISO 3864-2 às palavras em português. Motivo: "CUIDADO" tem sentidos diferentes no ASD-STE100 (dano ao equipamento) e na ABNT NBR ISO 3864-2 (lesão leve).

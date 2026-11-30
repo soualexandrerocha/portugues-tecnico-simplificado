@@ -37,7 +37,8 @@ Texto depois da mudança:
 |---|---|
 | `SKILL.md` | As instruções principais para o modelo de linguagem |
 | `references/regras-de-escrita.md` | Todas as regras de escrita com exemplos |
-| `references/vocabulario.md` | O vocabulário recomendado com formas e classes |
+| `references/vocabulario.md` | O vocabulário recomendado com formas e classes. Este arquivo é gerado a partir de `dicionario.csv` |
+| `references/dicionario.csv` | O dicionário: a fonte do vocabulário, com sentido, regência, exemplos e a palavra correspondente do ASD-STE100 |
 | `references/substituicoes.md` | Substituições para termos burocráticos e termos de IA |
 | `examples/antes-depois.md` | Exemplos de textos antes e depois da mudança |
 | `examples/comunicacao-agentes.md` | Exemplos de handoff entre agentes, diffs e diagramas |

@@ -514,25 +514,47 @@ def _conjugar(inf):
     return out
 
 
-def load_word_list(path):
-    """Lê vocabulario.md e devolve o conjunto de formas permitidas."""
-    approved = set()
-    line_re = re.compile(r"^([^\W\d_a-zà-ÿ][^a-zà-ÿ\[\]()]*?)\s+\(([a-z, ]+)\)(?:\s+\[(.*?)\])?\s*$")
-    for line in Path(path).read_text(encoding="utf-8").splitlines():
-        m = line_re.match(line.strip())
+VOCAB_PADRAO = Path(__file__).resolve().parent.parent / "references" / "dicionario.csv"
+_LINHA_MD = re.compile(r"^([^\W\d_a-zà-ÿ][^a-zà-ÿ\[\]()]*?)\s+\(([a-z, ]+)\)(?:\s+\[(.*?)\])?\s*$")
+
+
+def ler_entradas(path):
+    """Devolve as palavras aprovadas como (palavra, classes, formas irregulares).
+
+    Lê dicionario.csv (a fonte do vocabulário) ou um arquivo no formato de vocabulario.md.
+    """
+    path = Path(path)
+    entradas = []
+    if path.suffix.lower() == ".csv":
+        import csv
+        with open(path, encoding="utf-8", newline="") as fh:
+            for l in csv.DictReader(fh):
+                if l.get("status", "aprovada") != "aprovada":
+                    continue
+                formas = [f.strip() for f in (l.get("formas_irregulares") or "").split("|") if f.strip()]
+                entradas.append((l["palavra"].strip(), [l["classe"].strip()], formas))
+        return entradas
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = _LINHA_MD.match(line.strip())
         if not m:
             continue
         head, classes, forms = m.groups()
-        head = head.strip().lower()
-        words = head.split()
+        formas = [f.strip() for f in forms.split(",")] if forms else []
+        entradas.append((head.strip(), [c.strip() for c in classes.split(",")], formas))
+    return entradas
+
+
+def load_word_list(path):
+    """Lê o vocabulário (dicionario.csv ou vocabulario.md) e devolve o conjunto de formas permitidas."""
+    approved = set()
+    for head, cls_list, formas in ler_entradas(path):
+        words = head.lower().split()
         for w in words:
             approved.add(w)
-        cls_list = [c.strip() for c in classes.split(",")]
-        if forms:
-            for f in forms.split(","):
-                for w in f.strip().lower().split():
-                    approved.add(w)
-                    approved |= _plurais(w) if not w.endswith("s") else {w}
+        for f in formas:
+            for w in f.lower().split():
+                approved.add(w)
+                approved |= _plurais(w) if not w.endswith("s") else {w}
         for cls in cls_list:
             for w in words:
                 if cls == "v":
@@ -673,20 +695,15 @@ def formas_futuro_subjuntivo(path=None):
     if _FUT_SUBJ_CACHE is not None and path is None:
         return _FUT_SUBJ_CACHE
     if path is None:
-        path = Path(__file__).resolve().parent.parent / "references" / "vocabulario.md"
+        path = VOCAB_PADRAO
     out = set(FUT_SUBJ_IRREG)
     if Path(path).exists():
-        verbo = re.compile(r"^([A-ZÀ-Ú]+)\s+\(v\)(?:\s+\[(.*?)\])?")
-        for line in Path(path).read_text(encoding="utf-8").splitlines():
-            m = verbo.match(line.strip())
-            if not m:
+        for head, classes, formas in ler_entradas(path):
+            if "v" not in classes or " " in head:
                 continue
-            inf, formas = m.group(1).lower(), m.group(2)
-            irreg = set()
-            if formas:
-                irreg = {f.strip().lower() for f in formas.split(",")
-                         if f.strip().lower().endswith(("er", "erem"))}
-                out |= irreg
+            inf = head.lower()
+            irreg = {f.lower() for f in formas if f.lower().endswith(("er", "erem"))}
+            out |= irreg
             # Sem forma irregular, o futuro do subjuntivo é igual ao infinitivo.
             if not irreg and inf.endswith(("ar", "er", "ir")):
                 out |= {inf, inf + "em"}
@@ -763,14 +780,12 @@ def formas_subjuntivo(path=None):
     if _SUBJ_CACHE is not None and path is None:
         return _SUBJ_CACHE
     if path is None:
-        path = Path(__file__).resolve().parent.parent / "references" / "vocabulario.md"
+        path = VOCAB_PADRAO
     subj, ind = set(SUBJ_IRREG), set()
     if Path(path).exists():
-        verbo = re.compile(r"^([A-ZÀ-Ú]+)\s+\(v\)")
-        for line in Path(path).read_text(encoding="utf-8").splitlines():
-            m = verbo.match(line.strip())
-            if m:
-                a, b = _subjuntivo_regular(m.group(1).lower())
+        for head, classes, _ in ler_entradas(path):
+            if "v" in classes and " " not in head:
+                a, b = _subjuntivo_regular(head.lower())
                 subj |= a
                 ind |= b
     # Formas curtas como "de" (de "dar") são palavras comuns. "dê" está em SUBJ_IRREG.
@@ -1010,7 +1025,7 @@ def main():
     ap.add_argument("--formato", choices=["texto", "json", "agente"],
                     default="texto", help="formato de saída: texto (padrão), json ou agente")
     ap.add_argument("--vocabulario", default=None,
-                    help="caminho para vocabulario.md (padrão: ../references/vocabulario.md)")
+                    help="caminho para o vocabulário: dicionario.csv ou vocabulario.md (padrão: ../references/dicionario.csv)")
     ap.add_argument("--sem-vocabulario", action="store_true",
                     help="não compara as palavras com o vocabulário")
     args = ap.parse_args()
@@ -1023,7 +1038,7 @@ def main():
     if rigor == "estrito":
         wl = args.vocabulario
         if wl is None:
-            default = Path(__file__).resolve().parent.parent / "references" / "vocabulario.md"
+            default = VOCAB_PADRAO
             wl = default if default.exists() else None
         if wl:
             approved = load_word_list(wl)

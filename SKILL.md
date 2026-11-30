@@ -18,7 +18,7 @@ Um texto em PTS é claro para leitores com pouca leitura técnica e é fácil de
 Obedeça às regras deste arquivo em todo o texto técnico que você escrever.
 As regras deste arquivo são as regras mais importantes.
 O conjunto completo de regras está em `references/regras-de-escrita.md`.
-O vocabulário recomendado está em `references/vocabulario.md`.
+O vocabulário recomendado está em `references/vocabulario.md`. A fonte do vocabulário é `references/dicionario.csv`.
 
 ## Escopo
 
@@ -139,7 +139,7 @@ Esta regra vale para qualquer sistema com vários agentes, por exemplo subagente
 A ferramenta de verificação tem dois níveis de rigor:
 
 - **Modo Pragmático (`--rigor pragmatico`)**: Padrão para software, nuvem e agentes. A ferramenta aceita termos técnicos modernos sem alertas de vocabulário. A ferramenta mantém tolerância zero com gerúndio, voz passiva, frases longas e slop.
-- **Modo Estrito (`--rigor estrito`)**: Indicado para manuais industriais e aeroespaciais. A ferramenta compara cada palavra com o vocabulário fechado de `references/vocabulario.md`.
+- **Modo Estrito (`--rigor estrito`)**: Indicado para manuais industriais e aeroespaciais. A ferramenta compara cada palavra com o vocabulário fechado de `references/dicionario.csv`.
 
 ## Passo 10: Ciclo de auto-correção do agente (Self-Linting Loop)
 
@@ -190,6 +190,7 @@ Você também deve comparar as suas palavras com `references/vocabulario.md`.
 
 - `references/regras-de-escrita.md`: todas as regras e recomendações, com exemplos. Leia este arquivo quando você reescrever um documento ou quando uma regra não estiver clara.
 - `references/vocabulario.md`: o vocabulário recomendado, com classes gramaticais e formas irregulares.
+- `references/dicionario.csv`: a fonte do vocabulário. Cada linha dá a palavra, a classe, o status (aprovada ou não aprovada) e o sentido. A linha também dá as formas irregulares, a regência, as alternativas, os exemplos e a palavra do ASD-STE100.
 - `references/substituicoes.md`: substituições para palavras frequentes que o PTS não recomenda, e as categorias de nomes técnicos e de verbos técnicos.
 - `references/falsos-cognatos.csv`: falsos cognatos frequentes entre o inglês e o português em textos técnicos.
 - `references/correspondencia-ste100.md`: a relação entre cada regra do PTS e a regra do ASD-STE100 Issue 9.
