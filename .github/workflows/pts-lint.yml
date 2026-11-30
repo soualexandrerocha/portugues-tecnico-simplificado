@@ -28,6 +28,10 @@ jobs:
         run: |
           python3 scripts/gerar_vocabulario.py --check
 
+      - name: Validar os exemplos no modo estrito
+        run: |
+          python3 scripts/pts_check.py --rigor estrito --formato agente examples/*.md
+
       - name: Validar arquivos Markdown com o linter PTS
         run: |
           python3 scripts/pts_check.py --rigor pragmatico --formato agente SKILL.md README.md references/regras-de-escrita.md references/substituicoes.md references/correspondencia-ste100.md examples/*.md

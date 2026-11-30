@@ -54,7 +54,7 @@ Os dois tipos têm limites diferentes. Não misture os dois tipos no mesmo pará
 - Se não houver um agente, use "você" ou "nós" como sujeito.
 - Use somente "poder" (possibilidade) e "dever" (obrigação) como verbos auxiliares. Use "dever" somente para obrigação, nunca para probabilidade.
 - Não use o futuro do pretérito. Não escreva "deveria", "poderia", "seria" ou "teria".
-- Você pode usar "estar" + particípio para indicar um estado: "Os fios estão desconectados." Não use "ser" + particípio, pois "ser" + particípio indica voz passiva.
+- Você pode usar "estar" + particípio para mostrar um estado: "Os fios estão desconectados." Não use "ser" + particípio, pois "ser" + particípio é a voz passiva.
 
 ## Passo 3: Obedeça às regras de frase
 
@@ -67,7 +67,7 @@ Os dois tipos têm limites diferentes. Não misture os dois tipos no mesmo pará
 - Quando uma condição vem antes de uma ordem, coloque uma vírgula depois da condição. "Se a luz acender, pare o motor."
 - Escreva o sujeito em todas as orações com um verbo conjugado, também depois de "se" e "quando". Escreva "Se você remover o painel", e não "Se remover o painel". O imperativo não tem sujeito.
 - Use uma linguagem neutra para pessoas: "você", "a pessoa", "a equipe". Não use "o(a)", "todes" ou "tod@s".
-- Use somente "este" e "isto" como demonstrativos. Não use "esse" e "isso". Para um item que o texto já mostrou, repita o nome com um artigo.
+- Use somente "este" e "isto" como demonstrativos. Não use "esse" e "isso". Para um item que o texto já mostrou, escreva o nome de novo com um artigo.
 - Mantenha os artigos, os sujeitos, os verbos e a conjunção "que". Escreva "certifique-se de que o arquivo existe".
 - Não use formas coloquiais. Escreva "para", e não "pra". Escreva "está", e não "tá".
 - Não use ponto e vírgula. Escreva duas frases.
@@ -78,7 +78,7 @@ Os dois tipos têm limites diferentes. Não misture os dois tipos no mesmo pará
 - Use somente: palavras de `references/vocabulario.md`, nomes técnicos e verbos técnicos.
 - Um nome técnico é o nome oficial de uma peça, ferramenta, material, sistema, documento ou termo do seu assunto. Exemplos: "motor", "firewall", "chave de torque", "SKILL.md".
 - Use cada palavra com um único sentido. "Verificar" significa "examinar para saber se está correto". Não use "verificar" com o sentido de "acontecer".
-- Use um nome para um item no texto inteiro. Não troque o nome do mesmo item.
+- Use um nome para um item no texto inteiro. Não mude o nome do mesmo item.
 - Não use mais de três complementos com "de" em sequência. Escreva "a calibração da resistência da conexão", e não "a calibração da resistência da conexão da luz da pista".
 - Use o verbo direto, e não um verbo genérico com substantivo. Escreva "remova", e não "efetue a remoção". Escreva "instale", e não "realize a instalação".
 - Não use palavras vagas. Escreva a quantidade, o nome ou a ação específica.
@@ -94,7 +94,7 @@ Os dois tipos têm limites diferentes. Não misture os dois tipos no mesmo pará
 - Original ANSI Z535 ou ISO 3864-2: use "PERIGO", "ATENÇÃO", "CUIDADO" (lesão leve) e "AVISO" (dano a objetos).
 - A tabela completa está na regra 7.1 de `references/regras-de-escrita.md`.
 - Use "NOTA" somente para dar informação. Uma nota não dá ordens.
-- Comece com uma ordem ou uma condição simples. Depois, diga o risco.
+- Comece com uma ordem ou uma condição simples. Depois, informe o risco.
 - Exemplo: "ADVERTÊNCIA: Não toque no conector. O conector pode ter uma tensão perigosa."
 
 ## Passo 6: Além do texto puro (Beyond Text)
@@ -109,22 +109,22 @@ Os dois tipos têm limites diferentes. Não misture os dois tipos no mesmo pará
 
 ## Passo 7: Filtro anti-slop de modelos de linguagem (Regra anti-slop)
 
-Modelos de linguagem usam palavras vazias que consomem tokens e atrapalham a comunicação técnica.
-Em todo texto técnico e em mensagens entre agentes, elimine todos os vícios de linguagem:
+Modelos de linguagem usam palavras vazias que usam tokens sem necessidade e atrapalham a comunicação técnica.
+Em todo texto técnico e em mensagens entre agentes, remova todos os vícios de linguagem:
 
 - Não use saudações ou cortesias: "Certamente!", "Com certeza!", "Olá!", "Com prazer!".
 - Não use clichês de transição: "Vale destacar que", "É importante notar que", "Cabe ressaltar que".
 - Não use conclusões genéricas: "Espero ter ajudado!", "Em suma", "Fique à vontade para perguntar".
 - Não use emojis em procedimentos técnicos ou mensagens entre agentes.
-- Comece direto com a resposta técnica e termine logo após o último passo.
+- Comece direto com a resposta técnica e pare logo após o último passo.
 
 ## Passo 8: Modo de comparação (Diff) e protocolo de handoff entre agentes
 
-Ao revisar textos de usuários ou de outros agentes, apresente a alteração com justificativa:
+Ao examinar e corrigir textos de usuários ou de outros agentes, apresente a alteração com justificativa:
 
 - Mostre o texto original.
-- Mostre o texto revisado em PTS.
-- Indique cada regra aplicada e o motivo da mudança.
+- Mostre o texto corrigido em PTS.
+- Mostre cada regra aplicada e o motivo da mudança.
 
 Ao transferir uma tarefa para outro agente (handoff), use a estrutura de quatro campos.
 Esta regra vale para qualquer sistema com vários agentes, por exemplo subagentes do Claude Code ou o Hermes Agent.
@@ -139,7 +139,7 @@ Esta regra vale para qualquer sistema com vários agentes, por exemplo subagente
 A ferramenta de verificação tem dois níveis de rigor:
 
 - **Modo Pragmático (`--rigor pragmatico`)**: Padrão para software, nuvem e agentes. A ferramenta aceita termos técnicos modernos sem alertas de vocabulário. A ferramenta mantém tolerância zero com gerúndio, voz passiva, frases longas e slop.
-- **Modo Estrito (`--rigor estrito`)**: Indicado para manuais industriais e aeroespaciais. A ferramenta compara cada palavra com o vocabulário fechado de `references/dicionario.csv`.
+- **Modo Estrito (`--rigor estrito`)**: Use este modo para manuais industriais e aeroespaciais. A ferramenta compara cada palavra com o vocabulário fechado de `references/dicionario.csv`.
 
 ## Passo 10: Ciclo de auto-correção do agente (Self-Linting Loop)
 
@@ -152,26 +152,26 @@ Se você é um agente de inteligência artificial, opere neste ciclo fechado:
    Exemplo de uma instalação no Claude Code: `~/.claude/skills/portugues-tecnico-simplificado`.
    Se o comando `python3` não existe, use `python`.
 3. Leia os erros apontados no relatório.
-4. Ajuste cada frase com erro: divida frases longas, remova gerúndios e elimine expressões prolixas.
-5. Verifique o texto de novo.
-6. Entregue a resposta somente quando a ferramenta indicar zero erros.
+4. Ajuste cada frase com erro: divida frases longas, remova gerúndios e remova expressões prolixas.
+5. Examine o texto de novo com a ferramenta.
+6. Dê a resposta somente quando a ferramenta mostrar zero erros.
 
 Se o seu ambiente não permite executar comandos, aplique a lista de verificação manual abaixo antes de responder.
 
 ## Passo 11: Verifique o seu texto
 
-Depois de escrever, verifique o seu texto. Faça estes passos:
+Depois de escrever, examine o seu texto. Faça estes passos:
 
 1. Se você pode executar scripts, execute o ciclo do Passo 10.
-2. Se você não pode executar scripts, revise o texto manualmente com a lista abaixo.
+2. Se você não pode executar scripts, examine o texto manualmente com a lista abaixo.
 3. Corrija cada erro.
-4. Verifique o texto de novo. Pare somente quando o texto não tiver erros.
+4. Examine o texto de novo. Pare somente quando o texto não tiver erros.
 
 Lista de verificação manual:
 
 - Procure ponto e vírgula e formas coloquiais. Remova-os.
 - Procure saudações de cortesia, clichês de transição, conclusões genéricas e emojis. Remova-os.
-- Procure palavras terminadas em "-ando", "-endo" e "-indo". Reescreva os gerúndios.
+- Procure palavras com o fim "-ando", "-endo" ou "-indo". Reescreva os gerúndios.
 - Procure "tem", "tinha", "havia" e "há" antes de um particípio. Use o pretérito perfeito.
 - Procure "deveria", "poderia", "seria", "talvez" e "recomenda-se". Substitua ou remova.
 - Procure orações sem sujeito, principalmente em textos descritivos. Escreva o sujeito.

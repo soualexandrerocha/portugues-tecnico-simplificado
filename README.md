@@ -12,7 +12,7 @@ Nós adaptamos as regras do ASD-STE100 para a gramática e para os problemas com
 Um texto em PTS é claro, direto e fácil de entender.
 
 Esta skill é ideal para documentação de software e para equipes de agentes.
-A skill funciona com qualquer sistema de agentes, por exemplo subagentes do Claude Code ou o Hermes Agent.
+A skill opera com qualquer sistema de agentes, por exemplo subagentes do Claude Code ou o Hermes Agent.
 
 A própria documentação desta skill obedece às regras do PTS. Este README está em PTS.
 
@@ -58,18 +58,18 @@ Texto depois da mudança:
 git clone https://github.com/soualexandrerocha/portugues-tecnico-simplificado.git ~/.claude/skills/portugues-tecnico-simplificado
 ```
 
-2. Peça ao Claude para escrever ou revisar documentação técnica em PTS.
+2. Peça ao Claude para escrever ou corrigir documentação técnica em PTS.
 3. O Claude encontra a skill e obedece às regras.
 
 Você também pode chamar a skill diretamente: `/portugues-tecnico-simplificado`.
 
 ### Em outros agentes e equipes de agentes
 
-A skill funciona em qualquer agente que lê arquivos `SKILL.md`. O Hermes Agent é um exemplo.
+A skill opera em qualquer agente que lê arquivos `SKILL.md`. O Hermes Agent é um exemplo.
 
 1. Adicione este repositório ou o arquivo `SKILL.md` às skills do seu agente.
 2. Agentes de documentação e revisão usam o ciclo de auto-correção com `--formato agente`.
-3. Agentes comunicam tarefas com o cabeçalho estruturado de handoff, sem saudações ou palavras vazias.
+3. Agentes informam tarefas com o cabeçalho estruturado de handoff, sem saudações ou palavras vazias.
 
 ### No Antigravity / Gemini
 
@@ -134,7 +134,7 @@ python3 -m unittest discover tests
 
 A ferramenta não encontra todos os erros.
 A ferramenta não sabe se uma palavra tem o sentido correto no contexto.
-Uma pessoa deve revisar documentos críticos.
+Uma pessoa deve examinar os documentos críticos.
 Esta skill não é um documento oficial da ASD.
 Esta skill não garante conformidade com nenhuma norma governamental ou aeroespacial.
 
@@ -165,19 +165,19 @@ A coluna `ste` dá somente a palavra-chave. Ela não reproduz o texto do ASD-STE
 
 ### Como o vocabulário muda
 
-O vocabulário atual é uma versão inicial. Nós escolhemos as palavras com uma regra simples:
+O vocabulário atual é uma versão inicial. Nós selecionamos as palavras com uma regra simples:
 
-- Se o ASD-STE100 não aprova a palavra e dá uma alternativa que existe no PTS, a palavra sai do vocabulário. Ela fica no CSV com o status `nao_aprovada` e com a alternativa.
+- Uma palavra sai do vocabulário quando ela não está aprovada no ASD-STE100 e tem uma alternativa no PTS. Ela fica no CSV com o status `nao_aprovada` e com a alternativa.
 - Os verbos de processos de computador (por exemplo, "configurar" e "salvar") ficam como verbos técnicos (regra 1.12).
 - Se não existe uma alternativa natural no PTS, a palavra fica no vocabulário.
 
 Depois, nós medimos o uso real e mudamos o vocabulário conforme os dados.
 A ferramenta de verificação aponta cada palavra não recomendada e dá a alternativa (regra 1.1). No modo pragmático, a ferramenta mostra um aviso. No modo estrito, a ferramenta mostra um erro.
-Use `--estatisticas` para ver quantas vezes cada palavra não recomendada aparece. Uma palavra com muitos falsos alarmes (por exemplo, "junta" como nome de peça) é um motivo para revisar a decisão.
+Use `--estatisticas` para ver o número de ocorrências de cada palavra não recomendada. Uma palavra com muitos falsos alarmes (por exemplo, "junta" como nome de peça) é um motivo para examinar a decisão de novo.
 
 ## Origem e licença
 
 Esta skill é uma adaptação para o português do Brasil da skill `simplified-technical-english` de 0xpili.
 As regras de base vêm dos princípios do ASD-STE100 Issue 7 (2017).
-Nós criamos o vocabulário em `references/vocabulario.md` especialmente para o português.
+Nós fizemos o vocabulário em `references/vocabulario.md` especialmente para o português.
 O texto desta skill e seus scripts têm a licença MIT. Consulte `LICENSE` e `NOTICE.md`.

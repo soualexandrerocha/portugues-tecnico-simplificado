@@ -571,6 +571,9 @@ def load_word_list(path):
 
 
 _NAO_REC_CACHE = {}
+# Formas de verbos não recomendados que, em texto técnico, quase sempre são nomes.
+# Lista feita com base nos falsos alarmes medidos ("o cobre", "a junta").
+HOMOGRAFOS_NOMES = {"cobre", "junta", "juntas"}
 
 
 def nao_recomendadas(path=None):
@@ -601,7 +604,7 @@ def nao_recomendadas(path=None):
                     if f.strip():
                         formas.add(f.strip().lower())
                 for f in formas:
-                    if f not in aprovadas:
+                    if f not in aprovadas and f not in HOMOGRAFOS_NOMES:
                         out[f] = (l["palavra"].strip(), l["alternativas"].strip())
     _NAO_REC_CACHE[path] = out
     return out

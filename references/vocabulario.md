@@ -239,6 +239,7 @@ COMPLETAMENTE (adv)
 COMPLETAR (v)
 COMPLETO (adj)
 COMPONENTE (s)
+COMPOSTO (adj)
 COMPRIMENTO (s)
 COMUM (adj)
 CONDIÇÃO (s)
@@ -768,6 +769,7 @@ Estas palavras têm um único sentido no PTS. Não use estas palavras com outro 
 | CHAVE (s) | interruptor ou ferramenta | solução de um problema |
 | COLOCAR (v) | Mudar um item para uma posição ou um local | dizer uma opinião |
 | COMPLETAR (v) | Fazer tudo que é necessário até o fim de uma tarefa | encher até o nível (use ENCHER) |
+| COMPOSTO (adj) | Que tem duas ou mais partes | calmo |
 | CONDUZIR (v) | Fazer a corrente elétrica, o calor ou um fluido passar | dirigir um veículo |
 | CORRENTE (s) | corrente elétrica ou de fluido | corrente de metal (use o nome técnico) |
 | DADO (s) | informação | peça de jogo |

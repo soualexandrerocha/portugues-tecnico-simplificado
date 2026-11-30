@@ -7,6 +7,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- CI: os exemplos (`examples/*.md`) passam pela ferramenta de verificação no modo estrito. Um teste verifica os exemplos do dicionário no modo estrito.
+- Vocabulário: COMPOSTO (adj).
 - A ferramenta de verificação aponta as palavras não recomendadas do dicionário e dá a alternativa (regra 1.1): aviso no modo pragmático, erro no modo estrito.
 - Opção `--estatisticas`: contagem das ocorrências por regra e por palavra não recomendada. Na saída JSON, a chave `estatisticas` dá os mesmos dados.
 - Vocabulário: APROVADO (adj), APROVAÇÃO (s), DANIFICADO (adj). AOS entrou nas formas de AO.
@@ -24,6 +26,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Alterado
 
+- Os arquivos da skill obedecem ao vocabulário novo: 61 ocorrências de palavras não recomendadas foram corrigidas (por exemplo, "verifique" → "examine", "revisar" → "corrigir", "indicar" → "mostrar").
+- A verificação da regra 1.1 não aponta "cobre" e "junta", porque em texto técnico estas palavras são quase sempre nomes (falsos alarmes medidos).
 - Vocabulário, versão inicial dos verbos: 54 verbos que o ASD-STE100 não aprova saíram do vocabulário e ficam no CSV como não recomendados, com a alternativa do ASD-STE100 (por exemplo, VERIFICAR → CERTIFICAR-SE, EXAMINAR ou MEDIR; INSPECIONAR → EXAMINAR; TESTAR → FAZER UM TESTE). 9 verbos de informática ficam como verbos técnicos (regra 1.12). 12 verbos sem alternativa natural ficam no vocabulário. CHEGAR corresponde agora a GET.
 - Vocabulário: um verbo para cada sentido, como no ASD-STE100. 25 verbos sinônimos saíram do vocabulário e são palavras não recomendadas, com alternativas: ACRESCENTAR, AFASTAR, ALTERAR, CONSEGUIR, CONSERVAR, DEIXAR, DESLOCAR, DIZER, ENTREGAR, ESCOLHER, ESPERAR, FUNCIONAR, INICIAR, INTERROMPER, LEVAR, LIBERAR, PÔR, PRENDER, PREENCHER, PREVENIR, REDUZIR, RETIRAR, TERMINAR, TIRAR e TROCAR.
 - As verificações de gramática (subjuntivo depois de "que" e sujeito depois de "se" e "quando") usam também os verbos não recomendados.

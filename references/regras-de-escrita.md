@@ -3,7 +3,7 @@
 Este arquivo dá as regras de escrita do Português Técnico Simplificado (PTS) e 5 recomendações gerais.
 As regras seguem a estrutura do ASD-STE100 (Issue 7) e usam a mesma numeração quando possível.
 As regras não são o texto oficial do ASD-STE100. Nós as adaptamos para a gramática do português do Brasil.
-As regras marcadas com **[PT]** não existem no ASD-STE100. Elas tratam de problemas próprios do português.
+As regras com a marca **[PT]** não existem no ASD-STE100. Elas tratam de problemas próprios do português.
 
 ## Conteúdo
 
@@ -48,13 +48,13 @@ Nos exemplos, "Não PTS" mostra um texto incorreto. "PTS" mostra um texto corret
 
 **Regra 1.8**: Use os nomes técnicos da nomenclatura oficial do seu projeto ou da sua empresa.
 
-**Regra 1.9**: Quando você precisar escolher um nome técnico, escolha um nome curto e fácil de entender.
+**Regra 1.9**: Quando você selecionar um nome técnico, selecione um nome curto e fácil de entender.
 
 **Regra 1.10**: Não use gíria ou jargão como nome técnico.
 - Não PTS: "Faça um sanduíche com as duas arruelas e o espaçador."
 - PTS: "Instale o espaçador entre as duas arruelas."
 
-**Regra 1.11**: Use somente um nome técnico para um item. Não troque de nome.
+**Regra 1.11**: Use somente um nome técnico para um item. Não mude de nome.
 - Não PTS: "Abra o painel. Depois, feche a tampa." (o painel e a tampa são o mesmo item)
 - PTS: "Abra o painel. Depois, feche o painel."
 
@@ -78,14 +78,14 @@ Nos exemplos, "Não PTS" mostra um texto incorreto. "PTS" mostra um texto corret
 **Regra 1.17** **[PT]** **[Agentes]**: Não use preenchimento vazio, saudações de cortesia, clichês de transição ou emojis em texto técnico.
 - Não use aberturas de cortesia como "Certamente!", "Com certeza!" ou "Olá!". Escreva a informação técnica diretamente.
 - Não use clichês de transição como "Vale destacar que", "É importante notar que" ou "Cabe ressaltar que". Remova a locução e declare o fato.
-- Não use conclusões genéricas como "Espero ter ajudado!" ou "Em suma". Termine o texto logo após a última instrução técnica.
+- Não use conclusões genéricas como "Espero ter ajudado!" ou "Em suma". Pare o texto logo após a última instrução técnica.
 - Não use emojis em procedimentos técnicos ou mensagens entre agentes.
 - Não PTS: "Certamente! Vale destacar que o cluster foi criado. Espero ter ajudado!"
 - PTS: "O cluster está pronto para uso."
 
 ## Seção 2: Sequências de complementos
 
-O inglês junta substantivos em grupos ("runway light connection"). O português liga substantivos com "de", "do", "da", "dos" e "das". Sequências longas de "de" deixam o texto confuso.
+O inglês coloca substantivos em grupos ("runway light connection"). O português liga substantivos com "de", "do", "da", "dos" e "das". Sequências longas de "de" fazem o texto ficar confuso.
 
 **Regra 2.1**: Não use mais de três complementos com "de" em sequência. Divida a frase ou use um nome mais curto.
 - Não PTS: "a calibração da resistência da conexão da luz da pista"
@@ -95,7 +95,7 @@ O inglês junta substantivos em grupos ("runway light connection"). O português
 **Regra 2.2**: Quando um nome técnico tiver mais de três palavras principais, escreva o nome completo uma vez. Depois, use um nome mais curto ou uma sigla.
 - Palavras principais são os substantivos e os adjetivos. Não conte os artigos e as preposições ("de", "do", "da", "para").
 - Exemplo: "Unidade de Controle Eletrônico do Motor" tem quatro palavras principais: "unidade", "controle", "eletrônico" e "motor". O inglês "engine electronic control unit" também tem quatro palavras.
-- O português usa preposições onde o inglês junta substantivos. Como resultado, o PTS conta somente as palavras principais. Assim, o limite fica igual ao limite do ASD-STE100.
+- O português usa preposições onde o inglês coloca substantivos em grupos. Como resultado, o PTS conta somente as palavras principais. Assim, o limite fica igual ao limite do ASD-STE100.
 - Escreva "Unidade de Controle Eletrônico do Motor (UCE)" uma vez. Depois, escreva "a UCE".
 
 **Regra 2.3**: Use um artigo ("o", "a", "um", "uma") ou um pronome demonstrativo ("este", "esta") antes de um substantivo.
@@ -106,7 +106,7 @@ O inglês junta substantivos em grupos ("runway light connection"). O português
 Use somente "este", "esta", "estes", "estas" e "isto" como demonstrativos. Não use "esse", "essa", "esses", "essas" e "isso". O mesmo vale para as contrações: use "deste" e "neste", e não "desse" e "nesse".
 - Use "este" para o documento atual: "Este procedimento tem três passos."
 - Use "este" para o que vem depois: "Faça estes passos:"
-- Para um item que o texto já mostrou, repita o nome com um artigo.
+- Para um item que o texto já mostrou, escreva o nome de novo com um artigo.
 - Não PTS: "Remova a tampa. Limpe essa tampa."
 - PTS: "Remova a tampa. Limpe a tampa."
 
@@ -187,7 +187,7 @@ Depois de "que", use o indicativo, e não o presente do subjuntivo (RG-1).
   - Não PTS: "A bomba envia combustível para o motor. Opera com 28 V." PTS: "A bomba envia combustível para o motor. A bomba opera com 28 V."
   - Não PTS: "Se instalados, remova-os." PTS: "Se os calços estiverem instalados, remova os calços."
 - Exceção: o imperativo não tem sujeito. Escreva "Remova o painel."
-- Exceção: o infinitivo depois de uma preposição não precisa de sujeito quando o leitor é o agente. Escreva "Antes de remover o painel, desligue a energia."
+- Exceção: o infinitivo depois de uma preposição não tem sujeito quando o leitor é o agente. Escreva "Antes de remover o painel, desligue a energia."
 - Exceção: "haver" com o sentido de "existir" não tem sujeito. Escreva "Se houver vazamentos, pare o teste."
 - Mantenha o verbo, os artigos e a conjunção "que".
 - Escreva "para", e não "pra". Escreva "você", e não "cê" ou "vc".
@@ -200,7 +200,7 @@ Depois de "que", use o indicativo, e não o presente do subjuntivo (RG-1).
 - Não PTS: "Ao sistema chegam os dados do sensor."
 - PTS: "Os dados do sensor chegam ao sistema."
 
-**Regra 4.6** **[PT]**: Coloque os pronomes oblíquos de forma simples. Não use mesóclise. Se um pronome deixar a frase confusa, repita o substantivo.
+**Regra 4.6** **[PT]**: Coloque os pronomes oblíquos de forma simples. Não use mesóclise. Se um pronome fizer a frase ficar confusa, escreva o substantivo de novo.
 - Não PTS: "Instalá-lo-emos depois."
 - PTS: "Nós instalaremos o módulo depois."
 
@@ -221,7 +221,7 @@ Esta diferença é pequena. Assim, o PTS usa os mesmos limites do ASD-STE100. Es
 **Regra 5.4**: Quando uma condição ou uma descrição vem antes de uma ordem, coloque uma vírgula entre as duas.
 - PTS: "Quando a luz acender, coloque a chave na posição NORMAL."
 
-**Regra 5.5**: Escreva uma nota somente para dar informação. Uma nota não dá uma instrução nem uma exigência. Se a informação evita dano ou lesão, escreva um cuidado ou uma advertência. Uma nota tem no máximo 25 palavras.
+**Regra 5.5**: Escreva uma nota somente para dar informação. Uma nota não dá uma instrução nem uma exigência. Se a informação impede dano ou lesão, escreva um cuidado ou uma advertência. Uma nota tem no máximo 25 palavras.
 
 ## Seção 6: Texto descritivo
 
@@ -245,7 +245,7 @@ Uma palavra de aviso mostra o nível de risco. Normas diferentes dão sentidos d
 - Mantenha o nível de risco do texto original. Não mude o nível de risco na tradução.
 - Use somente um conjunto de palavras de aviso em cada documento.
 - No início do documento, dê o sentido de cada palavra de aviso.
-- Use a tabela de correspondência para escolher o conjunto.
+- Use a tabela de correspondência para selecionar o conjunto.
 
 Tabela de correspondência:
 
@@ -268,7 +268,7 @@ Se o texto original não tem uma palavra de aviso, faça uma análise de risco. 
 - PTS: "NÃO ENGULA O SOLVENTE."
 - PTS: "QUANDO VOCÊ USAR A TINTA EM SPRAY, APONTE O SPRAY PARA LONGE DO SEU ROSTO."
 
-**Regra 7.3**: Explique o risco ou o resultado possível.
+**Regra 7.3**: Informe o risco ou o resultado possível.
 - PTS: "OS SOLVENTES SÃO VENENOSOS E PODEM CAUSAR LESÃO OU MORTE."
 
 ## Seção 8: Pontuação e contagem de palavras
@@ -303,7 +303,7 @@ Se o texto original não tem uma palavra de aviso, faça uma análise de risco. 
 - Não PTS: "colocar em funcionamento". PTS: "ligar".
 - Não PTS: "levar em consideração". PTS: "considerar".
 
-**Regra 9.4**: Use um estilo consistente. Em procedimentos, use as mesmas palavras para o mesmo tipo de passo e o mesmo nome para o mesmo item. Em textos descritivos, você pode mudar a construção para deixar o texto fácil de ler.
+**Regra 9.4**: Use um estilo consistente. Em procedimentos, use as mesmas palavras para o mesmo tipo de passo e o mesmo nome para o mesmo item. Em textos descritivos, você pode mudar a construção para tornar o texto fácil de ler.
 
 ## Seção 10: Estruturas visuais e além do texto puro
 
@@ -328,23 +328,23 @@ Se o texto original não tem uma palavra de aviso, faça uma análise de risco. 
 - **Contexto ou Dados**: liste valores e identificadores técnicos.
 - **Ação Requerida**: declare a ordem direta no imperativo para o próximo agente.
 
-**Regra 11.2**: Ao revisar textos, apresente a comparação em modo Diff com justificativa:
+**Regra 11.2**: Ao examinar e corrigir textos, apresente a comparação em modo Diff com justificativa:
 - Mostre o texto original.
-- Mostre o texto revisado em PTS.
-- Indique cada regra aplicada e a justificativa da alteração.
+- Mostre o texto corrigido em PTS.
+- Mostre cada regra aplicada e a justificativa da alteração.
 
 **Regra 11.3**: Execute o ciclo de auto-correção do agente (Self-Linting Loop):
 1. Escreva o rascunho do texto técnico.
 2. Execute a ferramenta de verificação com a linha de comando do projeto.
 3. Corrija cada erro apontado no relatório.
-4. Verifique o texto de novo.
-5. Entregue a resposta somente quando a ferramenta indicar zero erros.
+4. Examine o texto de novo com a ferramenta.
+5. Dê a resposta somente quando a ferramenta mostrar zero erros.
 
 ## Recomendações gerais
 
 **RG-1**: Mantenha a conjunção "que" depois de verbos como "certificar-se de" e "mostrar". Escreva "Certifique-se de que a válvula está aberta."
 
-**RG-2**: A preposição "com" pode deixar uma frase confusa. Leia a frase de novo e deixe o sentido explícito.
+**RG-2**: A preposição "com" pode fazer uma frase ficar confusa. Leia a frase de novo e escreva o sentido de forma explícita.
 - Confuso: "Vede a abertura com a ferramenta especificada."
 - Claro: "Use a ferramenta especificada para vedar a abertura."
 
@@ -352,7 +352,7 @@ Se o texto original não tem uma palavra de aviso, faça uma análise de risco. 
 - Confuso: "...eles podem ficar danificados." Claro: "...os pinos podem ficar danificados."
 - Confuso: "Remova a tampa do painel e limpe-a." Claro: "Remova a tampa do painel. Limpe a tampa."
 
-**RG-4**: Se "isto" puder se referir a mais de uma coisa, repita o contexto completo. Não use "isso" (regra 2.3).
+**RG-4**: Se "isto" puder se referir a mais de uma coisa, escreva o contexto completo de novo. Não use "isso" (regra 2.3).
 - Claro: "Se a tampa estiver travada, a sonda pode sofrer dano."
 
 **RG-5** **[PT]**: Use "você" como forma de tratamento em todo o texto. Não misture "você", "o usuário" e "o senhor" no mesmo documento.
@@ -384,7 +384,7 @@ Se o texto original não tem uma palavra de aviso, faça uma análise de risco. 
     - Não PTS: "O operador deve usar luvas." PTS: "Use luvas."
 2. Em textos descritivos, use um substantivo que não muda com o gênero da pessoa ou um substantivo coletivo: "a pessoa", "a equipe de manutenção", "o pessoal autorizado".
     - Não PTS: "O técnico deve ter um certificado." PTS: "A pessoa que faz a manutenção deve ter um certificado."
-3. Não use "ele" ou "ela" para uma pessoa. Repita o substantivo ou use "você".
+3. Não use "ele" ou "ela" para uma pessoa. Escreva o substantivo de novo ou use "você".
 4. Não use "homem" com o sentido de "ser humano". Escreva "pessoa".
 5. Não use formas duplas, por exemplo "o(a) operador(a)". Não use formas fora do VOLP, por exemplo "todes", "todxs" ou "tod@s" (regra 1.14).
 - Na tradução, um texto original em ASD-STE100 já é neutro. Não coloque um gênero que o original não tem. Escreva "The operator must..." como "Você deve..." em um procedimento.

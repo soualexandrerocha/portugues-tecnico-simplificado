@@ -141,7 +141,7 @@ Regras para nomes técnicos:
 Você pode usar um verbo quando ele está em uma destas categorias e nenhum verbo do vocabulário for suficiente:
 
 1. Processos de fabricação. Exemplos: furar, alargar, rebitar, soldar, recozer, polir, fundir.
-2. Processos e aplicativos de computador. Exemplos: clicar, copiar, colar, excluir, salvar, rolar, baixar, instalar, reiniciar, compilar.
+2. Processos e aplicativos de computador. Exemplos: clicar, copiar, colar, apagar, salvar, rolar, baixar, instalar, reiniciar, compilar.
 3. Verbos de descrição, somente em texto descritivo. Não use estes verbos em procedimentos. Exemplos: detectar, emitir, irradiar, cumprir, substituir (uma norma).
 4. Verbos de operação, somente em um contexto de operação. Exemplos: voar, pousar, taxiar, navegar, pairar.
 
@@ -153,7 +153,7 @@ Regras para verbos técnicos:
 
 ## Parte 5: Expressões prolixas e vícios de IA (Filtro Anti-Slop)
 
-Em sistemas de agentes e documentação técnica, elimine saudações, clichês e preenchimentos vazios.
+Em sistemas de agentes e documentação técnica, remova saudações, clichês e preenchimentos vazios.
 
 | Vício de IA ou expressão prolixa | Ação recomendada em PTS |
 |---|---|
