@@ -8,7 +8,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 ### Adicionado
 
 - `references/dicionario.csv`: o dicionário do PTS em CSV. Este arquivo é a fonte do vocabulário. As colunas são: palavra, classe, status, sentido_n, sentido, formas_irregulares, regencia, alternativas, exemplo_pts, exemplo_nao_pts, ste e nota. A coluna `ste` dá somente a palavra-chave do ASD-STE100, sem texto da ASD.
-- Dicionário: os 219 verbos aprovados têm sentido, regência, um exemplo e a palavra correspondente do ASD-STE100. 17 verbos receberam um sentido restrito (por exemplo, APERTAR, LIGAR, MONTAR).
+- Dicionário: coluna `complementos` com os complementos típicos de cada verbo. O par verbo + complemento é a unidade de avaliação ("aperte o parafuso" sim, "aperte o botão" não).
+- Dicionário: os verbos aprovados têm sentido, regência, um exemplo e a palavra correspondente do ASD-STE100. 17 verbos receberam um sentido restrito (por exemplo, APERTAR, LIGAR, MONTAR).
 - `scripts/gerar_vocabulario.py`: gera `references/vocabulario.md` a partir de `dicionario.csv`. Com `--check`, a ferramenta falha se os dois arquivos são diferentes. O fluxo de CI executa esta verificação.
 - RG-9: linguagem neutra para pessoas. Use "você", substantivos coletivos e substantivos que não mudam com o gênero. Não use formas duplas ("o(a)") nem formas fora do VOLP ("todes", "todxs", "tod@s"). A ferramenta aponta estas formas. Esta recomendação adapta a GR-7 do ASD-STE100.
 - RG-8 e `references/falsos-cognatos.csv`: falsos cognatos do inglês para o português em textos técnicos (por exemplo, "push" e "puxar", "injury" e "injúria"). Esta recomendação adapta a GR-5 do ASD-STE100.

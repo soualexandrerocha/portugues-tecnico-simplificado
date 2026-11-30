@@ -154,6 +154,7 @@ Colunas:
 | `sentido` | O sentido da palavra no PTS |
 | `formas_irregulares` | As formas irregulares, separadas por `\|` |
 | `regencia` | VTD (transitivo direto), VTI (transitivo indireto), VTDI (os dois), VI (intransitivo) ou VL (de ligação). A preposição fica entre parênteses |
+| `complementos` | Os complementos típicos de cada sentido, separados por `;`. Avalie o verbo junto com o complemento: "aperte o parafuso" está correto, mas "aperte o botão" não está (use "pressione o botão"). Para um verbo sem objeto, "(sujeito)" indica os sujeitos típicos |
 | `alternativas` | Para uma palavra não aprovada: as palavras aprovadas que você deve usar |
 | `exemplo_pts` | Uma frase em PTS |
 | `exemplo_nao_pts` | Para uma palavra não aprovada: uma frase que o PTS não recomenda |

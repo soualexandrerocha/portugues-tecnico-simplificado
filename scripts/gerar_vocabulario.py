@@ -22,7 +22,7 @@ MD_PADRAO = RAIZ / "references" / "vocabulario.md"
 
 COLUNAS = [
     "palavra", "classe", "status", "sentido_n", "sentido", "formas_irregulares",
-    "regencia", "alternativas", "exemplo_pts", "exemplo_nao_pts", "ste", "nota",
+    "regencia", "complementos", "alternativas", "exemplo_pts", "exemplo_nao_pts", "ste", "nota",
 ]
 CLASSES = {"v", "s", "adj", "adv", "prep", "pron", "conj", "art", "num"}
 FUNCAO = {"art", "prep", "pron", "conj"}

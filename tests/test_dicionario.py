@@ -11,6 +11,10 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "scripts"))
 
 import gerar_vocabulario  # noqa: E402
+
+
+def linha(**campos):
+    return [campos.get(c, "") for c in gerar_vocabulario.COLUNAS]
 import pts_check  # noqa: E402
 
 CSV = ROOT_DIR / "references" / "dicionario.csv"
@@ -37,8 +41,8 @@ class TestDicionario(unittest.TestCase):
             with open(p, "w", encoding="utf-8", newline="") as fh:
                 w = csv.writer(fh)
                 w.writerow(gerar_vocabulario.COLUNAS)
-                w.writerow(["AJUSTAR", "v", "aprovada", "", "", "", "", "", "", "", "ADJUST", ""])
-                w.writerow(["regular", "v", "nao_aprovada", "", "", "", "", "AJUSTAR (v)", "", "", "regulate", ""])
+                w.writerow(linha(palavra="AJUSTAR", classe="v", status="aprovada", ste="ADJUST"))
+                w.writerow(linha(palavra="regular", classe="v", status="nao_aprovada", alternativas="AJUSTAR (v)", ste="regulate"))
             formas = pts_check.load_word_list(p)
         self.assertIn("ajuste", formas)
         self.assertNotIn("regule", formas)
@@ -49,7 +53,7 @@ class TestDicionario(unittest.TestCase):
             with open(p, "w", encoding="utf-8", newline="") as fh:
                 w = csv.writer(fh)
                 w.writerow(gerar_vocabulario.COLUNAS)
-                w.writerow(["regular", "v", "nao_aprovada", "", "", "", "", "", "", "", "", ""])
+                w.writerow(linha(palavra="regular", classe="v", status="nao_aprovada"))
             with self.assertRaises(ValueError):
                 gerar_vocabulario.ler_dicionario(p)
 
@@ -63,6 +67,7 @@ class TestDicionario(unittest.TestCase):
             if l["classe"] == "v" and l["status"] == "aprovada":
                 self.assertTrue(l["sentido"], l["palavra"])
                 self.assertTrue(l["regencia"], l["palavra"])
+                self.assertTrue(l["complementos"], l["palavra"])
                 self.assertTrue(l["exemplo_pts"], l["palavra"])
 
 
