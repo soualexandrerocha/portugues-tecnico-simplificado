@@ -55,7 +55,7 @@ Texto depois da mudança:
 1. Clone este repositório na sua pasta de skills:
 
 ```bash
-git clone https://github.com/gusthanks/portugues-tecnico-simplificado.git ~/.claude/skills/portugues-tecnico-simplificado
+git clone https://github.com/soualexandrerocha/portugues-tecnico-simplificado.git ~/.claude/skills/portugues-tecnico-simplificado
 ```
 
 2. Peça ao Claude para escrever ou revisar documentação técnica em PTS.
@@ -76,7 +76,7 @@ A skill funciona em qualquer agente que lê arquivos `SKILL.md`. O Hermes Agent 
 Clone o repositório na pasta de skills do seu ambiente:
 
 ```bash
-git clone https://github.com/gusthanks/portugues-tecnico-simplificado.git ~/.gemini/config/skills/portugues-tecnico-simplificado
+git clone https://github.com/soualexandrerocha/portugues-tecnico-simplificado.git ~/.gemini/config/skills/portugues-tecnico-simplificado
 ```
 
 ### Em outros modelos de linguagem
