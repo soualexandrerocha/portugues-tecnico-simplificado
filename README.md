@@ -138,6 +138,30 @@ Uma pessoa deve revisar documentos críticos.
 Esta skill não é um documento oficial da ASD.
 Esta skill não garante conformidade com nenhuma norma governamental ou aeroespacial.
 
+## Dicionário em CSV
+
+O arquivo `references/dicionario.csv` é a fonte do vocabulário.
+Não edite `references/vocabulario.md` à mão. Depois de uma mudança no CSV, execute `python3 scripts/gerar_vocabulario.py`.
+
+Colunas:
+
+| Coluna | Conteúdo |
+|---|---|
+| `palavra` | A palavra. Para um verbo, o infinitivo |
+| `classe` | v, s, adj, adv, prep, pron, conj, art ou num |
+| `status` | `aprovada` ou `nao_aprovada` |
+| `sentido_n` | O número do sentido, quando a palavra tem mais de um sentido |
+| `sentido` | O sentido da palavra no PTS |
+| `formas_irregulares` | As formas irregulares, separadas por `\|` |
+| `regencia` | VTD (transitivo direto), VTI (transitivo indireto), VTDI (os dois), VI (intransitivo) ou VL (de ligação). A preposição fica entre parênteses |
+| `alternativas` | Para uma palavra não aprovada: as palavras aprovadas que você deve usar |
+| `exemplo_pts` | Uma frase em PTS |
+| `exemplo_nao_pts` | Para uma palavra não aprovada: uma frase que o PTS não recomenda |
+| `ste` | A palavra correspondente do ASD-STE100. Em maiúsculas, a palavra está aprovada no ASD-STE100. Em minúsculas, a palavra não está aprovada. Vazio: o dicionário do ASD-STE100 não tem esta palavra |
+| `nota` | Uma restrição de uso. "Não use com o sentido de" indica um sentido restrito |
+
+A coluna `ste` dá somente a palavra-chave. Ela não reproduz o texto do ASD-STE100.
+
 ## Origem e licença
 
 Esta skill é uma adaptação para o português do Brasil da skill `simplified-technical-english` de 0xpili.
