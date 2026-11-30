@@ -26,7 +26,7 @@ Artigos, preposições, contrações, pronomes e conjunções.
 
 A (art)
 A (prep)
-À (prep)
+À (prep) [ÀS]
 ABAIXO DE (prep)
 ACIMA DE (prep)
 AMBOS (pron) [AMBAS]
@@ -238,7 +238,7 @@ CLARO (adj)
 CLASSE (s)
 CLASSIFICAR (v)
 COBERTURA (s)
-COBRIR (v) [COBERTO, COBERTA, COBERTOS, COBERTAS]
+COBRIR (v) [CUBRA, CUBRAM, COBERTO, COBERTA, COBERTOS, COBERTAS]
 CÓDIGO (s)
 COLAR (v)
 COLETAR (v)
@@ -835,21 +835,37 @@ Estas palavras têm um único sentido no PTS. Não use estas palavras com outro 
 
 | Palavra | Sentido no PTS | Não use com o sentido de |
 |---|---|---|
+| ACENDER (v) | Começar a emitir luz, ou fazer um item começar a emitir luz | fazer um fogo começar |
 | ACESSO (s) | permissão ou caminho para entrar | ataque, crise |
+| APAGAR (v) | Remover dados, textos ou marcas | fazer uma luz ou um fogo parar (use DESLIGAR ou EXTINGUIR) |
+| APERTAR (v) | Aumentar o aperto de um parafuso, de uma porca ou de uma braçadeira | pressionar um botão (use PRESSIONAR) |
+| ARRUMAR (v) | Pôr itens em uma ordem ou nos seus locais | consertar (use REPARAR) |
+| ATINGIR (v) | Chegar a um valor, a um nível ou a um local | bater em um item |
+| BAIXAR (v) | Mover um item para uma posição mais baixa | transferir dados de outro computador |
+| BUSCAR (v) | Procurar uma informação ou um item | ir até um local para trazer um item (use TRAZER) |
 | CARREGAR (v) | colocar carga, energia ou dados em | levar algo pesado (use "levar") |
 | CHAVE (s) | interruptor ou ferramenta | solução de um problema |
 | COLOCAR (v) | pôr em uma posição | dizer uma opinião |
+| COMPLETAR (v) | Fazer tudo que é necessário até o fim de uma tarefa | encher até o nível (use ENCHER) |
+| CONDUZIR (v) | Fazer a corrente elétrica, o calor ou um fluido passar | dirigir um veículo |
 | CORRENTE (s) | corrente elétrica ou de fluido | corrente de metal (use o nome técnico) |
 | DADO (s) | informação | peça de jogo |
+| DEIXAR (v) | Permitir que um item fique em um estado ou faça uma ação | abandonar um item em um local |
+| DESLIGAR (v) | Fazer um equipamento parar de funcionar com um controle | desconectar (use DESCONECTAR) |
 | DEVER (v) | obrigação | probabilidade |
+| ESPERAR (v) | Não fazer uma ação até um momento ou até um evento | ter a expectativa de um resultado |
 | EXECUTAR (v) | fazer um programa funcionar | fazer um procedimento (use "fazer") |
 | FICAR (v) | permanecer em um estado | localizar-se (use "estar") |
 | FUNDO (s) | parte mais baixa ou mais distante | dinheiro |
 | LEVAR (v) | mover algo de um local para outro | demorar (use "precisar de") |
+| LIGAR (v) | Fazer um equipamento começar a funcionar com um controle | conectar (use CONECTAR) |
+| MONTAR (v) | Juntar as peças de um conjunto | instalar um item em um local (use INSTALAR) |
 | PASSAR (v) | mover através de ou além de | aplicar (use "aplicar") |
 | PODER (v) | possibilidade ou capacidade | permissão vaga |
+| SALVAR (v) | Guardar dados em um sistema | resgatar uma pessoa |
 | SEGUIR (v) | vir depois de | obedecer (use "obedecer") |
 | SENTIDO (s) | direção de um movimento | significado |
+| SUSPENDER (v) | Parar uma atividade por um período | pendurar |
 | TIRAR (v) | remover de um local | fotografar, obter |
 | VERIFICAR (v) | examinar para saber se está correto | ocorrer, acontecer |
 | VEZ (s) | uma ocorrência | turno |

@@ -53,6 +53,18 @@ class TestDicionario(unittest.TestCase):
             with self.assertRaises(ValueError):
                 gerar_vocabulario.ler_dicionario(p)
 
+    def test_verbos_em_ear(self):
+        formas = pts_check._conjugar("bloquear")
+        self.assertIn("bloqueie", formas)
+        self.assertIn("bloqueia", formas)
+
+    def test_verbos_tem_sentido_e_exemplo(self):
+        for l in gerar_vocabulario.ler_dicionario(CSV):
+            if l["classe"] == "v" and l["status"] == "aprovada":
+                self.assertTrue(l["sentido"], l["palavra"])
+                self.assertTrue(l["regencia"], l["palavra"])
+                self.assertTrue(l["exemplo_pts"], l["palavra"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -8,6 +8,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 ### Adicionado
 
 - `references/dicionario.csv`: o dicionário do PTS em CSV. Este arquivo é a fonte do vocabulário. As colunas são: palavra, classe, status, sentido_n, sentido, formas_irregulares, regencia, alternativas, exemplo_pts, exemplo_nao_pts, ste e nota. A coluna `ste` dá somente a palavra-chave do ASD-STE100, sem texto da ASD.
+- Dicionário: os 219 verbos aprovados têm sentido, regência, um exemplo e a palavra correspondente do ASD-STE100. 17 verbos receberam um sentido restrito (por exemplo, APERTAR, LIGAR, MONTAR).
 - `scripts/gerar_vocabulario.py`: gera `references/vocabulario.md` a partir de `dicionario.csv`. Com `--check`, a ferramenta falha se os dois arquivos são diferentes. O fluxo de CI executa esta verificação.
 - RG-9: linguagem neutra para pessoas. Use "você", substantivos coletivos e substantivos que não mudam com o gênero. Não use formas duplas ("o(a)") nem formas fora do VOLP ("todes", "todxs", "tod@s"). A ferramenta aponta estas formas. Esta recomendação adapta a GR-7 do ASD-STE100.
 - RG-8 e `references/falsos-cognatos.csv`: falsos cognatos do inglês para o português em textos técnicos (por exemplo, "push" e "puxar", "injury" e "injúria"). Esta recomendação adapta a GR-5 do ASD-STE100.
@@ -24,6 +25,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 - Vocabulário: as formas ESTEJA e ESTEJAM saíram do verbo ESTAR.
 - Regra 7.1: o tradutor mantém o nível de risco do original e usa um só conjunto de palavras de aviso em cada documento. Uma tabela relaciona WARNING/CAUTION do ASD-STE100 e DANGER/WARNING/CAUTION/NOTICE da ANSI Z535 e da ISO 3864-2 às palavras em português. Motivo: "CUIDADO" tem sentidos diferentes no ASD-STE100 (dano ao equipamento) e na ABNT NBR ISO 3864-2 (lesão leve).
 - Vocabulário: ADVERTÊNCIA (s) entrou no vocabulário.
+- Vocabulário: CUBRA e CUBRAM entraram nas formas de COBRIR. ÀS entrou nas formas de À.
+- A ferramenta de verificação gera as formas dos verbos em "-ear" ("bloqueia", "bloqueie").
 - Regra 4.2: escreva o sujeito em todas as orações com um verbo conjugado, também depois de "se" e "quando". As exceções são o imperativo, o infinitivo depois de preposição e "haver" com o sentido de "existir".
 - Regra 2.2: o limite passou de quatro para três palavras, igual ao ASD-STE100. O PTS conta somente as palavras principais (substantivos e adjetivos), porque o português usa preposições onde o inglês junta substantivos.
 - Regra 2.3: somente "este", "esta", "estes", "estas" e "isto" são demonstrativos permitidos. "Esse", "isso", "desse" e "nesse" saíram do vocabulário. Para um item já mostrado, repita o nome com um artigo. A ferramenta aponta as formas de "esse".

@@ -484,6 +484,9 @@ def _conjugar(inf):
                                 "aremos", "arei", "ar", "arem", "armos",
                                 "ado", "ada", "ados", "adas")}
         out |= {se + x for x in ("ei", "e", "em", "emos")}
+        if s.endswith("e"):
+            # Verbos em "-ear" ("bloquear"): "bloqueio", "bloqueia", "bloqueie".
+            out |= {s + x for x in ("io", "ia", "iam", "ie", "iem")}
     elif t == "er":
         sa = s
         if s.endswith("c"):
@@ -761,6 +764,8 @@ def _subjuntivo_regular(inf):
             se = s + "u"
         elif s.endswith("ç"):
             se = s[:-1] + "c"
+        if s.endswith("e"):
+            return {s + "ie", s + "iem"}, {s + "ia", s + "iam", s + "io"}
         return {se + "e", se + "em"}, {s + "a", s + "am", s + "o"}
     if t in ("er", "ir"):
         sa = s
