@@ -484,6 +484,9 @@ def _conjugar(inf):
                                 "aremos", "arei", "ar", "arem", "armos",
                                 "ado", "ada", "ados", "adas")}
         out |= {se + x for x in ("ei", "e", "em", "emos")}
+        if s.endswith("e"):
+            # Verbos em "-ear" ("bloquear"): "bloqueio", "bloqueia", "bloqueie".
+            out |= {s + x for x in ("io", "ia", "iam", "ie", "iem")}
     elif t == "er":
         sa = s
         if s.endswith("c"):
@@ -514,25 +517,50 @@ def _conjugar(inf):
     return out
 
 
-def load_word_list(path):
-    """Lê vocabulario.md e devolve o conjunto de formas permitidas."""
-    approved = set()
-    line_re = re.compile(r"^([^\W\d_a-zà-ÿ][^a-zà-ÿ\[\]()]*?)\s+\(([a-z, ]+)\)(?:\s+\[(.*?)\])?\s*$")
-    for line in Path(path).read_text(encoding="utf-8").splitlines():
-        m = line_re.match(line.strip())
+VOCAB_PADRAO = Path(__file__).resolve().parent.parent / "references" / "dicionario.csv"
+_LINHA_MD = re.compile(r"^([^\W\d_a-zà-ÿ][^a-zà-ÿ\[\]()]*?)\s+\(([a-z, ]+)\)(?:\s+\[(.*?)\])?\s*$")
+
+
+def ler_entradas(path, todas=False):
+    """Devolve as palavras aprovadas como (palavra, classes, formas irregulares).
+
+    Com todas=True, devolve também as palavras não aprovadas. As verificações de gramática
+    (subjuntivo, sujeito) usam todas as palavras, porque o erro é de gramática e não de vocabulário.
+
+    Lê dicionario.csv (a fonte do vocabulário) ou um arquivo no formato de vocabulario.md.
+    """
+    path = Path(path)
+    entradas = []
+    if path.suffix.lower() == ".csv":
+        import csv
+        with open(path, encoding="utf-8", newline="") as fh:
+            for l in csv.DictReader(fh):
+                if not todas and l.get("status", "aprovada") != "aprovada":
+                    continue
+                formas = [f.strip() for f in (l.get("formas_irregulares") or "").split("|") if f.strip()]
+                entradas.append((l["palavra"].strip(), [l["classe"].strip()], formas))
+        return entradas
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = _LINHA_MD.match(line.strip())
         if not m:
             continue
         head, classes, forms = m.groups()
-        head = head.strip().lower()
-        words = head.split()
+        formas = [f.strip() for f in forms.split(",")] if forms else []
+        entradas.append((head.strip(), [c.strip() for c in classes.split(",")], formas))
+    return entradas
+
+
+def load_word_list(path):
+    """Lê o vocabulário (dicionario.csv ou vocabulario.md) e devolve o conjunto de formas permitidas."""
+    approved = set()
+    for head, cls_list, formas in ler_entradas(path):
+        words = head.lower().split()
         for w in words:
             approved.add(w)
-        cls_list = [c.strip() for c in classes.split(",")]
-        if forms:
-            for f in forms.split(","):
-                for w in f.strip().lower().split():
-                    approved.add(w)
-                    approved |= _plurais(w) if not w.endswith("s") else {w}
+        for f in formas:
+            for w in f.lower().split():
+                approved.add(w)
+                approved |= _plurais(w) if not w.endswith("s") else {w}
         for cls in cls_list:
             for w in words:
                 if cls == "v":
@@ -630,6 +658,173 @@ class Report:
         print(json.dumps(self.to_dict(), ensure_ascii=False, indent=2))
 
 
+# Regra 3.2 / RG-1: indicativo depois de "certifique-se de que".
+SUBJ_IRREG = {
+    "esteja", "estejam", "seja", "sejam", "haja", "hajam", "tenha", "tenham",
+    "possa", "possam", "faça", "façam", "vá", "dê", "deem", "saiba", "saibam",
+    "queira", "queiram", "venha", "venham", "ponha", "ponham", "traga", "tragam",
+    "diga", "digam", "veja", "vejam", "leia", "leiam", "ouça", "ouçam",
+    "perca", "percam", "meça", "meçam", "peça", "peçam", "caiba", "caibam",
+    "contenha", "contenham", "mantenha", "mantenham", "obtenha", "obtenham",
+    "cubra", "cubram", "suba", "subam", "sirva", "sirvam", "siga", "sigam",
+}
+DETERMINANTES = {
+    "o", "a", "os", "as", "um", "uma", "uns", "umas", "de", "do", "da", "dos", "das",
+    "no", "na", "nos", "nas", "ao", "aos", "à", "às", "pelo", "pela", "pelos", "pelas",
+    "em", "com", "por", "para", "sem", "sob", "entre", "este", "esta", "estes", "estas",
+    "esse", "essa", "esses", "essas", "seu", "sua", "seus", "suas", "cada", "todo",
+    "toda", "todos", "todas", "outro", "outra", "outros", "outras", "nenhum", "nenhuma",
+    "qualquer", "mesmo", "mesma", "novo", "nova",
+}
+# Palavras comuns que coincidem com uma forma do subjuntivo de um verbo do vocabulário.
+# Regra 4.2: sujeito explícito depois de "se" e "quando".
+SE_QUANDO_VERBO = re.compile(
+    r"(?:^|[,:]\s*|\b(?:e|mas|ou|somente|só)\s+)se\s+(?:não\s+)?([^\W\d_]+)\b"
+    r"|\bquando\s+(?:não\s+)?([^\W\d_]+)\b",
+    re.IGNORECASE,
+)
+FUT_SUBJ_IRREG = {
+    "fizer", "fizerem", "puder", "puderem", "tiver", "tiverem", "estiver", "estiverem",
+    "vier", "vierem", "puser", "puserem", "quiser", "quiserem", "souber", "souberem",
+    "disser", "disserem", "trouxer", "trouxerem", "der", "derem", "vir", "virem",
+    "mantiver", "mantiverem", "obtiver", "obtiverem", "contiver", "contiverem",
+    "retiver", "retiverem", "puderem", "couber", "couberem", "fizermos",
+}
+# Verbos impessoais: não têm sujeito ("Se houver vazamentos", "Quando for necessário").
+FUT_SUBJ_IMPESSOAL = {"houver", "for", "forem", "fizer-se"}
+_FUT_SUBJ_CACHE = None
+
+
+def formas_futuro_subjuntivo(path=None):
+    """Devolve as formas de 3.ª pessoa do futuro do subjuntivo dos verbos do vocabulário."""
+    global _FUT_SUBJ_CACHE
+    if _FUT_SUBJ_CACHE is not None and path is None:
+        return _FUT_SUBJ_CACHE
+    if path is None:
+        path = VOCAB_PADRAO
+    out = set(FUT_SUBJ_IRREG)
+    if Path(path).exists():
+        for head, classes, formas in ler_entradas(path, todas=True):
+            if "v" not in classes or " " in head:
+                continue
+            inf = head.lower()
+            irreg = {f.lower() for f in formas if f.lower().endswith(("er", "erem"))}
+            out |= irreg
+            # Sem forma irregular, o futuro do subjuntivo é igual ao infinitivo.
+            if not irreg and inf.endswith(("ar", "er", "ir")):
+                out |= {inf, inf + "em"}
+    _FUT_SUBJ_CACHE = out - FUT_SUBJ_IMPESSOAL
+    return _FUT_SUBJ_CACHE
+
+
+def check_sujeito_condicao(sent, report, loc):
+    formas = formas_futuro_subjuntivo()
+    for m in SE_QUANDO_VERBO.finditer(sent):
+        verbo = (m.group(1) or m.group(2)).lower()
+        if verbo in formas:
+            report.error(loc, "4.2", f"oração sem sujeito \"{m.group(0).strip()}\": escreva o sujeito. "
+                         f"Exemplo: \"Se você remover o painel\".")
+            return
+
+
+# RG-7: abreviaturas latinas e abreviaturas de palavras comuns.
+ABREVIATURA = re.compile(
+    r"(?<![\w.])(?:e\.\s?g\.|i\.\s?e\.|etc\.|cf\.|vs\.|viz\.|et\s+al\.|p\.\s?ex\.|obs\.)",
+    re.IGNORECASE,
+)
+
+# RG-9: formas duplas e formas fora do VOLP.
+FORMA_DUPLA = re.compile(r"\b[^\W\d_]+\((?:a|as|os|o)\)(?![\w])", re.IGNORECASE)
+FORMA_NAO_VOLP = re.compile(
+    r"\b(?:todes|elu|delu|nelu|amigues|[^\W\d_]{2,}x(?=s?\b)(?<!ex)(?<!ax)(?<!ix)(?<!ox)(?<!ux)s?|[^\W\d_]+@s?(?![\w.]))",
+    re.IGNORECASE,
+)
+
+# Regra 2.3: somente "este" e "isto" como demonstrativos.
+DEMONSTRATIVO_ESSE = {
+    "esse", "essa", "esses", "essas", "isso", "desse", "dessa", "desses", "dessas",
+    "disso", "nesse", "nessa", "nesses", "nessas", "nisso",
+}
+NAO_SUBJ = {"este", "estes", "esse", "esses", "leve", "leves", "entre", "sobre", "cobre"}
+QUE_INDICATIVO = re.compile(
+    r"\b(?:certifique-se|certifiquem-se|assegure-se|assegurem-se|garanta|garantam)"
+    r"\s+(?:de\s+)?que\s+([^,.;:!?]+)",
+    re.IGNORECASE,
+)
+_SUBJ_CACHE = None
+
+
+def _subjuntivo_regular(inf):
+    """Formas de 3.ª pessoa do presente do subjuntivo e do indicativo de um verbo regular."""
+    if len(inf) < 3 or inf.endswith(("por", "pôr")):
+        return set(), set()
+    s, t = inf[:-2], inf[-2:]
+    if t == "ar":
+        se = s
+        if s.endswith("c"):
+            se = s[:-1] + "qu"
+        elif s.endswith("g"):
+            se = s + "u"
+        elif s.endswith("ç"):
+            se = s[:-1] + "c"
+        if s.endswith("e"):
+            return {s + "ie", s + "iem"}, {s + "ia", s + "iam", s + "io"}
+        return {se + "e", se + "em"}, {s + "a", s + "am", s + "o"}
+    if t in ("er", "ir"):
+        sa = s
+        if s.endswith(("gu", "qu")) and t == "ir":
+            sa = s[:-1]
+        elif s.endswith("g"):
+            sa = s[:-1] + "j"
+        elif s.endswith("c"):
+            sa = s[:-1] + "ç"
+        return {sa + "a", sa + "am"}, {s + "e", s + "em", sa + "o"}
+    return set(), set()
+
+
+def formas_subjuntivo(path=None):
+    """Devolve as formas do presente do subjuntivo dos verbos do vocabulário."""
+    global _SUBJ_CACHE
+    if _SUBJ_CACHE is not None and path is None:
+        return _SUBJ_CACHE
+    if path is None:
+        path = VOCAB_PADRAO
+    subj, ind = set(SUBJ_IRREG), set()
+    if Path(path).exists():
+        for head, classes, _ in ler_entradas(path, todas=True):
+            if "v" in classes and " " not in head:
+                a, b = _subjuntivo_regular(head.lower())
+                subj |= a
+                ind |= b
+    # Formas curtas como "de" (de "dar") são palavras comuns. "dê" está em SUBJ_IRREG.
+    _SUBJ_CACHE = {w for w in subj - ind - NAO_SUBJ if len(w) > 2 or w in SUBJ_IRREG}
+    return _SUBJ_CACHE
+
+
+def check_que_indicativo(sent, report, loc):
+    m = QUE_INDICATIVO.search(sent)
+    if not m:
+        return
+    subj = formas_subjuntivo()
+    anterior = ""
+    for word in PALAVRA.findall(m.group(1)):
+        lw = word.lower()
+        # Depois de artigo, preposição ou determinante, a palavra é um substantivo
+        # ("o teste", "do controle"), e não um verbo.
+        if lw in subj and anterior not in DETERMINANTES:
+            report.error(loc, "3.2", f"subjuntivo \"{word}\" depois de \"que\": use o indicativo. "
+                         f"Exemplo: \"Certifique-se de que a válvula está fechada.\"")
+            return
+        anterior = lw
+
+
+def check_abreviaturas(texto, report, loc):
+    """RG-7. Verifica o bloco inteiro, porque o ponto da abreviatura divide a frase."""
+    for m in ABREVIATURA.finditer(texto):
+        report.error(loc, "RG-7", f"abreviatura \"{m.group(0)}\": escreva as palavras completas "
+                     f"(por exemplo, \"por exemplo\" ou \"isto é\").")
+
+
 def check_sentence(sent, mode, report, loc, rigor="pragmatico"):
     limit = LIMITES[mode]
     n = count_words(sent)
@@ -699,6 +894,12 @@ def check_sentence(sent, mode, report, loc, rigor="pragmatico"):
     if m:
         report.error(loc, "3.8", f"\"{m.group(0)}\": não use \"se\" passivo ou indeterminado. Use a voz ativa ou o imperativo.")
 
+    check_que_indicativo(sent, report, loc)
+    m = FORMA_DUPLA.search(sent) or FORMA_NAO_VOLP.search(sent)
+    if m:
+        report.error(loc, "RG-9", f"forma \"{m.group(0)}\": use \"você\", \"a pessoa\" ou um substantivo coletivo.")
+    check_sujeito_condicao(sent, report, loc)
+
     m = TER_QUE.search(sent)
     if m:
         report.error(loc, "3.9", f"\"{m.group(0)}\": use \"deve\" + infinitivo.")
@@ -722,6 +923,9 @@ def check_sentence(sent, mode, report, loc, rigor="pragmatico"):
         lw = word.lower()
         if lw in COLOQUIAL:
             report.error(loc, "4.2", f"forma coloquial \"{word}\": escreva a palavra completa.")
+        elif lw in DEMONSTRATIVO_ESSE:
+            report.error(loc, "2.3", f"demonstrativo \"{word}\": use \"este\" para o documento ou para o que vem depois. "
+                         f"Para um item já mostrado, repita o nome com um artigo.")
         elif lw in CONDICIONAL:
             report.error(loc, "3.9", f"futuro do pretérito \"{word}\": use o presente, \"deve\" ou \"pode\".")
         elif lw in IMPERFEITO:
@@ -748,6 +952,7 @@ def check_vocab(text, report, approved):
 
 
 def check_paragraph(par, mode, report, loc, approved, rigor="pragmatico"):
+    check_abreviaturas(par, report, loc)
     sents = list(iter_sentences(par))
     if len(sents) > 6:
         report.error(loc, "6.6", f"parágrafo com {len(sents)} frases (máx. 6).")
@@ -787,6 +992,7 @@ def check_text(raw_text, mode, report, name, approved, rigor="pragmatico"):
                 i += 1
 
             item_text = " ".join(item_parts)
+            check_abreviaturas(item_text, report, loc)
             for s in iter_sentences(item_text):
                 check_sentence(s, mode, report, loc, rigor=rigor)
             if approved and rigor == "estrito":
@@ -827,7 +1033,7 @@ def main():
     ap.add_argument("--formato", choices=["texto", "json", "agente"],
                     default="texto", help="formato de saída: texto (padrão), json ou agente")
     ap.add_argument("--vocabulario", default=None,
-                    help="caminho para vocabulario.md (padrão: ../references/vocabulario.md)")
+                    help="caminho para o vocabulário: dicionario.csv ou vocabulario.md (padrão: ../references/dicionario.csv)")
     ap.add_argument("--sem-vocabulario", action="store_true",
                     help="não compara as palavras com o vocabulário")
     args = ap.parse_args()
@@ -840,7 +1046,7 @@ def main():
     if rigor == "estrito":
         wl = args.vocabulario
         if wl is None:
-            default = Path(__file__).resolve().parent.parent / "references" / "vocabulario.md"
+            default = VOCAB_PADRAO
             wl = default if default.exists() else None
         if wl:
             approved = load_word_list(wl)

@@ -160,6 +160,97 @@ class TestPtsCheck(unittest.TestCase):
         regras = [r for _, r, _ in rep.errors]
         self.assertIn("3.9", regras)
 
+    def test_subjuntivo_depois_de_certifique_se(self):
+        # Regra 3.2 / RG-1: indicativo depois de "certifique-se de que"
+        casos = [
+            "Certifique-se de que a válvula esteja fechada.",
+            "Certifique-se de que o redutor funcione suavemente.",
+            "Certifique-se de que não haja vazamentos.",
+            "Certifique-se de que a luz acenda em 5 segundos.",
+            "Garanta que os tanques de combustível estejam aterrados.",
+        ]
+        for texto in casos:
+            rep = self._check(texto, mode="procedimento")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertIn("3.2", regras, texto)
+
+    def test_indicativo_depois_de_certifique_se_passa(self):
+        casos = [
+            "Certifique-se de que a válvula está fechada.",
+            "Certifique-se de que o teste está correto.",
+            "Certifique-se de que o controle do motor funciona.",
+            "Certifique-se de que este ajuste está correto.",
+            "Certifique-se de que a carga é leve.",
+            "Certifique-se de que não há vazamentos.",
+        ]
+        for texto in casos:
+            rep = self._check(texto, mode="procedimento")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertNotIn("3.2", regras, texto)
+
+    def test_demonstrativo_esse_proibido(self):
+        # Regra 2.3: somente "este" e "isto"
+        for texto in ["Remova a tampa. Limpe essa tampa.",
+                      "Se você fizer isso, o motor para.",
+                      "Coloque o filtro nesse suporte."]:
+            rep = self._check(texto, mode="procedimento")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertIn("2.3", regras, texto)
+
+    def test_demonstrativo_este_permitido(self):
+        for texto in ["Este procedimento tem três passos.",
+                      "Faça estes passos:",
+                      "Remova a tampa. Limpe a tampa."]:
+            rep = self._check(texto, mode="procedimento")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertNotIn("2.3", regras, texto)
+
+    def test_sujeito_omitido_depois_de_se_quando(self):
+        # Regra 4.2: sujeito explícito
+        for texto in ["Se remover o painel, desconecte o cabo.",
+                      "Quando instalar o filtro, aperte os parafusos.",
+                      "Se não fizer o teste, o motor pode falhar.",
+                      "Pare o motor quando abrir a válvula."]:
+            rep = self._check(texto, mode="procedimento")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertIn("4.2", regras, texto)
+
+    def test_sujeito_presente_ou_impessoal_passa(self):
+        for texto in ["Se você remover o painel, desconecte o cabo.",
+                      "Quando a luz acender, pare o motor.",
+                      "Se houver vazamentos, pare o teste.",
+                      "Quando for necessário, substitua o filtro.",
+                      "Os profundores devem se mover de forma simétrica.",
+                      "Antes de remover o painel, desligue a energia."]:
+            rep = self._check(texto, mode="procedimento")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertNotIn("4.2", regras, texto)
+
+    def test_abreviaturas_latinas(self):
+        for texto in ["Descarte as peças (p. ex., arruelas).",
+                      "Os fios podem ser azuis, verdes etc.",
+                      "Use um solvente (e.g. álcool).",
+                      "Consulte o manual, i.e., o volume 2."]:
+            rep = self._check(texto, mode="procedimento")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertIn("RG-7", regras, texto)
+        rep = self._check("Descarte as peças (por exemplo, arruelas).", mode="procedimento")
+        self.assertNotIn("RG-7", [r for _, r, _ in rep.errors])
+
+    def test_formas_duplas_e_fora_do_volp(self):
+        for texto in ["O(a) operador(a) deve usar luvas.",
+                      "Todes devem usar luvas.",
+                      "Todxs devem usar luvas.",
+                      "Tod@s devem usar luvas."]:
+            rep = self._check(texto, mode="descritivo")
+            regras = [r for _, r, _ in rep.errors]
+            self.assertIn("RG-9", regras, texto)
+        for texto in ["A pessoa que opera a máquina deve usar luvas.",
+                      "Use o fluxo da bomba (2) e o tórax do boneco de teste.",
+                      "Coloque o relax no máximo."]:
+            rep = self._check(texto, mode="descritivo")
+            self.assertNotIn("RG-9", [r for _, r, _ in rep.errors], texto)
+
     def test_tempo_composto(self):
         texto = "O técnico tem verificado o conector."
         rep = self._check(texto)

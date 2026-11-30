@@ -1,8 +1,11 @@
 # Vocabulário recomendado do PTS
 
+<!-- Arquivo gerado por scripts/gerar_vocabulario.py a partir de references/dicionario.csv. Não edite à mão. -->
+
 Este vocabulário dá as palavras recomendadas do Português Técnico Simplificado (PTS).
 Nós criamos esta lista. Ela não é uma tradução do dicionário do ASD-STE100.
-Cada linha mostra uma palavra, a sua classe gramatical e as suas formas irregulares.
+A fonte desta lista é o arquivo `dicionario.csv`. O arquivo `dicionario.csv` também dá o sentido, a regência, um exemplo e a palavra correspondente do ASD-STE100.
+Cada linha desta lista mostra uma palavra, a sua classe gramatical e as suas formas irregulares.
 
 Formato: `PALAVRA (classe) [formas irregulares]`
 
@@ -23,13 +26,18 @@ Artigos, preposições, contrações, pronomes e conjunções.
 
 A (art)
 A (prep)
-À (prep)
+À (prep) [ÀS]
+ABAIXO DE (prep)
+ACIMA DE (prep)
+AMBOS (pron) [AMBAS]
+ANTES DE (prep)
 AO (prep)
-AONDE (adv)
 APÓS (prep)
 AQUELE (pron) [AQUELA, AQUELES, AQUELAS, ÀQUELE, ÀQUELA]
 AQUILO (pron)
 ATÉ (prep)
+ATRÁS DE (prep)
+CADA (pron)
 COM (prep)
 COMO (conj)
 CONFORME (prep)
@@ -39,28 +47,32 @@ DA (prep) [DAS]
 DAQUELE (prep) [DAQUELA, DAQUELES, DAQUELAS]
 DE (prep)
 DELE (pron) [DELA, DELES, DELAS]
+DENTRO DE (prep)
+DEPOIS DE (prep)
 DESDE (prep)
-DESSE (prep) [DESSA, DESSES, DESSAS, DISSO]
 DESTE (prep) [DESTA, DESTES, DESTAS, DISTO]
 DO (prep) [DOS]
+DURANTE (prep)
 E (conj)
 ELE (pron) [ELA, ELES, ELAS]
 EM (prep)
+EMBAIXO DE (prep)
 ENQUANTO (conj)
-ENTÃO (adv)
 ENTRE (prep)
-ESSE (pron) [ESSA, ESSES, ESSAS, ISSO]
 ESTE (pron) [ESTA, ESTES, ESTAS, ISTO]
 EU (pron)
+FORA DE (prep)
+JUNTO DE (prep)
 LHE (pron) [LHES]
 LO (pron) [LA, LOS, LAS]
+LONGE DE (prep)
 MAS (conj)
 ME (pron)
 MEU (pron) [MINHA, MEUS, MINHAS]
 NA (prep) [NAS]
 NAQUELE (prep) [NAQUELA, NAQUELES, NAQUELAS]
 NEM (conj)
-NESSE (prep) [NESSA, NESSES, NESSAS, NISSO]
+NENHUM (pron) [NENHUMA, NENHUNS, NENHUMAS]
 NESTE (prep) [NESTA, NESTES, NESTAS, NISTO]
 NO (prep) [NOS]
 NÓS (pron)
@@ -69,9 +81,12 @@ NUM (prep) [NUMA]
 O (art) [OS, AS]
 O (pron) [OS, AS]
 OU (conj)
+OUTRO (pron) [OUTRA, OUTROS, OUTRAS]
 PARA (prep)
 PELO (prep) [PELA, PELOS, PELAS]
 POR (prep)
+POR CAUSA DE (prep)
+POR MEIO DE (prep)
 PORQUE (conj)
 QUAL (pron) [QUAIS]
 QUALQUER (pron) [QUAISQUER]
@@ -94,26 +109,23 @@ VOCÊ (pron) [VOCÊS]
 ## A
 
 ABAIXO (adv)
-ABAIXO DE (prep)
 ABASTECER (v)
 ABERTURA (s)
 ABRIR (v) [ABERTO, ABERTA, ABERTOS, ABERTAS]
 ABSORVER (v)
+AÇÃO (s)
 ACEITAR (v) [ACEITO, ACEITA, ACEITOS, ACEITAS]
 ACENDER (v) [ACESO, ACESA, ACESOS, ACESAS]
 ACESSO (s)
 ACIDENTE (s)
 ACIMA (adv)
-ACIMA DE (prep)
-AÇÃO (s)
 ACOPLAR (v)
 ACORDO (s)
-ACRESCENTAR (v)
 ADAPTAR (v)
 ADEQUADO (adj)
 ADICIONAR (v)
 ADJACENTE (adj)
-AFASTAR (v)
+ADVERTÊNCIA (s)
 AFETAR (v)
 AFROUXAR (v)
 AGENTE (s)
@@ -126,22 +138,20 @@ AJUSTAR (v)
 AJUSTE (s)
 ALARME (s)
 ALINHAR (v)
-ALTERAR (v)
 ALTERNATIVO (adj)
 ALTO (adj)
 ALTURA (s)
 ALVO (s)
 AMBIENTE (s)
-AMBOS (pron) [AMBAS]
 AMOSTRA (s)
 ANALISAR (v)
 ANÁLISE (s)
 ÂNGULO (s)
 ANTERIOR (adj)
 ANTES (adv)
-ANTES DE (prep)
 ANUAL (adj)
 AO MESMO TEMPO (adv)
+AONDE (adv)
 APAGAR (v)
 APARECER (v)
 APARELHO (s)
@@ -166,15 +176,14 @@ ATINGIR (v)
 ATIVAR (v)
 ATIVO (adj)
 ATRÁS (adv)
-ATRÁS DE (prep)
 ATRASO (s)
 ATRIBUIR (v)
 ATUAL (adj)
 ATUALIZAR (v)
 AUMENTAR (v)
 AUMENTO (s)
-AUTOMÁTICO (adj)
 AUTOMATICAMENTE (adv)
+AUTOMÁTICO (adj)
 AUXILIAR (adj)
 AVISO (s)
 
@@ -196,7 +205,6 @@ BUSCAR (v)
 ## C
 
 CABO (s)
-CADA (pron)
 CAIR (v) [CAI, CAEM, CAIU, CAÍRAM, CAIA, CAIAM, CAÍDO]
 CAIXA (s)
 CALCULAR (v)
@@ -227,7 +235,7 @@ CLARO (adj)
 CLASSE (s)
 CLASSIFICAR (v)
 COBERTURA (s)
-COBRIR (v) [COBERTO, COBERTA, COBERTOS, COBERTAS]
+COBRIR (v) [CUBRA, CUBRAM, COBERTO, COBERTA, COBERTOS, COBERTAS]
 CÓDIGO (s)
 COLAR (v)
 COLETAR (v)
@@ -254,8 +262,6 @@ CONFIGURAÇÃO (s)
 CONFIGURAR (v)
 CONFIRMAR (v)
 CONJUNTO (s)
-CONSEGUIR (v) [CONSIGO, CONSIGA, CONSIGAM]
-CONSERVAR (v)
 CONSIDERAR (v)
 CONSTANTE (adj)
 CONSTRUIR (v) [CONSTRÓI, CONSTROEM]
@@ -290,32 +296,28 @@ CUSTO (s)
 
 ## D
 
+DADO (s)
 DANIFICAR (v)
 DANO (s)
 DAR (v) [DÁ, DÃO, DEU, DERAM, DEMOS, DARÁ, DARÃO, DÊ, DEEM, DER, DEREM, DADO, DADA]
-DADO (s)
 DATA (s)
 DEFEITO (s)
 DEFINIR (v)
-DEIXAR (v)
 DENTRO (adv)
-DENTRO DE (prep)
 DEPENDER (v)
 DEPOIS (adv)
-DEPOIS DE (prep)
 DESATIVAR (v)
 DESCARREGAR (v)
 DESCARTAR (v)
+DESCONECTAR (v)
 DESCREVER (v) [DESCRITO, DESCRITA, DESCRITOS, DESCRITAS]
 DESCRIÇÃO (s)
 DESEMPENHO (s)
 DESENERGIZAR (v)
 DESLIGAR (v)
-DESLOCAR (v)
 DESMONTAR (v)
-DESTRUIR (v) [DESTRÓI, DESTROEM]
-DESCONECTAR (v)
 DESTINO (s)
+DESTRUIR (v) [DESTRÓI, DESTROEM]
 DETALHE (s)
 DEVAGAR (adv)
 DEVER (v)
@@ -326,19 +328,18 @@ DIFERENTE (adj)
 DIFÍCIL (adj)
 DIMINUIR (v)
 DIREÇÃO (s)
+DIREITO (adj)
 DIRETAMENTE (adv)
 DIRETO (adj)
-DIREITO (adj)
 DISPONÍVEL (adj)
 DISPOSITIVO (s)
 DISTÂNCIA (s)
 DISTRIBUIR (v)
 DIVIDIR (v)
-DIZER (v) [DIZ, DIZEM, DISSE, DISSERAM, DIRÁ, DIRÃO, DIGA, DIGAM, DISSER, DITO, DITA]
+DOBRO (s)
 DOCUMENTO (s)
 DUPLO (adj)
 DURAÇÃO (s)
-DURANTE (prep)
 
 ## E
 
@@ -347,7 +348,6 @@ ELÉTRICO (adj)
 ELEVAR (v)
 ELIMINAR (v)
 EMBAIXO (adv)
-EMBAIXO DE (prep)
 EMERGÊNCIA (s)
 EMPURRAR (v)
 ENCAIXAR (v)
@@ -355,24 +355,22 @@ ENCHER (v)
 ENCONTRAR (v)
 ENERGIA (s)
 ENERGIZAR (v)
+ENTÃO (adv)
 ENTRADA (s)
 ENTRAR (v)
-ENTREGAR (v) [ENTREGUE, ENTREGUES]
 ENVIAR (v)
 EQUIPAMENTO (s)
 EQUIPE (s)
 ERRADO (adj)
 ERRO (s)
-ESCOLHER (v)
 ESCREVER (v) [ESCRITO, ESCRITA, ESCRITOS, ESCRITAS]
 ESPAÇO (s)
 ESPECIAL (adj)
-ESPECÍFICO (adj)
 ESPECIFICAR (v)
-ESPERAR (v)
+ESPECÍFICO (adj)
 ESQUERDO (adj)
 ESTADO (s)
-ESTAR (v) [ESTÁ, ESTÃO, ESTAMOS, ESTOU, ESTEVE, ESTIVERAM, ESTIVEMOS, ESTARÁ, ESTARÃO, ESTEJA, ESTEJAM, ESTIVER, ESTIVEREM, ESTIVERMOS]
+ESTAR (v) [ESTÁ, ESTÃO, ESTAMOS, ESTOU, ESTEVE, ESTIVERAM, ESTIVEMOS, ESTARÁ, ESTARÃO, ESTIVER, ESTIVEREM, ESTIVERMOS]
 ESTÁVEL (adj)
 ETAPA (s)
 EVITAR (v)
@@ -394,9 +392,9 @@ EXTREMIDADE (s)
 FÁCIL (adj)
 FACILMENTE (adv)
 FAIXA (s)
+FALAR (v)
 FALHA (s)
 FALHAR (v)
-FALAR (v)
 FALTA (s)
 FAZER (v) [FAZ, FAZEM, FAZEMOS, FIZ, FEZ, FIZERAM, FIZEMOS, FARÁ, FARÃO, FAREMOS, FAÇA, FAÇAM, FAÇAMOS, FIZER, FIZEREM, FIZERMOS, FEITO, FEITA, FEITOS, FEITAS]
 FECHAR (v)
@@ -410,19 +408,17 @@ FLUXO (s)
 FOLGA (s)
 FONTE (s)
 FORA (adv)
-FORA DE (prep)
 FORÇA (s)
 FORMA (s)
 FORMATO (s)
 FORNECER (v)
 FORTE (adj)
 FRACO (adj)
+FRENTE (s)
 FREQUÊNCIA (s)
 FREQUENTE (adj)
-FRENTE (s)
 FRIO (adj)
 FUNÇÃO (s)
-FUNCIONAR (v)
 FUNDO (s)
 FUTURO (adj)
 
@@ -461,7 +457,6 @@ INFERIOR (adj)
 INFORMAÇÃO (s)
 INFORMAR (v)
 INÍCIO (s)
-INICIAR (v)
 INSERIR (v) [INSIRA, INSIRAM]
 INSPECIONAR (v)
 INSTALAÇÃO (s)
@@ -470,7 +465,6 @@ INSTRUÇÃO (s)
 INTEIRO (adj)
 INTERIOR (s)
 INTERNO (adj)
-INTERROMPER (v)
 INTERVALO (s)
 IR (v) [VAI, VÃO, VAMOS, VOU, FOI, FORAM, FOMOS, IRÁ, IRÃO, VÁ, VÃO, FOR, FOREM, IDO]
 ITEM (s)
@@ -480,7 +474,6 @@ ITEM (s)
 JÁ (adv)
 JUNTAR (v)
 JUNTO (adv)
-JUNTO DE (prep)
 
 ## L
 
@@ -491,9 +484,7 @@ LENTAMENTE (adv)
 LENTO (adj)
 LER (v) [LÊ, LEEM, LEU, LERAM, LERÁ, LEIA, LEIAM, LER, LIDO, LIDA]
 LESÃO (s)
-LEVAR (v)
 LEVE (adj)
-LIBERAR (v)
 LIGAR (v)
 LIMITE (s)
 LIMPAR (v)
@@ -504,7 +495,6 @@ LISTA (s)
 LOCAL (s)
 LOGO (adv)
 LONGE (adv)
-LONGE DE (prep)
 LONGO (adj)
 LUZ (s)
 
@@ -533,6 +523,7 @@ MENOR (adj)
 MENOS (adv)
 MENSAGEM (s)
 MESMO (adj)
+METADE (s)
 MÉTODO (s)
 MÍNIMO (adj)
 MÍNIMO (s)
@@ -558,7 +549,6 @@ MUITO (adj)
 
 NÃO (adv)
 NECESSÁRIO (adj)
-NENHUM (pron) [NENHUMA, NENHUNS, NENHUMAS]
 NÍVEL (s)
 NOME (s)
 NORMAL (adj)
@@ -583,7 +573,6 @@ OPERAR (v)
 OPOSTO (adj)
 ORDEM (s)
 ORIGINAL (adj)
-OUTRO (pron) [OUTRA, OUTROS, OUTRAS]
 
 ## P
 
@@ -599,6 +588,7 @@ PASSO (s)
 PEÇA (s)
 PEDIDO (s)
 PEDIR (v) [PEÇA, PEÇAM, PEÇO]
+PEQUENO (adj)
 PERDA (s)
 PERDER (v) [PERCA, PERCAM, PERCO]
 PERIGO (s)
@@ -610,13 +600,9 @@ PERMITIR (v)
 PESADO (adj)
 PESO (s)
 PESSOA (s)
-PEQUENO (adj)
-POR CAUSA DE (prep)
-POR MEIO DE (prep)
 PODER (v) [PODE, PODEM, PODEMOS, POSSO, PÔDE, PUDERAM, PODERÁ, POSSA, POSSAM, PUDER, PUDEREM]
 PONTA (s)
 PONTO (s)
-PÔR (v) [PÕE, PÕEM, PÔS, PUSERAM, PORÁ, PONHA, PONHAM, PUSER, PUSEREM, POSTO, POSTA]
 POSIÇÃO (s)
 POSICIONAR (v)
 POSSÍVEL (adj)
@@ -624,12 +610,9 @@ POSTERIOR (adj)
 POUCO (adj)
 POUCO (adv)
 PRECISAR (v)
-PREENCHER (v)
-PRENDER (v) [PRESO, PRESA]
 PREPARAR (v)
 PRESSÃO (s)
 PRESSIONAR (v)
-PREVENIR (v) [PREVINE, PREVINEM, PREVINA, PREVINAM]
 PRIMÁRIO (adj)
 PRINCIPAL (adj)
 PROBLEMA (s)
@@ -654,12 +637,11 @@ QUENTE (adj)
 
 ## R
 
-RÁPIDO (adj)
 RAPIDAMENTE (adv)
+RÁPIDO (adj)
 RECEBER (v)
 RECOMENDAR (v)
 RECUSAR (v)
-REDUZIR (v) [REDUZ]
 REFERÊNCIA (s)
 REGISTRAR (v)
 REGISTRO (s)
@@ -677,7 +659,6 @@ RESPOSTA (s)
 RESTANTE (adj)
 RESTAURAR (v)
 RESULTADO (s)
-RETIRAR (v)
 RETORNAR (v)
 REVISAR (v)
 RISCO (s)
@@ -733,12 +714,10 @@ TEMPO (s)
 TEMPORÁRIO (adj)
 TENSÃO (s)
 TER (v) [TEM, TÊM, TEMOS, TENHO, TEVE, TIVERAM, TIVEMOS, TERÁ, TERÃO, TENHA, TENHAM, TIVER, TIVEREM, TIVERMOS]
-TERMINAR (v)
-TESTE (s)
 TESTAR (v)
+TESTE (s)
 TEXTO (s)
 TIPO (s)
-TIRAR (v)
 TOCAR (v)
 TOTAL (adj)
 TOTALMENTE (adv)
@@ -748,7 +727,6 @@ TRAVA (s)
 TRAVAR (v)
 TRAZER (v) [TRAZ, TRAZEM, TROUXE, TROUXERAM, TRARÁ, TRARÃO, TRAGA, TRAGAM, TROUXER]
 TROCA (s)
-TROCAR (v)
 
 ## U
 
@@ -825,8 +803,6 @@ SÉTIMO (num)
 OITAVO (num)
 NONO (num)
 DÉCIMO (num)
-METADE (s)
-DOBRO (s)
 
 ## Palavras com sentido restrito
 
@@ -834,21 +810,65 @@ Estas palavras têm um único sentido no PTS. Não use estas palavras com outro 
 
 | Palavra | Sentido no PTS | Não use com o sentido de |
 |---|---|---|
+| ACENDER (v) | Começar a emitir luz, ou fazer um item começar a emitir luz | fazer um fogo começar |
 | ACESSO (s) | permissão ou caminho para entrar | ataque, crise |
-| CARREGAR (v) | colocar carga, energia ou dados em | levar algo pesado (use "levar") |
+| APAGAR (v) | Remover dados, textos ou marcas | fazer uma luz ou um fogo parar (use DESLIGAR ou EXTINGUIR) |
+| APERTAR (v) | Aumentar o aperto de um parafuso, de uma porca ou de uma braçadeira | pressionar um botão (use PRESSIONAR) |
+| ARRUMAR (v) | Colocar itens em uma ordem ou nos seus locais | consertar (use REPARAR) |
+| ATINGIR (v) | Chegar a um valor, a um nível ou a um local | bater em um item |
+| BAIXAR (v) | Mover um item para uma posição mais baixa | transferir dados de outro computador |
+| BUSCAR (v) | Procurar uma informação ou um item | ir até um local para trazer um item (use TRAZER) |
+| CARREGAR (v) | colocar carga, energia ou dados em | mover algo pesado de um local para outro (use MOVER) |
 | CHAVE (s) | interruptor ou ferramenta | solução de um problema |
-| COLOCAR (v) | pôr em uma posição | dizer uma opinião |
+| COLOCAR (v) | Mudar um item para uma posição ou um local | dizer uma opinião |
+| COMPLETAR (v) | Fazer tudo que é necessário até o fim de uma tarefa | encher até o nível (use ENCHER) |
+| CONDUZIR (v) | Fazer a corrente elétrica, o calor ou um fluido passar | dirigir um veículo |
 | CORRENTE (s) | corrente elétrica ou de fluido | corrente de metal (use o nome técnico) |
 | DADO (s) | informação | peça de jogo |
+| DESLIGAR (v) | Fazer um equipamento parar de funcionar com um controle | desconectar (use DESCONECTAR) |
 | DEVER (v) | obrigação | probabilidade |
 | EXECUTAR (v) | fazer um programa funcionar | fazer um procedimento (use "fazer") |
 | FICAR (v) | permanecer em um estado | localizar-se (use "estar") |
 | FUNDO (s) | parte mais baixa ou mais distante | dinheiro |
-| LEVAR (v) | mover algo de um local para outro | demorar (use "precisar de") |
+| LIGAR (v) | Fazer um equipamento começar a funcionar com um controle | conectar (use CONECTAR) |
+| MONTAR (v) | Juntar as peças de um conjunto | instalar um item em um local (use INSTALAR) |
 | PASSAR (v) | mover através de ou além de | aplicar (use "aplicar") |
 | PODER (v) | possibilidade ou capacidade | permissão vaga |
+| SALVAR (v) | Guardar dados em um sistema | resgatar uma pessoa |
 | SEGUIR (v) | vir depois de | obedecer (use "obedecer") |
 | SENTIDO (s) | direção de um movimento | significado |
-| TIRAR (v) | remover de um local | fotografar, obter |
+| SUSPENDER (v) | Parar uma atividade por um período | pendurar |
 | VERIFICAR (v) | examinar para saber se está correto | ocorrer, acontecer |
 | VEZ (s) | uma ocorrência | turno |
+
+## Palavras não recomendadas
+
+Não use estas palavras. Use uma das alternativas.
+
+| Palavra | Alternativas |
+|---|---|
+| ACRESCENTAR (v) | ADICIONAR (v) |
+| AFASTAR (v) | MOVER (v); MANTER (v) |
+| ALTERAR (v) | MUDAR (v) |
+| CONSEGUIR (v) | PODER (v) |
+| CONSERVAR (v) | MANTER (v) |
+| DEIXAR (v) | PERMITIR (v); MANTER (v) |
+| DESLOCAR (v) | MOVER (v) |
+| DIZER (v) | INFORMAR (v); MOSTRAR (v) |
+| ENTREGAR (v) | DAR (v) |
+| ESCOLHER (v) | SELECIONAR (v) |
+| ESPERAR (v) | AGUARDAR (v) |
+| FUNCIONAR (v) | OPERAR (v) |
+| INICIAR (v) | COMEÇAR (v) |
+| INTERROMPER (v) | PARAR (v) |
+| LEVAR (v) | MOVER (v) |
+| LIBERAR (v) | SOLTAR (v) |
+| PÔR (v) | COLOCAR (v) |
+| PREENCHER (v) | ENCHER (v); ESCREVER (v) |
+| PRENDER (v) | FIXAR (v) |
+| PREVENIR (v) | IMPEDIR (v) |
+| REDUZIR (v) | DIMINUIR (v) |
+| RETIRAR (v) | REMOVER (v) |
+| TERMINAR (v) | COMPLETAR (v) |
+| TIRAR (v) | REMOVER (v) |
+| TROCAR (v) | SUBSTITUIR (v) |

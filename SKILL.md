@@ -18,7 +18,7 @@ Um texto em PTS é claro para leitores com pouca leitura técnica e é fácil de
 Obedeça às regras deste arquivo em todo o texto técnico que você escrever.
 As regras deste arquivo são as regras mais importantes.
 O conjunto completo de regras está em `references/regras-de-escrita.md`.
-O vocabulário recomendado está em `references/vocabulario.md`.
+O vocabulário recomendado está em `references/vocabulario.md`. A fonte do vocabulário é `references/dicionario.csv`.
 
 ## Escopo
 
@@ -54,7 +54,7 @@ Os dois tipos têm limites diferentes. Não misture os dois tipos no mesmo pará
 - Se não houver um agente, use "você" ou "nós" como sujeito.
 - Use somente "poder" (possibilidade) e "dever" (obrigação) como verbos auxiliares. Use "dever" somente para obrigação, nunca para probabilidade.
 - Não use o futuro do pretérito. Não escreva "deveria", "poderia", "seria" ou "teria".
-- Você pode usar "estar" + particípio para indicar um estado: "Os fios estão desconectados." Não use "ser" + particípio, pois essa construção indica voz passiva.
+- Você pode usar "estar" + particípio para indicar um estado: "Os fios estão desconectados." Não use "ser" + particípio, pois "ser" + particípio indica voz passiva.
 
 ## Passo 3: Obedeça às regras de frase
 
@@ -65,6 +65,9 @@ Os dois tipos têm limites diferentes. Não misture os dois tipos no mesmo pará
 - Escreva somente um assunto em cada frase.
 - Use a ordem direta: sujeito, verbo, complemento.
 - Quando uma condição vem antes de uma ordem, coloque uma vírgula depois da condição. "Se a luz acender, pare o motor."
+- Escreva o sujeito em todas as orações com um verbo conjugado, também depois de "se" e "quando". Escreva "Se você remover o painel", e não "Se remover o painel". O imperativo não tem sujeito.
+- Use uma linguagem neutra para pessoas: "você", "a pessoa", "a equipe". Não use "o(a)", "todes" ou "tod@s".
+- Use somente "este" e "isto" como demonstrativos. Não use "esse" e "isso". Para um item que o texto já mostrou, repita o nome com um artigo.
 - Mantenha os artigos, os sujeitos, os verbos e a conjunção "que". Escreva "certifique-se de que o arquivo existe".
 - Não use formas coloquiais. Escreva "para", e não "pra". Escreva "está", e não "tá".
 - Não use ponto e vírgula. Escreva duas frases.
@@ -85,8 +88,11 @@ Os dois tipos têm limites diferentes. Não misture os dois tipos no mesmo pará
 
 ## Passo 5: Escreva avisos de segurança corretamente
 
-- Use "ADVERTÊNCIA" para um risco de lesão ou de morte de pessoas.
-- Use "CUIDADO" para um risco de dano a objetos.
+- Mantenha o nível de risco do texto original. Não mude o nível de risco na tradução.
+- Use somente um conjunto de palavras de aviso em cada documento. No início do documento, dê o sentido de cada palavra.
+- Original ASD-STE100: use "ADVERTÊNCIA" (lesão ou morte de pessoas) e "CUIDADO" (dano a equipamentos).
+- Original ANSI Z535 ou ISO 3864-2: use "PERIGO", "ATENÇÃO", "CUIDADO" (lesão leve) e "AVISO" (dano a objetos).
+- A tabela completa está na regra 7.1 de `references/regras-de-escrita.md`.
 - Use "NOTA" somente para dar informação. Uma nota não dá ordens.
 - Comece com uma ordem ou uma condição simples. Depois, diga o risco.
 - Exemplo: "ADVERTÊNCIA: Não toque no conector. O conector pode ter uma tensão perigosa."
@@ -133,7 +139,7 @@ Esta regra vale para qualquer sistema com vários agentes, por exemplo subagente
 A ferramenta de verificação tem dois níveis de rigor:
 
 - **Modo Pragmático (`--rigor pragmatico`)**: Padrão para software, nuvem e agentes. A ferramenta aceita termos técnicos modernos sem alertas de vocabulário. A ferramenta mantém tolerância zero com gerúndio, voz passiva, frases longas e slop.
-- **Modo Estrito (`--rigor estrito`)**: Indicado para manuais industriais e aeroespaciais. A ferramenta compara cada palavra com o vocabulário fechado de `references/vocabulario.md`.
+- **Modo Estrito (`--rigor estrito`)**: Indicado para manuais industriais e aeroespaciais. A ferramenta compara cada palavra com o vocabulário fechado de `references/dicionario.csv`.
 
 ## Passo 10: Ciclo de auto-correção do agente (Self-Linting Loop)
 
@@ -168,6 +174,8 @@ Lista de verificação manual:
 - Procure palavras terminadas em "-ando", "-endo" e "-indo". Reescreva os gerúndios.
 - Procure "tem", "tinha", "havia" e "há" antes de um particípio. Use o pretérito perfeito.
 - Procure "deveria", "poderia", "seria", "talvez" e "recomenda-se". Substitua ou remova.
+- Procure orações sem sujeito, principalmente em textos descritivos. Escreva o sujeito.
+- Procure "certifique-se de que" e "garanta que". Depois de "que", use o indicativo: "está", e não "esteja".
 - Procure "ser" + particípio e verbos com "-se" passivo. Coloque o agente como sujeito ou use o imperativo.
 - Procure "realizar", "efetuar" e "proceder" antes de um substantivo. Use o verbo direto.
 - Conte as palavras das frases mais longas. Divida as frases muito longas.
@@ -182,7 +190,10 @@ Você também deve comparar as suas palavras com `references/vocabulario.md`.
 
 - `references/regras-de-escrita.md`: todas as regras e recomendações, com exemplos. Leia este arquivo quando você reescrever um documento ou quando uma regra não estiver clara.
 - `references/vocabulario.md`: o vocabulário recomendado, com classes gramaticais e formas irregulares.
+- `references/dicionario.csv`: a fonte do vocabulário. Cada linha dá a palavra, a classe, o status (aprovada ou não aprovada) e o sentido. A linha também dá as formas irregulares, a regência, as alternativas, os exemplos e a palavra do ASD-STE100.
 - `references/substituicoes.md`: substituições para palavras frequentes que o PTS não recomenda, e as categorias de nomes técnicos e de verbos técnicos.
+- `references/falsos-cognatos.csv`: falsos cognatos frequentes entre o inglês e o português em textos técnicos.
+- `references/correspondencia-ste100.md`: a relação entre cada regra do PTS e a regra do ASD-STE100 Issue 9.
 - `examples/antes-depois.md`: exemplos de texto antes e depois da mudança para PTS.
 - `examples/comunicacao-agentes.md`: exemplos de transferência entre agentes, diagramas Mermaid e tabelas de diagnóstico.
 

@@ -92,13 +92,23 @@ O inglês junta substantivos em grupos ("runway light connection"). O português
 - PTS: "a calibração da resistência na conexão das luzes da pista"
 - PTS: "Calibre a resistência. A resistência está na conexão das luzes da pista."
 
-**Regra 2.2**: Quando um nome técnico tiver mais de quatro palavras, escreva o nome completo uma vez. Depois, use um nome mais curto ou uma sigla.
-- Exemplo: "Unidade de Controle Eletrônico do Motor (UCE)". Depois: "a UCE".
+**Regra 2.2**: Quando um nome técnico tiver mais de três palavras principais, escreva o nome completo uma vez. Depois, use um nome mais curto ou uma sigla.
+- Palavras principais são os substantivos e os adjetivos. Não conte os artigos e as preposições ("de", "do", "da", "para").
+- Exemplo: "Unidade de Controle Eletrônico do Motor" tem quatro palavras principais: "unidade", "controle", "eletrônico" e "motor". O inglês "engine electronic control unit" também tem quatro palavras.
+- O português usa preposições onde o inglês junta substantivos. Como resultado, o PTS conta somente as palavras principais. Assim, o limite fica igual ao limite do ASD-STE100.
+- Escreva "Unidade de Controle Eletrônico do Motor (UCE)" uma vez. Depois, escreva "a UCE".
 
 **Regra 2.3**: Use um artigo ("o", "a", "um", "uma") ou um pronome demonstrativo ("este", "esta") antes de um substantivo.
 - Não PTS: "Gire eixo."
 - PTS: "Gire o eixo."
 - Exceção: não use artigo antes de um nome com identificador. Escreva "disjuntor 36L7".
+
+Use somente "este", "esta", "estes", "estas" e "isto" como demonstrativos. Não use "esse", "essa", "esses", "essas" e "isso". O mesmo vale para as contrações: use "deste" e "neste", e não "desse" e "nesse".
+- Use "este" para o documento atual: "Este procedimento tem três passos."
+- Use "este" para o que vem depois: "Faça estes passos:"
+- Para um item que o texto já mostrou, repita o nome com um artigo.
+- Não PTS: "Remova a tampa. Limpe essa tampa."
+- PTS: "Remova a tampa. Limpe a tampa."
 
 ## Seção 3: Verbos
 
@@ -112,9 +122,12 @@ O inglês junta substantivos em grupos ("runway light connection"). O português
 - futuro do presente simples ("removerá")
 - particípio como adjetivo ("o painel removido")
 - futuro do subjuntivo, somente depois de "se" ou "quando" ("se você remover")
-- presente do subjuntivo, somente depois de "que" em ordens ("certifique-se de que a válvula esteja fechada").
 
 Não use estas outras formas verbais: gerúndio, pretérito imperfeito, pretérito mais-que-perfeito, futuro do pretérito, tempos compostos e mesóclise.
+
+Depois de "que", use o indicativo, e não o presente do subjuntivo (RG-1).
+- Não PTS: "Certifique-se de que a válvula esteja fechada."
+- PTS: "Certifique-se de que a válvula está fechada."
 
 **Regra 3.3**: Use o particípio somente como adjetivo, antes ou depois de um substantivo, ou depois de "estar" e "ficar". Isto mostra um estado e não é voz passiva.
 - Permitido: "Os fios estão desconectados."
@@ -169,7 +182,13 @@ Não use estas outras formas verbais: gerúndio, pretérito imperfeito, pretéri
 - PTS: "Certifique-se de que não há vazamentos."
 
 **Regra 4.2**: Mantenha todas as palavras necessárias. Não use formas coloquiais.
-- Mantenha o sujeito quando ele não está claro: "Se os calços estiverem instalados, remova os calços." Não: "Se instalados, remova-os."
+- Escreva o sujeito em todas as orações com um verbo conjugado. Esta regra também vale depois de "se" e "quando".
+  - Não PTS: "Se remover o painel, desconecte o cabo." PTS: "Se você remover o painel, desconecte o cabo."
+  - Não PTS: "A bomba envia combustível para o motor. Opera com 28 V." PTS: "A bomba envia combustível para o motor. A bomba opera com 28 V."
+  - Não PTS: "Se instalados, remova-os." PTS: "Se os calços estiverem instalados, remova os calços."
+- Exceção: o imperativo não tem sujeito. Escreva "Remova o painel."
+- Exceção: o infinitivo depois de uma preposição não precisa de sujeito quando o leitor é o agente. Escreva "Antes de remover o painel, desligue a energia."
+- Exceção: "haver" com o sentido de "existir" não tem sujeito. Escreva "Se houver vazamentos, pare o teste."
 - Mantenha o verbo, os artigos e a conjunção "que".
 - Escreva "para", e não "pra". Escreva "você", e não "cê" ou "vc".
 
@@ -188,6 +207,10 @@ Não use estas outras formas verbais: gerúndio, pretérito imperfeito, pretéri
 ## Seção 5: Texto de procedimento
 
 **Regra 5.1**: Escreva frases curtas. Use no máximo 20 palavras em cada frase. Este limite também vale para advertências e cuidados.
+
+Nota sobre os limites de 20 e 25 palavras: nós comparamos 72 frases de exemplo do ASD-STE100 com as suas traduções em PTS. As traduções em PTS tiveram 3% mais palavras que o inglês. Uma tradução automática das mesmas frases teve 2% mais palavras.
+
+Esta diferença é pequena. Assim, o PTS usa os mesmos limites do ASD-STE100. Esta medição contou as contrações e as palavras com hífen como uma palavra (regra 8.7).
 
 **Regra 5.2**: Escreva somente uma instrução em cada frase. Você pode escrever duas ações na mesma frase somente quando elas ocorrem ao mesmo tempo.
 - Permitido: "Segure o painel na posição e instale o fixador."
@@ -216,9 +239,30 @@ Não use estas outras formas verbais: gerúndio, pretérito imperfeito, pretéri
 
 ## Seção 7: Avisos de segurança
 
-Uma advertência mostra um risco de lesão ou de morte de pessoas. Um cuidado mostra um risco de dano a objetos.
+Uma palavra de aviso mostra o nível de risco. Normas diferentes dão sentidos diferentes à mesma palavra. Por exemplo, "CUIDADO" mostra um risco de dano ao equipamento no ASD-STE100. Na ABNT NBR ISO 3864-2, "CUIDADO" mostra um risco de lesão leve.
 
-**Regra 7.1**: Use uma palavra aplicável, por exemplo "ADVERTÊNCIA" ou "CUIDADO", para mostrar o nível de risco. Faça uma análise de risco para escolher a palavra correta. Se o seu projeto obedece a uma norma de sinalização (por exemplo, ABNT ou ANSI Z535), use as palavras da norma.
+**Regra 7.1**: Use uma palavra de aviso para mostrar o nível de risco. Obedeça a estas condições:
+- Mantenha o nível de risco do texto original. Não mude o nível de risco na tradução.
+- Use somente um conjunto de palavras de aviso em cada documento.
+- No início do documento, dê o sentido de cada palavra de aviso.
+- Use a tabela de correspondência para escolher o conjunto.
+
+Tabela de correspondência:
+
+| Texto original | Risco | Palavra em PTS |
+|---|---|---|
+| ASD-STE100: WARNING | lesão ou morte de pessoas | ADVERTÊNCIA |
+| ASD-STE100: CAUTION | dano a máquinas, ferramentas ou equipamentos | CUIDADO |
+| ANSI Z535 ou ISO 3864-2: DANGER | risco alto de morte ou lesão grave | PERIGO |
+| ANSI Z535 ou ISO 3864-2: WARNING | risco médio de morte ou lesão grave | ATENÇÃO |
+| ANSI Z535 ou ISO 3864-2: CAUTION | risco baixo de lesão leve ou moderada | CUIDADO |
+| ANSI Z535: NOTICE | dano a objetos, sem risco para pessoas | AVISO |
+
+- Não PTS: um documento com "ADVERTÊNCIA" e "ATENÇÃO" para o mesmo nível de risco.
+- Não PTS: um "CAUTION" do ASD-STE100 traduzido como "ATENÇÃO".
+- PTS: "ADVERTÊNCIA: NÃO TOQUE NO CONECTOR. O CONECTOR PODE TER UMA TENSÃO PERIGOSA."
+
+Se o texto original não tem uma palavra de aviso, faça uma análise de risco. Se existe um risco de lesão ou de morte, use a palavra do nível mais alto aplicável.
 
 **Regra 7.2**: Comece um aviso de segurança com uma ordem ou uma condição clara e simples.
 - PTS: "NÃO ENGULA O SOLVENTE."
@@ -308,7 +352,40 @@ Uma advertência mostra um risco de lesão ou de morte de pessoas. Um cuidado mo
 - Confuso: "...eles podem ficar danificados." Claro: "...os pinos podem ficar danificados."
 - Confuso: "Remova a tampa do painel e limpe-a." Claro: "Remova a tampa do painel. Limpe a tampa."
 
-**RG-4**: Se "isto" ou "isso" puder se referir a mais de uma coisa, repita o contexto completo.
+**RG-4**: Se "isto" puder se referir a mais de uma coisa, repita o contexto completo. Não use "isso" (regra 2.3).
 - Claro: "Se a tampa estiver travada, a sonda pode sofrer dano."
 
 **RG-5** **[PT]**: Use "você" como forma de tratamento em todo o texto. Não misture "você", "o usuário" e "o senhor" no mesmo documento.
+
+**RG-6** **[PT]**: Não use "seu" e "sua" quando o dono do item pode ser o leitor ou outro item. Use "do" ou "da" + o nome do dono.
+- Confuso: "Remova o painel e o seu suporte." (o suporte do painel ou o suporte do leitor?)
+- Claro: "Remova o painel e o suporte do painel."
+- Use "seu" e "sua" somente quando o dono é o leitor e não existe outro dono possível: "Coloque as luvas nas suas mãos."
+- Esta recomendação substitui a GR-8 do ASD-STE100. A GR-8 trata da forma possessiva do inglês ("the manufacturer's instructions"). Na tradução, escreva "as instruções do fabricante".
+
+**RG-7**: Não use abreviaturas latinas nem abreviaturas de palavras comuns. Escreva as palavras completas.
+- Não use: "e.g.", "i.e.", "etc.", "cf.", "vs.", "viz.", "et al.", "p. ex.", "obs.".
+- Não PTS: "Descarte as peças padrão (p. ex., arruelas e parafusos)."
+- PTS: "Descarte as peças padrão (por exemplo, arruelas e parafusos)."
+- Não PTS: "Os fios podem ter cores diferentes (azul, verde, vermelho etc.)."
+- PTS: "Os fios podem ter cores diferentes. Os fios podem ser azuis, verdes, vermelhos ou de outras cores."
+- Na tradução, escreva "por exemplo" para "e.g." e "isto é" para "i.e.".
+- Se a abreviatura não é necessária, remova a abreviatura: "Os fios podem ter cores diferentes."
+
+**RG-8**: Na tradução, tenha cuidado com os falsos cognatos. Um falso cognato é uma palavra parecida com uma palavra do texto original, mas com um sentido diferente.
+- Não PTS: "Empurre a alavanca." (o original é "Pull the lever.")
+- PTS: "Puxe a alavanca."
+- Não PTS: "Esta substância pode causar injúria." (o original é "injury")
+- PTS: "Esta substância pode causar lesão."
+- A lista de falsos cognatos frequentes em textos técnicos está em `falsos-cognatos.csv`.
+
+**RG-9** **[PT]**: Use uma linguagem neutra para pessoas. Use estas soluções, na ordem desta lista:
+1. Em procedimentos, use o imperativo e "você" (RG-5).
+    - Não PTS: "O operador deve usar luvas." PTS: "Use luvas."
+2. Em textos descritivos, use um substantivo que não muda com o gênero da pessoa ou um substantivo coletivo: "a pessoa", "a equipe de manutenção", "o pessoal autorizado".
+    - Não PTS: "O técnico deve ter um certificado." PTS: "A pessoa que faz a manutenção deve ter um certificado."
+3. Não use "ele" ou "ela" para uma pessoa. Repita o substantivo ou use "você".
+4. Não use "homem" com o sentido de "ser humano". Escreva "pessoa".
+5. Não use formas duplas, por exemplo "o(a) operador(a)". Não use formas fora do VOLP, por exemplo "todes", "todxs" ou "tod@s" (regra 1.14).
+- Na tradução, um texto original em ASD-STE100 já é neutro. Não coloque um gênero que o original não tem. Escreva "The operator must..." como "Você deve..." em um procedimento.
+- Esta recomendação adapta a GR-7 do ASD-STE100.

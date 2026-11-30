@@ -8,7 +8,7 @@
 Esta skill faz um modelo de linguagem (LLM) escrever em Português Técnico Simplificado (PTS).
 O PTS é uma linguagem controlada para documentação técnica em português do Brasil.
 A especificação ASD-STE100 inspirou as regras do PTS.
-Nós adaptamos essas regras para a gramática e para os problemas comuns do português.
+Nós adaptamos as regras do ASD-STE100 para a gramática e para os problemas comuns do português.
 Um texto em PTS é claro, direto e fácil de entender.
 
 Esta skill é ideal para documentação de software e para equipes de agentes.
@@ -37,7 +37,8 @@ Texto depois da mudança:
 |---|---|
 | `SKILL.md` | As instruções principais para o modelo de linguagem |
 | `references/regras-de-escrita.md` | Todas as regras de escrita com exemplos |
-| `references/vocabulario.md` | O vocabulário recomendado com formas e classes |
+| `references/vocabulario.md` | O vocabulário recomendado com formas e classes. Este arquivo é gerado a partir de `dicionario.csv` |
+| `references/dicionario.csv` | O dicionário: a fonte do vocabulário, com sentido, regência, exemplos e a palavra correspondente do ASD-STE100 |
 | `references/substituicoes.md` | Substituições para termos burocráticos e termos de IA |
 | `examples/antes-depois.md` | Exemplos de textos antes e depois da mudança |
 | `examples/comunicacao-agentes.md` | Exemplos de handoff entre agentes, diffs e diagramas |
@@ -136,6 +137,31 @@ A ferramenta não sabe se uma palavra tem o sentido correto no contexto.
 Uma pessoa deve revisar documentos críticos.
 Esta skill não é um documento oficial da ASD.
 Esta skill não garante conformidade com nenhuma norma governamental ou aeroespacial.
+
+## Dicionário em CSV
+
+O arquivo `references/dicionario.csv` é a fonte do vocabulário.
+Não edite `references/vocabulario.md` à mão. Depois de uma mudança no CSV, execute `python3 scripts/gerar_vocabulario.py`.
+
+Colunas:
+
+| Coluna | Conteúdo |
+|---|---|
+| `palavra` | A palavra. Para um verbo, o infinitivo |
+| `classe` | v, s, adj, adv, prep, pron, conj, art ou num |
+| `status` | `aprovada` ou `nao_aprovada` |
+| `sentido_n` | O número do sentido, quando a palavra tem mais de um sentido |
+| `sentido` | O sentido da palavra no PTS |
+| `formas_irregulares` | As formas irregulares, separadas por `\|` |
+| `regencia` | VTD (transitivo direto), VTI (transitivo indireto), VTDI (os dois), VI (intransitivo) ou VL (de ligação). A preposição fica entre parênteses |
+| `complementos` | Os complementos típicos de cada sentido, separados por `;`. Avalie o verbo junto com o complemento: "aperte o parafuso" está correto, mas "aperte o botão" não está (use "pressione o botão"). Para um verbo sem objeto, "(sujeito)" indica os sujeitos típicos |
+| `alternativas` | Para uma palavra não aprovada: as palavras aprovadas que você deve usar |
+| `exemplo_pts` | Uma frase em PTS |
+| `exemplo_nao_pts` | Para uma palavra não aprovada: uma frase que o PTS não recomenda |
+| `ste` | A palavra correspondente do ASD-STE100. Em maiúsculas, a palavra está aprovada no ASD-STE100. Em minúsculas, a palavra não está aprovada. Vazio: o dicionário do ASD-STE100 não tem esta palavra |
+| `nota` | Uma restrição de uso. "Não use com o sentido de" indica um sentido restrito |
+
+A coluna `ste` dá somente a palavra-chave. Ela não reproduz o texto do ASD-STE100.
 
 ## Origem e licença
 
