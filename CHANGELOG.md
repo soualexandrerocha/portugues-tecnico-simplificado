@@ -7,6 +7,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- A ferramenta de verificação aponta as palavras não recomendadas do dicionário e dá a alternativa (regra 1.1): aviso no modo pragmático, erro no modo estrito.
+- Opção `--estatisticas`: contagem das ocorrências por regra e por palavra não recomendada. Na saída JSON, a chave `estatisticas` dá os mesmos dados.
+- Vocabulário: APROVADO (adj), APROVAÇÃO (s), DANIFICADO (adj). AOS entrou nas formas de AO.
 - `references/dicionario.csv`: o dicionário do PTS em CSV. Este arquivo é a fonte do vocabulário. As colunas são: palavra, classe, status, sentido_n, sentido, formas_irregulares, regencia, alternativas, exemplo_pts, exemplo_nao_pts, ste e nota. A coluna `ste` dá somente a palavra-chave do ASD-STE100, sem texto da ASD.
 - Dicionário: coluna `complementos` com os complementos típicos de cada verbo. O par verbo + complemento é a unidade de avaliação ("aperte o parafuso" sim, "aperte o botão" não).
 - Dicionário: os verbos aprovados têm sentido, regência, um exemplo e a palavra correspondente do ASD-STE100. 17 verbos receberam um sentido restrito (por exemplo, APERTAR, LIGAR, MONTAR).
@@ -21,6 +24,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Alterado
 
+- Vocabulário, versão inicial dos verbos: 54 verbos que o ASD-STE100 não aprova saíram do vocabulário e ficam no CSV como não recomendados, com a alternativa do ASD-STE100 (por exemplo, VERIFICAR → CERTIFICAR-SE, EXAMINAR ou MEDIR; INSPECIONAR → EXAMINAR; TESTAR → FAZER UM TESTE). 9 verbos de informática ficam como verbos técnicos (regra 1.12). 12 verbos sem alternativa natural ficam no vocabulário. CHEGAR corresponde agora a GET.
 - Vocabulário: um verbo para cada sentido, como no ASD-STE100. 25 verbos sinônimos saíram do vocabulário e são palavras não recomendadas, com alternativas: ACRESCENTAR, AFASTAR, ALTERAR, CONSEGUIR, CONSERVAR, DEIXAR, DESLOCAR, DIZER, ENTREGAR, ESCOLHER, ESPERAR, FUNCIONAR, INICIAR, INTERROMPER, LEVAR, LIBERAR, PÔR, PRENDER, PREENCHER, PREVENIR, REDUZIR, RETIRAR, TERMINAR, TIRAR e TROCAR.
 - As verificações de gramática (subjuntivo depois de "que" e sujeito depois de "se" e "quando") usam também os verbos não recomendados.
 - A ferramenta de verificação lê o vocabulário de `dicionario.csv`. A opção `--vocabulario` aceita um arquivo CSV ou um arquivo no formato de `vocabulario.md`. As palavras com o status "nao_aprovada" não entram no vocabulário.

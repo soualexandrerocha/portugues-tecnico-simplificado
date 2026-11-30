@@ -570,6 +570,59 @@ def load_word_list(path):
     return approved
 
 
+_NAO_REC_CACHE = {}
+
+
+def nao_recomendadas(path=None):
+    """Devolve {forma: (PALAVRA, alternativas)} das palavras com o status "nao_aprovada".
+
+    Uma forma que também pertence a uma palavra aprovada ("leve", de LEVAR e de LEVE) fica fora.
+    """
+    path = Path(path) if path else VOCAB_PADRAO
+    if path in _NAO_REC_CACHE:
+        return _NAO_REC_CACHE[path]
+    out = {}
+    if path.suffix.lower() == ".csv" and path.exists():
+        import csv
+        aprovadas = load_word_list(path)
+        with open(path, encoding="utf-8", newline="") as fh:
+            for l in csv.DictReader(fh):
+                if l.get("status") != "nao_aprovada":
+                    continue
+                head = l["palavra"].strip().lower()
+                if " " in head:
+                    continue
+                formas = {head}
+                if l["classe"] == "v":
+                    formas |= _conjugar(head)
+                elif l["classe"] in ("s", "adj"):
+                    formas |= _flexionar(head, l["classe"])
+                for f in (l.get("formas_irregulares") or "").split("|"):
+                    if f.strip():
+                        formas.add(f.strip().lower())
+                for f in formas:
+                    if f not in aprovadas:
+                        out[f] = (l["palavra"].strip(), l["alternativas"].strip())
+    _NAO_REC_CACHE[path] = out
+    return out
+
+
+def check_nao_recomendadas(texto, report, loc, rigor="pragmatico", path=None):
+    """Regra 1.1: aponta as palavras não recomendadas do dicionário e dá as alternativas."""
+    tabela = nao_recomendadas(path)
+    if not tabela:
+        return
+    fn = report.error if rigor == "estrito" else report.warn
+    for word in PALAVRA.findall(texto):
+        if word.isupper() or any(c.isupper() for c in word[1:]):
+            continue
+        lw = word.lower()
+        if lw in tabela:
+            palavra, alternativas = tabela[lw]
+            report.nao_rec[palavra] = report.nao_rec.get(palavra, 0) + 1
+            fn(loc, "1.1", f"palavra não recomendada \"{word}\" ({palavra}): use {alternativas}.")
+
+
 CLITICOS = {"o", "a", "os", "as", "lo", "la", "los", "las", "no", "na", "nos",
             "nas", "me", "te", "se", "lhe", "lhes", "vos"}
 INF_ACENTO = {"á": "ar", "ê": "er", "í": "ir", "ô": "or"}
@@ -598,6 +651,7 @@ class Report:
         self.errors = []
         self.warnings = []
         self.unknown = {}
+        self.nao_rec = {}
 
     def error(self, loc, rule, msg):
         self.errors.append((loc, rule, msg))
@@ -619,7 +673,29 @@ class Report:
                 for loc, rule, msg in self.warnings
             ],
             "palavras_desconhecidas": sorted(self.unknown, key=self.unknown.get, reverse=True) if self.unknown else [],
+            "estatisticas": self.estatisticas(),
         }
+
+    def estatisticas(self):
+        """Contagem das ocorrências por regra e por palavra não recomendada."""
+        por_regra = {}
+        for _, rule, _ in self.errors + self.warnings:
+            por_regra[rule] = por_regra.get(rule, 0) + 1
+        return {
+            "por_regra": dict(sorted(por_regra.items(), key=lambda x: -x[1])),
+            "nao_recomendadas": dict(sorted(self.nao_rec.items(), key=lambda x: -x[1])),
+        }
+
+    def print_estatisticas(self):
+        est = self.estatisticas()
+        print("\nESTATÍSTICAS")
+        print("Ocorrências por regra:")
+        for rule, n in est["por_regra"].items():
+            print(f"  {rule}: {n}")
+        if est["nao_recomendadas"]:
+            print("Palavras não recomendadas:")
+            for p, n in est["nao_recomendadas"].items():
+                print(f"  {p}: {n}")
 
     def print_text(self, rigor="pragmatico"):
         for loc, rule, msg in self.errors:
@@ -953,6 +1029,7 @@ def check_vocab(text, report, approved):
 
 def check_paragraph(par, mode, report, loc, approved, rigor="pragmatico"):
     check_abreviaturas(par, report, loc)
+    check_nao_recomendadas(par, report, loc, rigor=rigor)
     sents = list(iter_sentences(par))
     if len(sents) > 6:
         report.error(loc, "6.6", f"parágrafo com {len(sents)} frases (máx. 6).")
@@ -993,6 +1070,7 @@ def check_text(raw_text, mode, report, name, approved, rigor="pragmatico"):
 
             item_text = " ".join(item_parts)
             check_abreviaturas(item_text, report, loc)
+            check_nao_recomendadas(item_text, report, loc, rigor=rigor)
             for s in iter_sentences(item_text):
                 check_sentence(s, mode, report, loc, rigor=rigor)
             if approved and rigor == "estrito":
@@ -1034,6 +1112,8 @@ def main():
                     default="texto", help="formato de saída: texto (padrão), json ou agente")
     ap.add_argument("--vocabulario", default=None,
                     help="caminho para o vocabulário: dicionario.csv ou vocabulario.md (padrão: ../references/dicionario.csv)")
+    ap.add_argument("--estatisticas", action="store_true",
+                    help="no fim, mostra a contagem das ocorrências por regra e por palavra não recomendada")
     ap.add_argument("--sem-vocabulario", action="store_true",
                     help="não compara as palavras com o vocabulário")
     args = ap.parse_args()
@@ -1080,6 +1160,8 @@ def main():
         report.print_agent(rigor=rigor)
     else:
         report.print_text(rigor=rigor)
+    if args.estatisticas and args.formato != "json":
+        report.print_estatisticas()
 
     return 1 if report.errors else 0
 

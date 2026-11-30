@@ -70,6 +70,19 @@ class TestDicionario(unittest.TestCase):
                 self.assertTrue(l["complementos"], l["palavra"])
                 self.assertTrue(l["exemplo_pts"], l["palavra"])
 
+    def test_aponta_palavra_nao_recomendada(self):
+        report = pts_check.Report()
+        pts_check.check_text("Retire o filtro do alojamento.", "procedimento", report, "t", None)
+        msgs = [m for _, r, m in report.warnings if r == "1.1"]
+        self.assertTrue(msgs)
+        self.assertIn("REMOVER", msgs[0])
+        self.assertEqual(report.nao_rec.get("RETIRAR"), 1)
+
+    def test_homografo_aprovado_nao_e_apontado(self):
+        report = pts_check.Report()
+        pts_check.check_text("Remova o filtro. O filtro é leve.", "procedimento", report, "t", None)
+        self.assertFalse([1 for _, r, _ in report.warnings if r == "1.1"])
+
 
 if __name__ == "__main__":
     unittest.main()
