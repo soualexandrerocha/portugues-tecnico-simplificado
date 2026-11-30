@@ -521,8 +521,11 @@ VOCAB_PADRAO = Path(__file__).resolve().parent.parent / "references" / "dicionar
 _LINHA_MD = re.compile(r"^([^\W\d_a-zà-ÿ][^a-zà-ÿ\[\]()]*?)\s+\(([a-z, ]+)\)(?:\s+\[(.*?)\])?\s*$")
 
 
-def ler_entradas(path):
+def ler_entradas(path, todas=False):
     """Devolve as palavras aprovadas como (palavra, classes, formas irregulares).
+
+    Com todas=True, devolve também as palavras não aprovadas. As verificações de gramática
+    (subjuntivo, sujeito) usam todas as palavras, porque o erro é de gramática e não de vocabulário.
 
     Lê dicionario.csv (a fonte do vocabulário) ou um arquivo no formato de vocabulario.md.
     """
@@ -532,7 +535,7 @@ def ler_entradas(path):
         import csv
         with open(path, encoding="utf-8", newline="") as fh:
             for l in csv.DictReader(fh):
-                if l.get("status", "aprovada") != "aprovada":
+                if not todas and l.get("status", "aprovada") != "aprovada":
                     continue
                 formas = [f.strip() for f in (l.get("formas_irregulares") or "").split("|") if f.strip()]
                 entradas.append((l["palavra"].strip(), [l["classe"].strip()], formas))
@@ -701,7 +704,7 @@ def formas_futuro_subjuntivo(path=None):
         path = VOCAB_PADRAO
     out = set(FUT_SUBJ_IRREG)
     if Path(path).exists():
-        for head, classes, formas in ler_entradas(path):
+        for head, classes, formas in ler_entradas(path, todas=True):
             if "v" not in classes or " " in head:
                 continue
             inf = head.lower()
@@ -788,7 +791,7 @@ def formas_subjuntivo(path=None):
         path = VOCAB_PADRAO
     subj, ind = set(SUBJ_IRREG), set()
     if Path(path).exists():
-        for head, classes, _ in ler_entradas(path):
+        for head, classes, _ in ler_entradas(path, todas=True):
             if "v" in classes and " " not in head:
                 a, b = _subjuntivo_regular(head.lower())
                 subj |= a

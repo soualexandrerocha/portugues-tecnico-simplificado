@@ -20,6 +20,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Alterado
 
+- Vocabulário: um verbo para cada sentido, como no ASD-STE100. 25 verbos sinônimos saíram do vocabulário e são palavras não recomendadas, com alternativas: ACRESCENTAR, AFASTAR, ALTERAR, CONSEGUIR, CONSERVAR, DEIXAR, DESLOCAR, DIZER, ENTREGAR, ESCOLHER, ESPERAR, FUNCIONAR, INICIAR, INTERROMPER, LEVAR, LIBERAR, PÔR, PRENDER, PREENCHER, PREVENIR, REDUZIR, RETIRAR, TERMINAR, TIRAR e TROCAR.
+- As verificações de gramática (subjuntivo depois de "que" e sujeito depois de "se" e "quando") usam também os verbos não recomendados.
 - A ferramenta de verificação lê o vocabulário de `dicionario.csv`. A opção `--vocabulario` aceita um arquivo CSV ou um arquivo no formato de `vocabulario.md`. As palavras com o status "nao_aprovada" não entram no vocabulário.
 - Regra 3.2: depois de "que", use o indicativo ("Certifique-se de que a válvula está fechada"). O presente do subjuntivo saiu da lista de formas permitidas. Isto remove a contradição com a RG-1.
 - Vocabulário: as formas ESTEJA e ESTEJAM saíram do verbo ESTAR.
