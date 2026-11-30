@@ -55,7 +55,7 @@ Texto depois da mudança:
 1. Clone este repositório na sua pasta de skills:
 
 ```bash
-git clone https://github.com/gusthanks/portugues-tecnico-simplificado.git ~/.claude/skills/portugues-tecnico-simplificado
+git clone https://github.com/soualexandrerocha/portugues-tecnico-simplificado.git ~/.claude/skills/portugues-tecnico-simplificado
 ```
 
 2. Peça ao Claude para escrever ou revisar documentação técnica em PTS.
@@ -76,7 +76,7 @@ A skill funciona em qualquer agente que lê arquivos `SKILL.md`. O Hermes Agent 
 Clone o repositório na pasta de skills do seu ambiente:
 
 ```bash
-git clone https://github.com/gusthanks/portugues-tecnico-simplificado.git ~/.gemini/config/skills/portugues-tecnico-simplificado
+git clone https://github.com/soualexandrerocha/portugues-tecnico-simplificado.git ~/.gemini/config/skills/portugues-tecnico-simplificado
 ```
 
 ### Em outros modelos de linguagem
@@ -162,6 +162,18 @@ Colunas:
 | `nota` | Uma restrição de uso. "Não use com o sentido de" indica um sentido restrito |
 
 A coluna `ste` dá somente a palavra-chave. Ela não reproduz o texto do ASD-STE100.
+
+### Como o vocabulário muda
+
+O vocabulário atual é uma versão inicial. Nós escolhemos as palavras com uma regra simples:
+
+- Se o ASD-STE100 não aprova a palavra e dá uma alternativa que existe no PTS, a palavra sai do vocabulário. Ela fica no CSV com o status `nao_aprovada` e com a alternativa.
+- Os verbos de processos de computador (por exemplo, "configurar" e "salvar") ficam como verbos técnicos (regra 1.12).
+- Se não existe uma alternativa natural no PTS, a palavra fica no vocabulário.
+
+Depois, nós medimos o uso real e mudamos o vocabulário conforme os dados.
+A ferramenta de verificação aponta cada palavra não recomendada e dá a alternativa (regra 1.1). No modo pragmático, a ferramenta mostra um aviso. No modo estrito, a ferramenta mostra um erro.
+Use `--estatisticas` para ver quantas vezes cada palavra não recomendada aparece. Uma palavra com muitos falsos alarmes (por exemplo, "junta" como nome de peça) é um motivo para revisar a decisão.
 
 ## Origem e licença
 
