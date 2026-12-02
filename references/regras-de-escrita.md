@@ -326,9 +326,9 @@ Se o texto original não tem uma palavra de aviso, faça uma análise de risco. 
 - **Objetivo**: declare a meta em uma frase direta.
 - **Status**: informe o estado atual da tarefa.
 - **Contexto ou Dados**: liste valores e identificadores técnicos.
-- **Ação Requerida**: declare a ordem direta no imperativo para o próximo agente.
+- **Ação Necessária**: declare a ordem direta no imperativo para o próximo agente.
 
-**Regra 11.2**: Ao examinar e corrigir textos, apresente a comparação em modo Diff com justificativa:
+**Regra 11.2**: Ao examinar e corrigir textos, mostre a comparação em modo Diff com justificativa:
 - Mostre o texto original.
 - Mostre o texto corrigido em PTS.
 - Mostre cada regra aplicada e a justificativa da alteração.

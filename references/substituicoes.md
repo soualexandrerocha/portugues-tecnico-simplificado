@@ -46,7 +46,7 @@ Se uma substituição palavra por palavra mudar o sentido, use uma construção 
 | executar (um procedimento) | fazer |
 | exibir | mostrar |
 | fazer uso de, utilizar | usar |
-| finalizar | terminar, parar |
+| finalizar | completar, parar |
 | imediatamente após | logo depois de |
 | inicializar, iniciar (um processo comum) | começar, ligar |
 | levar em consideração, levar em conta | considerar |
@@ -54,16 +54,16 @@ Se uma substituição palavra por palavra mudar o sentido, use uma construção 
 | no caso de | se |
 | no momento em que | quando |
 | objetivar, visar | ter o objetivo de |
-| obter | conseguir, receber |
+| obter | receber, encontrar, ler |
 | ocasionar, acarretar | causar |
 | outrossim, ademais | também |
 | possuir | ter |
 | posteriormente | depois |
 | previamente | antes |
 | primeiramente | primeiro |
-| proceder à verificação | verificar |
-| providenciar | preparar, conseguir |
-| requerer, necessitar | precisar de, ser necessário |
+| proceder à verificação | examinar |
+| providenciar | preparar, fazer |
+| requerer, necessitar | ser necessário |
 | ser capaz de | poder |
 | simultaneamente | ao mesmo tempo |
 | solicitar | pedir |

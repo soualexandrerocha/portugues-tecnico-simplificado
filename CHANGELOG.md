@@ -7,6 +7,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- Dicionário: 36 verbos comuns que o PTS não recomenda, com alternativas e exemplos antes/depois (por exemplo, "efetuar" e "realizar" → FAZER ou o verbo da ação; "utilizar" → USAR; "assegurar" e "garantir" → CERTIFICAR-SE; "possuir" → TER; "acarretar" → CAUSAR). A ferramenta aponta estes verbos (regra 1.1).
 - CI: os exemplos (`examples/*.md`) passam pela ferramenta de verificação no modo estrito. Um teste verifica os exemplos do dicionário no modo estrito.
 - Vocabulário: COMPOSTO (adj).
 - A ferramenta de verificação aponta as palavras não recomendadas do dicionário e dá a alternativa (regra 1.1): aviso no modo pragmático, erro no modo estrito.
@@ -26,6 +27,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Alterado
 
+- O rótulo "Ação Requerida" do cabeçalho de transferência entre agentes passou a "Ação Necessária".
+- `substituicoes.md`: as substituições usam somente palavras do vocabulário novo (por exemplo, "obter" → "receber, encontrar, ler").
 - Os arquivos da skill obedecem ao vocabulário novo: 61 ocorrências de palavras não recomendadas foram corrigidas (por exemplo, "verifique" → "examine", "revisar" → "corrigir", "indicar" → "mostrar").
 - A verificação da regra 1.1 não aponta "cobre" e "junta", porque em texto técnico estas palavras são quase sempre nomes (falsos alarmes medidos).
 - Vocabulário, versão inicial dos verbos: 54 verbos que o ASD-STE100 não aprova saíram do vocabulário e ficam no CSV como não recomendados, com a alternativa do ASD-STE100 (por exemplo, VERIFICAR → CERTIFICAR-SE, EXAMINAR ou MEDIR; INSPECIONAR → EXAMINAR; TESTAR → FAZER UM TESTE). 9 verbos de informática ficam como verbos técnicos (regra 1.12). 12 verbos sem alternativa natural ficam no vocabulário. CHEGAR corresponde agora a GET.
@@ -49,7 +52,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
-- Protocolo de transferência entre agentes (handoff) com quatro campos: Objetivo, Status, Contexto e Ação Requerida (Seção 11).
+- Protocolo de transferência entre agentes (handoff) com quatro campos: Objetivo, Status, Contexto e Ação Necessária (Seção 11).
 - Filtro anti-slop (Regra 1.17): a ferramenta aponta saudações de cortesia, clichês de transição, conclusões genéricas e emojis.
 - Nível de rigor `--rigor pragmatico` (padrão) para documentação de software e agentes. O nível `--rigor estrito` mantém o vocabulário fechado.
 - Formato de saída `--formato agente` para o ciclo de auto-correção de agentes.

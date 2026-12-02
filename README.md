@@ -136,7 +136,7 @@ A ferramenta não encontra todos os erros.
 A ferramenta não sabe se uma palavra tem o sentido correto no contexto.
 Uma pessoa deve examinar os documentos críticos.
 Esta skill não é um documento oficial da ASD.
-Esta skill não garante conformidade com nenhuma norma governamental ou aeroespacial.
+Um texto em PTS não obedece automaticamente a uma norma governamental ou aeroespacial.
 
 ## Dicionário em CSV
 

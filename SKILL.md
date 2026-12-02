@@ -120,7 +120,7 @@ Em todo texto técnico e em mensagens entre agentes, remova todos os vícios de 
 
 ## Passo 8: Modo de comparação (Diff) e protocolo de handoff entre agentes
 
-Ao examinar e corrigir textos de usuários ou de outros agentes, apresente a alteração com justificativa:
+Ao examinar e corrigir textos de usuários ou de outros agentes, mostre a alteração com justificativa:
 
 - Mostre o texto original.
 - Mostre o texto corrigido em PTS.
@@ -132,7 +132,7 @@ Esta regra vale para qualquer sistema com vários agentes, por exemplo subagente
 - **Objetivo**: declare a meta em uma frase direta.
 - **Status**: informe o estado atual da tarefa.
 - **Contexto**: informe os dados técnicos e identificadores.
-- **Ação Requerida**: declare a ordem direta para o próximo agente.
+- **Ação Necessária**: declare a ordem direta para o próximo agente.
 
 ## Passo 9: Níveis de rigor
 
@@ -202,5 +202,5 @@ Você também deve comparar as suas palavras com `references/vocabulario.md`.
 O PTS é uma adaptação livre do ASD-STE100 Issue 7 (2017) para o português do Brasil.
 O ASD-STE100 é uma especificação para o inglês. Não existe uma versão oficial para o português.
 Esta skill não é um documento oficial da ASD.
-Esta skill não garante que o seu texto obedece a nenhuma norma oficial.
+Um texto em PTS não obedece automaticamente a uma norma oficial.
 Consulte NOTICE.md para as informações de direitos autorais.

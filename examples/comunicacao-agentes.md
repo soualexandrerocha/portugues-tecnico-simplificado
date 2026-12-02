@@ -16,7 +16,7 @@ Os exemplos mostram mensagens de transferência, revisão em formato de compara�
 > - **Objetivo**: Implantar o microsserviço no cluster de homologação.
 > - **Status**: Testes unitários concluídos com sucesso.
 > - **Imagem**: registry.local/pagamentos:v1.4.2
-> - **Ação Requerida**: Configure as variáveis de ambiente no Kubernetes e execute o deploy do serviço.
+> - **Ação Necessária**: Configure as variáveis de ambiente no Kubernetes e execute o deploy do serviço.
 
 As regras aplicadas:
 - Remoção total de saudações e despedidas de cortesia (Regra 1.17).
@@ -26,7 +26,7 @@ As regras aplicadas:
 
 ## Exemplo 2: Modo de comparação com justificativa (Diff)
 
-Quando um agente corrige o texto de outro agente ou do usuário, o agente deve apresentar a comparação estruturada.
+Quando um agente corrige o texto de outro agente ou do usuário, o agente deve mostrar a comparação estruturada.
 
 | Texto Original | Texto em PTS | Violações Corrigidas |
 |---|---|---|
