@@ -239,6 +239,7 @@ COMPLETAMENTE (adv)
 COMPLETAR (v)
 COMPLETO (adj)
 COMPONENTE (s)
+COMPOSTO (adj)
 COMPRIMENTO (s)
 COMUM (adj)
 CONDIÇÃO (s)
@@ -768,11 +769,14 @@ Estas palavras têm um único sentido no PTS. Não use estas palavras com outro 
 | CHAVE (s) | interruptor ou ferramenta | solução de um problema |
 | COLOCAR (v) | Mudar um item para uma posição ou um local | dizer uma opinião |
 | COMPLETAR (v) | Fazer tudo que é necessário até o fim de uma tarefa | encher até o nível (use ENCHER) |
+| COMPOSTO (adj) | Que tem duas ou mais partes | calmo |
 | CONDUZIR (v) | Fazer a corrente elétrica, o calor ou um fluido passar | dirigir um veículo |
+| CONTER (v) | Ter um item dentro de si | impedir ou parar (use IMPEDIR ou PARAR) |
 | CORRENTE (s) | corrente elétrica ou de fluido | corrente de metal (use o nome técnico) |
 | DADO (s) | informação | peça de jogo |
 | DESLIGAR (v) | Fazer um equipamento parar de funcionar com um controle | desconectar (use DESCONECTAR) |
 | DEVER (v) | obrigação | probabilidade |
+| ENCONTRAR (v) | Descobrir o local, a causa ou o valor de um item | estar em um local ("encontra-se"); use ESTAR |
 | ENTRAR (v) | Ir para dentro de um local | digitar dados (use ESCREVER) |
 | EXECUTAR (v) | fazer um programa funcionar | fazer um procedimento (use "fazer"). Verbo técnico (informática), regra 1.12 |
 | FICAR (v) | permanecer em um estado | localizar-se (use "estar") |
@@ -792,6 +796,8 @@ Não use estas palavras. Use uma das alternativas.
 
 | Palavra | Alternativas |
 |---|---|
+| ACARRETAR (v) | CAUSAR (v) |
+| ACIONAR (v) | LIGAR (v); PRESSIONAR (v); OPERAR (v) |
 | ACRESCENTAR (v) | ADICIONAR (v) |
 | AFASTAR (v) | MOVER (v); MANTER (v) |
 | AFETAR (v) | MUDAR (v); CAUSAR (v) |
@@ -799,17 +805,22 @@ Não use estas palavras. Use uma das alternativas.
 | ANALISAR (v) | EXAMINAR (v) |
 | APARECER (v) | MOSTRAR (v) |
 | APOIAR (v) | SEGURAR (v) |
+| APRESENTAR (v) | MOSTRAR (v); TER (v) |
 | APROVAR (v) | APROVADO (adj); APROVAÇÃO (s) |
 | AQUECER (v) | AUMENTAR (v) a temperatura |
 | ARMAZENAR (v) | GUARDAR (v) |
 | ARRUMAR (v) | COLOCAR (v) |
+| ASSEGURAR (v) | CERTIFICAR (v) |
 | ATINGIR (v) | CHEGAR (v) |
+| AVERIGUAR (v) | EXAMINAR (v); ENCONTRAR (v) |
 | BLOQUEAR (v) | IMPEDIR (v); TRAVAR (v) |
 | BUSCAR (v) | ENCONTRAR (v) |
+| CHECAR (v) | EXAMINAR (v); CERTIFICAR (v); MEDIR (v) |
 | COBRIR (v) | COLOCAR (v) |
 | COMBINAR (v) | MISTURAR (v) |
 | COMPOR (v) | TER (v) |
 | COMUNICAR (v) | INFORMAR (v) |
+| CONFERIR (v) | EXAMINAR (v); CERTIFICAR (v); COMPARAR (v) |
 | CONFIRMAR (v) | CERTIFICAR (v); EXAMINAR (v) |
 | CONSEGUIR (v) | PODER (v) |
 | CONSERVAR (v) | MANTER (v) |
@@ -819,23 +830,33 @@ Não use estas palavras. Use uma das alternativas.
 | DANIFICAR (v) | CAUSAR (v) dano |
 | DEIXAR (v) | PERMITIR (v); MANTER (v) |
 | DESCREVER (v) | DAR (v) informações |
+| DESEMPENHAR (v) | FAZER (v) |
 | DESLOCAR (v) | MOVER (v) |
 | DESTRUIR (v) | CAUSAR (v) dano; QUEBRAR (v) |
+| DISPONIBILIZAR (v) | FORNECER (v); DAR (v) |
 | DISTRIBUIR (v) | FORNECER (v) |
 | DIZER (v) | INFORMAR (v); MOSTRAR (v) |
+| EFETUAR (v) | FAZER (v); use o verbo da ação |
 | ELIMINAR (v) | REMOVER (v); PARAR (v); IMPEDIR (v) |
+| EMPREGAR (v) | USAR (v) |
 | ENCAIXAR (v) | INSTALAR (v); FIXAR (v) |
 | ENTREGAR (v) | DAR (v) |
 | ESCOLHER (v) | SELECIONAR (v) |
 | ESPERAR (v) | AGUARDAR (v) |
+| ESTABELECER (v) | FAZER (v); CONECTAR (v); DEFINIR (v) |
 | EVITAR (v) | IMPEDIR (v) |
 | EXCLUIR (v) | APAGAR (v) |
+| EXIBIR (v) | MOSTRAR (v) |
 | EXPLICAR (v) | INFORMAR (v); DAR (v) informações |
 | EXPOR (v) | MANTER (v) |
 | FALHAR (v) | OPERAR (v) com "não" |
+| FINALIZAR (v) | COMPLETAR (v); PARAR (v) |
 | FUNCIONAR (v) | OPERAR (v) |
+| GARANTIR (v) | CERTIFICAR (v) |
 | GERAR (v) | FORNECER (v) |
+| IMPLEMENTAR (v) | FAZER (v); INSTALAR (v) |
 | INDICAR (v) | MOSTRAR (v) |
+| INICIALIZAR (v) | COMEÇAR (v); LIGAR (v) |
 | INICIAR (v) | COMEÇAR (v) |
 | INSERIR (v) | COLOCAR (v) |
 | INSPECIONAR (v) | EXAMINAR (v) |
@@ -843,25 +864,40 @@ Não use estas palavras. Use uma das alternativas.
 | JUNTAR (v) | FIXAR (v); CONECTAR (v); COLAR (v) |
 | LEVAR (v) | MOVER (v) |
 | LIBERAR (v) | SOLTAR (v) |
+| LOCALIZAR (v) | ENCONTRAR (v); ESTAR (v) |
+| MANUSEAR (v) | SEGURAR (v); OPERAR (v); MOVER (v) |
 | MARCAR (v) | FAZER (v) uma marca |
+| NECESSITAR (v) | NECESSÁRIO (adj) |
+| OBJETIVAR (v) | PARA (prep) |
+| OBTER (v) | RECEBER (v); ENCONTRAR (v); LER (v) |
+| OCASIONAR (v) | CAUSAR (v) |
 | PERDER (v) | DIMINUIR (v) |
 | PÔR (v) | COLOCAR (v) |
 | POSICIONAR (v) | COLOCAR (v); AJUSTAR (v) |
+| POSSIBILITAR (v) | PERMITIR (v) |
+| POSSUIR (v) | TER (v) |
 | PRECISAR (v) | NECESSÁRIO (adj) |
 | PREENCHER (v) | ENCHER (v); ESCREVER (v) |
 | PRENDER (v) | FIXAR (v) |
 | PREVENIR (v) | IMPEDIR (v) |
+| PROCEDER (v) | FAZER (v); IR (v) |
 | PRODUZIR (v) | CAUSAR (v); FORNECER (v) |
+| PROMOVER (v) | FAZER (v); CAUSAR (v); use o verbo da ação |
 | PROTEGER (v) | IMPEDIR (v) |
+| PROVIDENCIAR (v) | PREPARAR (v); FAZER (v) |
+| PROVOCAR (v) | CAUSAR (v) |
+| REALIZAR (v) | FAZER (v); use o verbo da ação |
 | REDUZIR (v) | DIMINUIR (v) |
 | REGULAR (v) | CONTROLAR (v); AJUSTAR (v) |
 | REPETIR (v) | FAZER (v) de novo |
 | REPOR (v) | ENCHER (v); ADICIONAR (v) |
+| REQUERER (v) | NECESSÁRIO (adj) |
 | RETIRAR (v) | REMOVER (v) |
 | RETORNAR (v) | VOLTAR (v) |
 | REVISAR (v) | EXAMINAR (v); CORRIGIR (v) |
 | SEPARAR (v) | DESCONECTAR (v); DIVIDIR (v); COLOCAR (v) |
 | SERVIR (v) | USAR (v) |
+| SOLICITAR (v) | PEDIR (v) |
 | SUSPENDER (v) | PARAR (v) |
 | TERMINAR (v) | COMPLETAR (v) |
 | TESTAR (v) | FAZER (v) um teste |
@@ -869,5 +905,9 @@ Não use estas palavras. Use uma das alternativas.
 | TRABALHAR (v) | FAZER (v) um trabalho |
 | TRAZER (v) | MOVER (v); COLOCAR (v) |
 | TROCAR (v) | SUBSTITUIR (v) |
+| UTILIZAR (v) | USAR (v) |
 | VAZAR (v) | VAZAMENTO (s) |
 | VERIFICAR (v) | CERTIFICAR (v); EXAMINAR (v); MEDIR (v) |
+| VIABILIZAR (v) | PERMITIR (v) |
+| VISAR (v) | PARA (prep); use o objetivo direto |
+| VISUALIZAR (v) | VER (v) |

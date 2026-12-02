@@ -46,7 +46,7 @@ Se uma substituição palavra por palavra mudar o sentido, use uma construção 
 | executar (um procedimento) | fazer |
 | exibir | mostrar |
 | fazer uso de, utilizar | usar |
-| finalizar | terminar, parar |
+| finalizar | completar, parar |
 | imediatamente após | logo depois de |
 | inicializar, iniciar (um processo comum) | começar, ligar |
 | levar em consideração, levar em conta | considerar |
@@ -54,16 +54,16 @@ Se uma substituição palavra por palavra mudar o sentido, use uma construção 
 | no caso de | se |
 | no momento em que | quando |
 | objetivar, visar | ter o objetivo de |
-| obter | conseguir, receber |
+| obter | receber, encontrar, ler |
 | ocasionar, acarretar | causar |
 | outrossim, ademais | também |
 | possuir | ter |
 | posteriormente | depois |
 | previamente | antes |
 | primeiramente | primeiro |
-| proceder à verificação | verificar |
-| providenciar | preparar, conseguir |
-| requerer, necessitar | precisar de, ser necessário |
+| proceder à verificação | examinar |
+| providenciar | preparar, fazer |
+| requerer, necessitar | ser necessário |
 | ser capaz de | poder |
 | simultaneamente | ao mesmo tempo |
 | solicitar | pedir |
@@ -141,7 +141,7 @@ Regras para nomes técnicos:
 Você pode usar um verbo quando ele está em uma destas categorias e nenhum verbo do vocabulário for suficiente:
 
 1. Processos de fabricação. Exemplos: furar, alargar, rebitar, soldar, recozer, polir, fundir.
-2. Processos e aplicativos de computador. Exemplos: clicar, copiar, colar, excluir, salvar, rolar, baixar, instalar, reiniciar, compilar.
+2. Processos e aplicativos de computador. Exemplos: clicar, copiar, colar, apagar, salvar, rolar, baixar, instalar, reiniciar, compilar.
 3. Verbos de descrição, somente em texto descritivo. Não use estes verbos em procedimentos. Exemplos: detectar, emitir, irradiar, cumprir, substituir (uma norma).
 4. Verbos de operação, somente em um contexto de operação. Exemplos: voar, pousar, taxiar, navegar, pairar.
 
@@ -153,7 +153,7 @@ Regras para verbos técnicos:
 
 ## Parte 5: Expressões prolixas e vícios de IA (Filtro Anti-Slop)
 
-Em sistemas de agentes e documentação técnica, elimine saudações, clichês e preenchimentos vazios.
+Em sistemas de agentes e documentação técnica, remova saudações, clichês e preenchimentos vazios.
 
 | Vício de IA ou expressão prolixa | Ação recomendada em PTS |
 |---|---|

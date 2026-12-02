@@ -83,6 +83,21 @@ class TestDicionario(unittest.TestCase):
         pts_check.check_text("Remova o filtro. O filtro é leve.", "procedimento", report, "t", None)
         self.assertFalse([1 for _, r, _ in report.warnings if r == "1.1"])
 
+    def test_exemplos_do_dicionario_passam_no_modo_estrito(self):
+        aprovadas = pts_check.load_word_list(CSV)
+        for l in gerar_vocabulario.ler_dicionario(CSV):
+            if not l["exemplo_pts"]:
+                continue
+            report = pts_check.Report()
+            pts_check.check_text(l["exemplo_pts"], "procedimento", report, l["palavra"], aprovadas,
+                                 rigor="estrito")
+            self.assertFalse(report.errors, (l["palavra"], report.errors))
+
+    def test_homografo_nome_nao_e_apontado(self):
+        report = pts_check.Report()
+        pts_check.check_text("O cobre conduz a corrente. Substitua a junta.", "descritivo", report, "t", None)
+        self.assertFalse([1 for _, r, _ in report.warnings if r == "1.1"])
+
 
 if __name__ == "__main__":
     unittest.main()

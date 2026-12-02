@@ -1,8 +1,8 @@
 # Exemplos: Comunicação entre agentes
 
 Este documento mostra padrões de escrita em PTS para equipes de agentes.
-Os padrões servem para qualquer sistema com vários agentes, por exemplo subagentes do Claude Code ou o Hermes Agent.
-Os exemplos cobrem mensagens de transferência, revisão em formato de comparação e diagramas técnicos.
+Você pode usar os padrões em sistemas com vários agentes, por exemplo subagentes do Claude Code ou o Hermes Agent.
+Os exemplos mostram mensagens de transferência, revisão em formato de comparação e diagramas técnicos.
 
 ## Exemplo 1: Transferência técnica entre agentes (Handoff)
 
@@ -16,7 +16,7 @@ Os exemplos cobrem mensagens de transferência, revisão em formato de comparaç
 > - **Objetivo**: Implantar o microsserviço no cluster de homologação.
 > - **Status**: Testes unitários concluídos com sucesso.
 > - **Imagem**: registry.local/pagamentos:v1.4.2
-> - **Ação Requerida**: Configure as variáveis de ambiente no Kubernetes e execute o deploy do serviço.
+> - **Ação Necessária**: Configure as variáveis de ambiente no Kubernetes e execute o deploy do serviço.
 
 As regras aplicadas:
 - Remoção total de saudações e despedidas de cortesia (Regra 1.17).
@@ -26,7 +26,7 @@ As regras aplicadas:
 
 ## Exemplo 2: Modo de comparação com justificativa (Diff)
 
-Quando um agente revisa o texto de outro agente ou do usuário, o agente deve apresentar a comparação estruturada.
+Quando um agente corrige o texto de outro agente ou do usuário, o agente deve mostrar a comparação estruturada.
 
 | Texto Original | Texto em PTS | Violações Corrigidas |
 |---|---|---|
@@ -45,8 +45,8 @@ flowchart TD
     A[Início: Falha de conexão] --> B{O pod do banco está ativo?}
     B -- Não --> C[Reinicie o pod do banco]
     B -- Sim --> D{A porta 5432 responde?}
-    D -- Não --> E[Libere a porta no firewall]
-    D -- Sim --> F[Verifique as credenciais de acesso]
+    D -- Não --> E[Abra a porta no firewall]
+    D -- Sim --> F[Examine as credenciais de acesso]
 ```
 
 ### Tabela de diagnóstico em 3 colunas
