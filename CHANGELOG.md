@@ -7,6 +7,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- `references/nomes-tecnicos.csv` e a opção `--nomes-tecnicos`: no modo estrito, os nomes técnicos destas listas não aparecem na lista CONFERIR.
 - Dicionário: 36 verbos comuns que o PTS não recomenda, com alternativas e exemplos antes/depois (por exemplo, "efetuar" e "realizar" → FAZER ou o verbo da ação; "utilizar" → USAR; "assegurar" e "garantir" → CERTIFICAR-SE; "possuir" → TER; "acarretar" → CAUSAR). A ferramenta aponta estes verbos (regra 1.1).
 - CI: os exemplos (`examples/*.md`) passam pela ferramenta de verificação no modo estrito. Um teste verifica os exemplos do dicionário no modo estrito.
 - Vocabulário: COMPOSTO (adj).
@@ -27,6 +28,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Alterado
 
+- Dicionário: alternativas novas, com base no uso real em um formulário. INDICAR → MOSTRAR ou ESCREVER. PREENCHER → ESCREVER, COMPLETAR ou ENCHER. TIRAR → REMOVER ou FAZER uma foto.
+- A lista CONFERIR não repete as palavras que a regra 1.1 já aponta.
 - O rótulo "Ação Requerida" do cabeçalho de transferência entre agentes passou a "Ação Necessária".
 - `substituicoes.md`: as substituições usam somente palavras do vocabulário novo (por exemplo, "obter" → "receber, encontrar, ler").
 - Os arquivos da skill obedecem ao vocabulário novo: 61 ocorrências de palavras não recomendadas foram corrigidas (por exemplo, "verifique" → "examine", "revisar" → "corrigir", "indicar" → "mostrar").

@@ -38,6 +38,7 @@ Texto depois da mudança:
 | `SKILL.md` | As instruções principais para o modelo de linguagem |
 | `references/regras-de-escrita.md` | Todas as regras de escrita com exemplos |
 | `references/vocabulario.md` | O vocabulário recomendado com formas e classes. Este arquivo é gerado a partir de `dicionario.csv` |
+| `references/nomes-tecnicos.csv` | Nomes técnicos com a categoria (1 a 19) e a área. No modo estrito, a ferramenta não mostra estes nomes na lista CONFERIR |
 | `references/dicionario.csv` | O dicionário: a fonte do vocabulário, com sentido, regência, exemplos e a palavra correspondente do ASD-STE100 |
 | `references/substituicoes.md` | Substituições para termos burocráticos e termos de IA |
 | `examples/antes-depois.md` | Exemplos de textos antes e depois da mudança |
@@ -102,6 +103,9 @@ python3 scripts/pts_check.py --formato json rascunho.md
 
 # Modo estrito com vocabulário fechado (aeroespacial e manufatura)
 python3 scripts/pts_check.py --rigor estrito manual.md
+
+# Modo estrito com a lista de nomes técnicos do seu projeto
+python3 scripts/pts_check.py --rigor estrito --nomes-tecnicos meus-nomes.csv manual.md
 ```
 
 A ferramenta encontra estas violações:
