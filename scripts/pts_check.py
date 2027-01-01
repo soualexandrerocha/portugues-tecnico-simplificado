@@ -570,6 +570,27 @@ def load_word_list(path):
     return approved
 
 
+NOMES_TECNICOS_PADRAO = VOCAB_PADRAO.parent / "nomes-tecnicos.csv"
+
+
+def load_nomes_tecnicos(path):
+    """Lê uma lista de nomes técnicos (CSV com as colunas palavra e classe) e devolve as formas.
+
+    Estas formas saem somente da lista CONFERIR. Elas não mudam a verificação de palavras
+    não recomendadas.
+    """
+    import csv
+    formas = set()
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        leitor = csv.DictReader(fh)
+        if not {"palavra", "classe"} <= set(leitor.fieldnames or []):
+            raise ValueError(f"{path}: as colunas \"palavra\" e \"classe\" são necessárias")
+        for l in leitor:
+            for w in (l["palavra"] or "").strip().lower().split():
+                formas |= _flexionar(w, (l["classe"] or "s").strip())
+    return formas
+
+
 _NAO_REC_CACHE = {}
 # Formas de verbos não recomendados que, em texto técnico, quase sempre são nomes.
 # Lista feita com base nos falsos alarmes medidos ("o cobre", "a junta").
@@ -1027,6 +1048,8 @@ def check_vocab(text, report, approved):
         lw = word.lower()
         if palavra_aprovada(lw, approved):
             continue
+        if lw in nao_recomendadas():
+            continue  # a regra 1.1 já aponta esta palavra
         report.unknown[lw] = report.unknown.get(lw, 0) + 1
 
 
@@ -1115,6 +1138,9 @@ def main():
                     default="texto", help="formato de saída: texto (padrão), json ou agente")
     ap.add_argument("--vocabulario", default=None,
                     help="caminho para o vocabulário: dicionario.csv ou vocabulario.md (padrão: ../references/dicionario.csv)")
+    ap.add_argument("--nomes-tecnicos", action="append", default=[], metavar="CSV",
+                    help="lista de nomes técnicos do seu projeto (colunas palavra e classe), "
+                         "somada a ../references/nomes-tecnicos.csv")
     ap.add_argument("--estatisticas", action="store_true",
                     help="no fim, mostra a contagem das ocorrências por regra e por palavra não recomendada")
     ap.add_argument("--sem-vocabulario", action="store_true",
@@ -1133,6 +1159,13 @@ def main():
             wl = default if default.exists() else None
         if wl:
             approved = load_word_list(wl)
+            listas = [NOMES_TECNICOS_PADRAO] if NOMES_TECNICOS_PADRAO.exists() else []
+            for lista in listas + args.nomes_tecnicos:
+                try:
+                    approved |= load_nomes_tecnicos(lista)
+                except (OSError, ValueError) as e:
+                    print(f"Erro: lista de nomes técnicos: {e}", file=sys.stderr)
+                    return 1
 
     report = Report()
     if args.arquivos:

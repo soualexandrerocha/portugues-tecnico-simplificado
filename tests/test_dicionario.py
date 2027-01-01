@@ -98,6 +98,34 @@ class TestDicionario(unittest.TestCase):
         pts_check.check_text("O cobre conduz a corrente. Substitua a junta.", "descritivo", report, "t", None)
         self.assertFalse([1 for _, r, _ in report.warnings if r == "1.1"])
 
+    def _mensagem(self, texto):
+        report = pts_check.Report()
+        pts_check.check_text(texto, "misto", report, "t", None)
+        return " ".join(m for _, r, m in report.warnings if r == "1.1")
+
+    def test_alternativas_para_formulario_e_foto(self):
+        self.assertIn("ESCREVER", self._mensagem("Indique o número da escada."))
+        self.assertIn("COMPLETAR", self._mensagem("Preencha o formulário."))
+        self.assertIn("FAZER (v) uma foto", self._mensagem("Envie a foto tirada hoje."))
+
+    def test_nomes_tecnicos_e_palavras_apontadas_saem_da_lista_conferir(self):
+        aprovadas = pts_check.load_word_list(CSV)
+        aprovadas |= pts_check.load_nomes_tecnicos(pts_check.NOMES_TECNICOS_PADRAO)
+        report = pts_check.Report()
+        pts_check.check_text("Indique as escadas do navio e a zorblata.", "misto", report, "t",
+                             aprovadas, rigor="estrito")
+        self.assertEqual(list(report.unknown), ["zorblata"])
+        self.assertEqual(report.nao_rec.get("INDICAR"), 1)
+
+    def test_nomes_tecnicos_validos(self):
+        with open(pts_check.NOMES_TECNICOS_PADRAO, encoding="utf-8", newline="") as fh:
+            linhas = list(csv.DictReader(fh))
+        palavras = [l["palavra"] for l in linhas]
+        self.assertEqual(len(palavras), len(set(palavras)))
+        for l in linhas:
+            self.assertIn(l["classe"], {"s", "adj"}, l)
+            self.assertIn(int(l["categoria"]), range(1, 20), l)
+
 
 if __name__ == "__main__":
     unittest.main()

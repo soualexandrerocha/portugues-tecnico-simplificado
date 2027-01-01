@@ -855,7 +855,7 @@ Não use estas palavras. Use uma das alternativas.
 | GARANTIR (v) | CERTIFICAR (v) |
 | GERAR (v) | FORNECER (v) |
 | IMPLEMENTAR (v) | FAZER (v); INSTALAR (v) |
-| INDICAR (v) | MOSTRAR (v) |
+| INDICAR (v) | MOSTRAR (v); ESCREVER (v) a informação em um formulário |
 | INICIALIZAR (v) | COMEÇAR (v); LIGAR (v) |
 | INICIAR (v) | COMEÇAR (v) |
 | INSERIR (v) | COLOCAR (v) |
@@ -877,7 +877,7 @@ Não use estas palavras. Use uma das alternativas.
 | POSSIBILITAR (v) | PERMITIR (v) |
 | POSSUIR (v) | TER (v) |
 | PRECISAR (v) | NECESSÁRIO (adj) |
-| PREENCHER (v) | ENCHER (v); ESCREVER (v) |
+| PREENCHER (v) | ESCREVER (v) em um campo; COMPLETAR (v) um formulário; ENCHER (v) uma folga ou um recipiente |
 | PRENDER (v) | FIXAR (v) |
 | PREVENIR (v) | IMPEDIR (v) |
 | PROCEDER (v) | FAZER (v); IR (v) |
@@ -901,7 +901,7 @@ Não use estas palavras. Use uma das alternativas.
 | SUSPENDER (v) | PARAR (v) |
 | TERMINAR (v) | COMPLETAR (v) |
 | TESTAR (v) | FAZER (v) um teste |
-| TIRAR (v) | REMOVER (v) |
+| TIRAR (v) | REMOVER (v); FAZER (v) uma foto |
 | TRABALHAR (v) | FAZER (v) um trabalho |
 | TRAZER (v) | MOVER (v); COLOCAR (v) |
 | TROCAR (v) | SUBSTITUIR (v) |
